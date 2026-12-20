@@ -66,8 +66,28 @@ def field():
     d=curve(pos(t/36-1,0) for t in range(73))
     return ''.join(strokes)+f'<path class="rust" d="{d}"/><text x="153" y="24">φ(x, y)</text>'
 
+def contact():
+    arcs=[]
+    for i in range(9):
+        r=15+5*i
+        arcs.append(f'<ellipse cx="78" cy="69" rx="{r}" ry="{r*.82}" transform="rotate(-32 78 69)" class="{"rust" if i==2 else "fine"}"/>')
+    graph=curve((125+t,96-55*exp(-((t-62)/13)**2)-16*exp(-((t-94)/5)**2)) for t in range(135))
+    return ''.join(arcs)+f'<circle class="point" cx="78" cy="69" r="3"/><path d="M78 69H261M125 96H261M187 27V104" class="fine" stroke-dasharray="3 3"/><path class="ink" d="{graph}"/><text x="192" y="32">F</text>'
+
+def glasses():
+    return """
+    <g class="ink">
+      <path d="M13 54Q14 47 28 47H68Q76 47 74 58L69 77Q66 83 57 83H34Q20 83 18 74Z M84 58Q82 47 90 47H130Q144 47 145 54L140 74Q138 83 124 83H101Q92 83 89 77Z M73 57Q79 53 85 57"/>
+      <path d="M14 55L30 30 55 33M144 55L128 30 103 33M177 32h85v57h-85zM220 89v11m-24 0h48"/>
+      <path class="fine" d="M29 68l14-14m-10 18 14-14m58 10 14-14m-10 18 14-14M21 95H266" stroke-dasharray="3 3"/>
+      <ellipse cx="92" cy="111" rx="16" ry="8"/><ellipse cx="92" cy="111" rx="11" ry="5"/>
+      <path class="rust" d="M95 107L119 91M146 62H177" stroke-dasharray="3 3"/>
+      <path class="rust" d="M197 50l11-7q10 11 21 0l12 7-5 9-6-3v22h-22V56l-6 3Z"/>
+      <circle cx="161" cy="62" r="2.5" class="point"/>
+    </g>"""
+
 def plate(name):
-    art={'code-agent':vision,'piano':piano,'svsdf':planning,'active-vision':vision,'agentic-md':field}[name]()
+    art={'tactile':contact,'rokid-review':glasses,'piano':piano,'svsdf':planning,'active-vision':vision,'agentic-md':field}[name]()
     return f'<svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">{art}</svg>'
 
 def margin():

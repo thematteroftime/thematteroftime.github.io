@@ -2,7 +2,7 @@
   "ui": {
     "lang": "en",
     "title": "Jiedong Zhang · Robotics & Embodied AI",
-    "description": "Jiedong Zhang’s research on coding agents for robot control and on touch and reinforcement learning for robotic piano playing.",
+    "description": "Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and smart glasses.",
     "otherPage": "zh.html",
     "languageLabel": "中文",
     "languageAria": "Switch to Chinese",
@@ -13,9 +13,9 @@
     "contact": "Contact",
     "theme": "Toggle dark mode",
     "heroName": "Jiedong Zhang",
-    "heroLead": "Robot agents and dexterous manipulation",
+    "heroLead": "Dexterous manipulation and motion planning",
     "email": "Email",
-    "researchDirections": "Current research",
+    "researchDirections": "Current work",
     "selectedWork": "More projects",
     "experience": "Experience",
     "education": "Education",
@@ -31,7 +31,7 @@
     "openVideo": "Open video",
     "moreVideos": "More footage",
     "otherName": "张杰栋",
-    "heroText": "I study how an agent can write code to move a robot arm and use camera feedback to correct its next move. At Shanghai Innovation Institute, I’m also exploring how touch and reinforcement learning can help a robotic hand time each press and release on a piano.",
+    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand plays the piano. Most of my work is in simulation, comparing keystrokes and exploring how reinforcement learning can use touch. I’m also reproducing the SVSDF motion planner and building an inspection tool for a Rokid competition.",
     "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -48,60 +48,31 @@
     "tip": "Tip",
     "pad": "Pad",
     "comparison": "Six simulated presses on the same key, one per condition",
-    "stepsLabel": "Select a step",
+    "stepsLabel": "Switch view",
     "stageLabel": "Jump to a scene",
-    "illustration": "Frames from an earlier demonstration. The pseudocode illustrates my proposed approach.",
-    "ideaLabel": "Pseudocode",
-    "detailsLabel": "Read the notes"
+    "detailsLabel": "Read the notes",
+    "taskLabel": "On the list",
+    "taskTitle": "Code Agent",
+    "angleAxis": "Rotation difference · 0–90°",
+    "nodeCount": "Changed orientations / total poses",
+    "focusLabels": [
+      "Camera frame",
+      "Focus output"
+    ]
   },
   "research": [
-    "code-agent",
-    "piano"
+    "piano",
+    "tactile",
+    "svsdf",
+    "rokid-review"
   ],
   "projects": [
     {
-      "id": "code-agent",
-      "year": "Current",
-      "role": "Code agent · Early work",
-      "name": "Code agents for robot control",
-      "summary": "A robot arm can reach its target coordinates and still miss the slot. How could an agent spot the error and adjust the next command?",
-      "body": "I picked three moments from an earlier coin-insertion demonstration. The gripper holds the coin, approaches the slot and releases it. Watching the replay, I can tell when the coin is slightly off. When should an agent controlling the arm through code stop for another look?\n\nI want the agent to write one short movement at a time. It could position the coin above the slot, request a fresh wrist-camera frame and compare the coin’s edge with the slot. It could then correct the angle or shift sideways. If the gripper blocks the slot, it could check the view from a second camera.\n\nI plan to align frames, commands and outcomes on one timeline and compare a fixed program with an agent that can revise its code between movements. I’m interested in two decisions in particular. Can it catch a mismatch before release? And after release, what would count as evidence that the coin went in?",
-      "steps": [
-        {
-          "image": "assets/agent-hold.webp",
-          "label": "Approach",
-          "alt": "External camera view of the gripper approaching a pink coin bank.",
-          "note": "Locate the bank in the external view and move the coin above the slot.",
-          "snippet": "if visible(slot): approach(slot)"
-        },
-        {
-          "image": "assets/agent-align.webp",
-          "label": "Align",
-          "alt": "Gold coin close to the red slot of the pink coin bank",
-          "note": "Switch to the wrist camera. The coin is left of the slot, so shift it right before lowering it.",
-          "snippet": "if left_of(coin, slot): shift_right()"
-        },
-        {
-          "image": "assets/agent-check.webp",
-          "label": "Verify",
-          "alt": "Open gripper above the slot with no coin in view",
-          "note": "An empty gripper could mean a dropped coin. Check the table from the external camera.",
-          "snippet": "if uncertain(): check_other_view()"
-        }
-      ],
-      "tags": [
-        "Code agents",
-        "Visual feedback",
-        "Manipulation"
-      ],
-      "related": "active-vision"
-    },
-    {
       "id": "piano",
       "year": "2026.12 – Present",
-      "role": "Touch and RL · Shanghai Innovation Institute",
+      "role": "Piano · Contact simulation",
       "name": "How can a robotic hand play just one key?",
-      "summary": "Both presses took the middle key all the way down. In one trial the key next to it also moved 3.44 mm. Could touch help the hand catch that slip early?",
+      "summary": "I pressed the middle key once with the finger pad and once with the tip in simulation. Both presses bottomed out the key. Using the tip also moved its neighbour by 3.44 mm.",
       "body": "In simulation I placed three piano keys side by side and asked the hand to press the middle one. I tried a flat finger pad, then a curled fingertip. The middle key traveled 10 mm in both trials. In the second, the left key also moved 3.44 mm.\n\nThe heat map shows where the simulated index finger pad bears load. The contact patch shifts as the finger curls. I want to check whether measurements from a physical tactile sensor could reveal a change like this before a neighboring key moves.\n\nIn a separate experiment I fixed the wrist and shortened the press command from 200 ms to 80 ms. The fingertip produced a larger peak force, yet the key traveled less. I saw the same pattern with the pad.\n\nI’m studying how to train a piano policy with reinforcement learning. I want to reward pressing and releasing on time while limiting force on neighboring keys. Starting from identical hand poses, I plan to compare policies with and without touch by counting unintended presses and measuring timing errors.",
       "video": "assets/video/piano-three-keys.mp4",
       "poster": "assets/piano-three-keys.webp",
@@ -137,13 +108,13 @@
     {
       "id": "tactile",
       "year": "2026.12 – Present",
-      "role": "Touch · Simulation",
-      "name": "Can a hand keep walking when a finger loses support?",
-      "summary": "I dropped a section of the floor and compared a single touch reading with continuous force feedback as the hand tried to recover.",
-      "body": "I had a hand walk on its fingers and dropped a section of the floor underneath it. One finger loses support in the upper clip and two in the lower one. Watch the angle of the back of the hand as the same controller responds to each disturbance.\n\nA rule first chooses new contact points, then a learned policy briefly adjusts the joint commands. To isolate the effect of touch, I kept the first response and the policy weights fixed. One condition held the initial force readings constant. The other kept updating them.\n\nAcross 96 simulation cases in this comparison, the hand resumed stepping 23 times with the readings held constant and 22 times with updates. Both conditions saw 60 severe losses of balance. I found no clear advantage from continuous updates in this round. I now track load recovery, casing contact and resumed walking separately.",
-      "poster": "assets/support-loss.webp",
-      "video": "assets/video/support-loss.mp4",
-      "caption": "Same controller in two simulations. The hand steadies after losing one contact above and topples after losing two below.",
+      "role": "Tactile feedback · Simulation",
+      "name": "How soon can a controller feel contact?",
+      "summary": "I compared the instant each fingertip took a load with the moment the controller received the reading. In a separate simulation, I tested whether the hand could recover when a support dropped away.",
+      "body": "I fixed the wrist in simulation and tested one finger at a time. A press command lasted 40 milliseconds. With a 20-millisecond delay, at least half of the command had elapsed by the time the first change in contact force reached the controller.",
+      "poster": "assets/finger-delay.webp",
+      "video": "assets/video/finger-delay.mp4",
+      "caption": "Five independent simulated presses in slow motion. Green shows contact force and gold dots show readings received by the controller.",
       "tags": [
         "Tactile feedback",
         "Balance",
@@ -153,30 +124,45 @@
         {
           "video": "assets/video/tactile-support.mp4",
           "poster": "assets/tactile-support.webp",
-          "caption": "Full comparison. A fixed rule chooses contact points on the left. Learned corrections are added on the right."
+          "caption": "Full support-loss simulation. The left column uses a rule-based response. The right adds learned joint corrections."
+        }
+      ],
+      "sections": [
+        {
+          "text": "I sampled touch at 180 Hz and added 20 milliseconds of transmission delay. Plotting the two signals together shows how force can already be falling while the reading available to the controller is still rising."
+        },
+        {
+          "heading": "What if the support suddenly drops?",
+          "text": "In a separate experiment I had a simulated hand walk on its fingers. One finger loses support in the upper replay and two lose support in the lower one. I wanted to know whether fresh force readings could help the hand take another step.",
+          "figure": {
+            "poster": "assets/support-loss.webp",
+            "video": "assets/video/support-loss.mp4",
+            "caption": "Same controller in two simulations. The hand steadies after losing one contact above and topples after losing two below."
+          }
+        },
+        {
+          "text": "A rule first chooses new contact points, then a learned policy briefly adjusts the joint commands. To isolate the effect of touch, I kept the first response and the policy weights fixed. One condition held the initial force readings constant. The other kept updating them."
+        },
+        {
+          "text": "Across 96 simulation cases in this comparison, the hand resumed stepping 23 times with the readings held constant and 22 times with updates. Both conditions saw 60 severe losses of balance. I found no clear advantage from continuous updates in this round. I now track load recovery, casing contact and resumed walking separately."
         }
       ]
     },
     {
       "id": "svsdf",
       "year": "2026.08 – Present",
-      "role": "Research · Reproduction",
-      "name": "Fitting a quadruped through a narrow passage",
-      "body": "I replayed a planned body trajectory in a simulated obstacle course. Green outlines the body now. Purple marks five poses over the next four seconds. As the robot turns under the beam, watch how far the front corner swings away from the centerline.\n\nThe purple outlines show individual instants. To inspect the space between them, I used the swept-volume approach behind SVSDF to visualize the full path of the body envelope. The blue volumes below cover the beam, pillars and ramp sections.\n\nI started by reproducing planar SE(2) planning from Zhejiang University’s FAST Lab and extended the work to three-dimensional poses in SE(3). These replays show body geometry. Testing foot contacts and controller tracking is a separate step.",
+      "role": "Motion planning · SE(3) · In progress",
+      "name": "SVSDF · How much room does a turn take?",
+      "body": "I started by reproducing the planar planner from Zhejiang University’s FAST Lab in a quadruped simulation. Moving to SE(3) brought height, pitch and roll into the problem. The body needs to duck under a beam and still have room to straighten up after the turn.",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "caption": "Simulated body trajectory. Green shows the current envelope. Purple previews poses over the next four seconds.",
+      "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds.",
       "poster": "assets/quadruped-turn.webp",
       "video": "assets/video/quadruped-turn.mp4",
       "moreVideos": [
-        {
-          "video": "assets/video/svsdf-swept-beams.mp4",
-          "poster": "assets/svsdf-swept-beams.webp",
-          "caption": "Swept envelope beneath the beams."
-        },
         {
           "video": "assets/video/svsdf-swept-pillars.mp4",
           "poster": "assets/svsdf-swept-pillars.webp",
@@ -188,41 +174,163 @@
           "caption": "Swept envelope on the ramp."
         }
       ],
-      "summary": "A corner of the body can clip a post during a turn. I overlay the pose now and several poses over the next four seconds to inspect clearance."
+      "summary": "A path can clear a post while the shoulder clips it. I track the position and orientation of the quadruped’s body to see the space it sweeps out as it turns.",
+      "featureMedia": {
+        "video": "assets/video/svsdf-swept-beams.mp4",
+        "poster": "assets/svsdf-swept-beams.webp",
+        "caption": "A simulated passage beneath a low beam. Watch how far the blue swept volume reaches on the outside of the bend."
+      },
+      "sections": [
+        {
+          "heading": "Between the sampled poses",
+          "text": "The corner of the body can touch an obstacle between two purple outlines. The blue volume below traces the space occupied throughout the motion. I use signed distances to that swept volume to check clearance and refine the trajectory.",
+          "figure": {
+            "video": "assets/video/svsdf-swept-beams.mp4",
+            "poster": "assets/svsdf-swept-beams.webp",
+            "caption": "Swept envelope beneath the beams."
+          }
+        },
+        {
+          "heading": "Same positions, different orientations",
+          "text": "I recently compared the initial search with the first refinement in three separate test scenes. In Neon all 180 positions stayed fixed. The orientation changed at 25 of them, by almost 90° in the largest case. A plot of the centreline alone would show identical paths.",
+          "figure": {
+            "plot": "poses",
+            "caption": "Each row follows one route in order. Taller marks indicate a larger rotation between the initial and refined poses at the same point."
+          }
+        },
+        {
+          "text": "I can replay individual refinements from saved inputs. I’m still tracing why a fresh search from the endpoints does not reproduce the earlier routes end to end. The GO2 footage shows body geometry from an earlier experiment. Foot contact, gait stability and hardware tracking need separate tests."
+        }
+      ]
+    },
+    {
+      "id": "rokid-review",
+      "role": "Rokid competition · In progress",
+      "year": "Dec 2026 – present",
+      "name": "Rokid · A three-device inspection tool",
+      "summary": "An inspector may still be holding a tape measure when it’s time to log a result. I split the task across a ring for input, glasses for prompts and a monitor for comparing measurements.",
+      "body": "Did the alteration put the front pocket in the right place? I placed the original and revised samples side by side. The pocket-to-hem distance went from 132 to 128 mm. That is 4 mm closer to the target but still 3 mm above the 125 mm limit.",
+      "poster": "assets/rokid-review.webp",
+      "video": "assets/video/rokid-review.mp4",
+      "caption": "AIUI preview with simulated ring gestures, synthetic garment images, replayed recognition results and a manually entered measurement.",
+      "sections": [
+        {
+          "heading": "What belongs in the wearer’s view?",
+          "text": "I kept just the garment and the pending action on the glasses. The inspector uses the ring to select a record, compares the images and enters the measurement on the monitor, then taps to confirm. The saved record keeps the images, measurement and review together."
+        },
+        {
+          "text": "The flow runs in the Rokid AIUI preview. I still need to test it with a physical ring and glasses."
+        }
+      ],
+      "tags": [
+        "Garment inspection",
+        "Multi-device interaction"
+      ],
+      "jumps": [
+        [
+          0,
+          "Measure"
+        ],
+        [
+          9.8,
+          "Confirm"
+        ],
+        [
+          13.2,
+          "Archive"
+        ]
+      ]
     },
     {
       "id": "active-vision",
       "year": "From Aug 2026",
-      "role": "Active vision · Phase complete",
-      "name": "Where should a robot look when inserting a coin?",
-      "body": "The external camera shows the coin bank and the whole arm. As the gripper approaches the slot, the arm can block the very detail that matters. The wrist camera makes the gap between the coin and the slot much easier to see.\n\nI collected and cleaned demonstrations, fine-tuned models and tested policies in simulation and on a Piper arm. We explored having a high-level model select a region of interest for the action policy. I aligned images, commands and feedback to check which details might disappear when the visual input is compressed.\n\nI’ve wrapped up this phase of the project. Revisiting the footage left me with a question for my work on code agents. If a camera can reveal an alignment error, can an agent use that observation to revise the code it runs next?",
+      "role": "PAIRS · Phase complete",
+      "name": "Active vision · From the workbench to the nut",
+      "body": "Placing a nut over a bolt starts with finding both parts and ends with aligning a small opening. Shrinking the whole image can blur the rim and the threads together. I kept both views, preserving detail in selected regions and reducing it elsewhere.",
       "tags": [
-        "Gaze",
-        "VLA",
-        "Real-Robot Evaluation"
+        "Dual-camera demonstrations",
+        "Object detection",
+        "Region selection"
       ],
-      "caption": "Recorded demonstration. The left view shows the approach and the right shows the coin lining up with the red slot.",
-      "poster": "assets/coin-alignment.webp",
-      "video": "assets/video/coin-alignment.mp4",
+      "caption": "Offline processing of recorded hardware footage. External view on the left, wrist view on the right. Detections above, selected detail below.",
+      "poster": "assets/nut-focus.webp",
+      "video": "assets/video/nut-focus.mp4",
       "moreVideos": [
         {
-          "video": "assets/video/active-vision-dual-view.mp4",
-          "poster": "assets/active-vision-dual-view.webp",
-          "caption": "Full coin demonstration with synchronized camera views."
-        },
-        {
-          "video": "assets/video/active-vision-offline-focus.mp4",
-          "poster": "assets/active-vision-offline-focus.webp",
-          "caption": "A separate offline example showing regions of interest during a banana grasp."
+          "poster": "assets/coin-alignment.webp",
+          "video": "assets/video/coin-alignment.mp4",
+          "caption": "An excerpt of the coin demonstration with both camera views synchronized."
         }
       ],
-      "summary": "I synchronized two camera views to see when the arm needed a view of the table and when it needed a close-up of the slot.",
-      "related": "code-agent"
+      "summary": "The wrist camera sees the opening of the nut. The external view keeps the bolt in sight. I checked which details the model retained during pickup, alignment and withdrawal.",
+      "sections": [
+        {
+          "heading": "Choosing what stays sharp",
+          "text": "Every half second, I used Qwen to infer the task stage and GroundingDINO to locate the gripper, nut and bolt in both views. I added a margin to each box and kept the space between interacting parts sharp. That let me check whether the gap needed for alignment had survived."
+        },
+        {
+          "text": "At 12.3 seconds the wrist view clearly shows the opening. At 22.5 seconds, as the gripper withdraws, the predicted stage falls back from 3 to 2. The annotations give withdrawal its own label, stage 4, but the model’s options end at stage 3. I used this replay to evaluate region selection without running an action policy."
+        },
+        {
+          "heading": "Four moments from a coin demonstration",
+          "text": "For the coin task I used the existing annotations to follow one demonstration. The table view locates the coin, the wrist view shows the grasp, and the final crop needs both coin and slot. Step through the original frames and the prepared training inputs below.",
+          "figure": {
+            "steps": [
+              {
+                "label": "Locate",
+                "image": "assets/coin-0-raw.webp",
+                "focus": "assets/coin-0-focus.webp",
+                "alt": "Coin demonstration · Locate",
+                "note": "The external camera sees the whole table. The focus view isolates the coin."
+              },
+              {
+                "label": "Grasp",
+                "image": "assets/coin-1-raw.webp",
+                "focus": "assets/coin-1-focus.webp",
+                "alt": "Coin demonstration · Grasp",
+                "note": "The wrist view shows the gap between the jaws and the coin."
+              },
+              {
+                "label": "Approach",
+                "image": "assets/coin-3-raw.webp",
+                "focus": "assets/coin-3-focus.webp",
+                "alt": "Coin demonstration · Approach",
+                "note": "On approach, the crop keeps both the edge of the coin and the red slot."
+              },
+              {
+                "label": "Align",
+                "image": "assets/coin-4-raw.webp",
+                "focus": "assets/coin-4-focus.webp",
+                "alt": "Coin demonstration · Align",
+                "note": "The gripper now hides part of the slot. Its visible edges still indicate the direction."
+              }
+            ],
+            "caption": "Camera and region selected from dataset annotations. The right view is the 224 × 224 input."
+          }
+        },
+        {
+          "text": "This phase of the project has wrapped up. I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. The question I kept returning to was whether the model could shift its attention in time as the task moved from grasping to alignment."
+        }
+      ],
+      "jumps": [
+        [
+          0,
+          "Locate"
+        ],
+        [
+          12.3,
+          "Align"
+        ],
+        [
+          22.5,
+          "Withdraw"
+        ]
+      ]
     },
     {
       "id": "openarm",
       "year": "2026",
-      "role": "Systems Integration · Ongoing",
+      "role": "MINT · Systems integration",
       "name": "OpenArm VR teleoperation",
       "body": "I helped integrate OpenArm with a Jetson Orin so an operator could control the arms from a Quest 3 on a different network.\n\nI compare controller commands and arm feedback on a shared timeline. When motion stops unexpectedly, I use the logs to trace what happened during connection, session handoff and command delivery.",
       "tags": [
@@ -289,28 +397,95 @@
       "id": "sii",
       "year": "2026.12 – Present",
       "org": "Shanghai Innovation Institute",
-      "role": "Robotic piano playing · Touch and RL",
-      "summary": "I test joint tracking with a glove and study contact, unintended key presses and reinforcement learning in simulation.",
+      "role": "Dexterous manipulation and touch",
       "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.\n\nI used a MANUS glove to teleoperate a robotic hand. I aligned the commanded and measured positions of all 22 joints in time, then checked how closely each joint followed as the fingers curled and extended.\n\nFor the keystrokes, I’m working in simulation. I fix the wrist and vary the posture of the index finger and the duration of the press to study how the key responds.\n\nMy current focus is how a policy trained with reinforcement learning can use tactile feedback to adjust position and force once a finger touches the key.",
-      "related": "piano"
+      "related": "piano",
+      "points": [
+        {
+          "project": "piano",
+          "label": "Piano playing",
+          "text": "I compare simulated keystrokes and study how touch and reinforcement learning might reduce stray notes."
+        },
+        {
+          "project": "tactile",
+          "label": "Touch and balance",
+          "text": "I simulated a drop beneath one or two fingers to study how the others took up the load."
+        },
+        {
+          "project": null,
+          "label": "Hand calibration",
+          "text": "I checked how closely 22 joints followed commands from a MANUS glove."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Hardware notes",
+          "text": "These photos show the bench mount and a sensor check. I placed the spool by hand while the fingers remained still.",
+          "figure": {
+            "photos": [
+              {
+                "image": "assets/wave-rig.webp",
+                "alt": "A front view of the Sharpa Wave hand on its bench mount, showing the finger pads."
+              },
+              {
+                "image": "assets/wave-spool.webp",
+                "alt": "Camera view of the stationary hand and white spool."
+              }
+            ],
+            "caption": "Bench-mounted Sharpa Wave and the camera view during a static spool test."
+          }
+        }
+      ]
     },
     {
       "id": "pairs",
       "year": "From Aug 2026",
       "org": "HKUST (Guangzhou) · PAIRS Lab",
-      "role": "Research intern · Active vision study concluded",
+      "role": "Research intern · Part-time, remote",
       "body": "During my remote part-time internship at PAIRS, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target.\n\nI collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded.",
-      "summary": "I prepared manipulation data, fine-tuned vision models and ran tests in simulation and on hardware.",
-      "related": "active-vision"
+      "related": "active-vision",
+      "points": [
+        {
+          "project": "active-vision",
+          "label": "Active vision",
+          "text": "I compared two camera views during coin insertion and nut placement to identify which details to keep."
+        },
+        {
+          "project": null,
+          "label": "Model training",
+          "text": "I fine-tuned Qwen and trained and tested π₀ and π₀.₅ on a Piper arm."
+        }
+      ]
     },
     {
       "id": "evomind",
       "year": "2026.07 – Present",
       "org": "Shanghai Jiao Tong University · MINT Lab",
-      "role": "Robotics Research Intern · Onsite / Full-time",
+      "role": "Robotics research intern · Full-time, on site",
       "body": "At MINT I worked on real-world reinforcement learning experiments. I adapted starVLA to different benchmarks, helped calibrate an extended seven-axis SO101, and worked on data collection, training, and inference on Piper. I also deployed a Jetson Orin and set up the data link for Quest 3 teleoperation of OpenArm across local networks.\n\nI made all the figures for Evo-RL and contributed to late-stage writing and detailed review. The paper was submitted to ICRA 2027.\n\nFor Learn the Task, Not the Schedule, which studies spurious coupling in bimanual data, I surveyed bimanual demonstration datasets and traced the scheduling coverage figures back to their sources. That paper was submitted to ICLR 2027.",
-      "summary": "I run robot learning experiments, debug teleoperation systems and survey bimanual demonstration datasets.",
-      "related": "openarm"
+      "related": "openarm",
+      "points": [
+        {
+          "project": "openarm",
+          "label": "OpenArm",
+          "text": "I helped integrate a Jetson Orin and set up remote control of the arm with a Quest 3."
+        },
+        {
+          "project": null,
+          "label": "Hardware experiments",
+          "text": "I helped calibrate a seven-axis SO101, collected Piper demonstrations and tested policies."
+        },
+        {
+          "project": null,
+          "label": "Evo-RL",
+          "text": "I made the figures and helped write and review the manuscript."
+        },
+        {
+          "project": null,
+          "label": "Bimanual demonstrations",
+          "text": "I surveyed datasets and checked their coverage of different action schedules."
+        }
+      ]
     },
     {
       "id": "rokid",
@@ -325,8 +500,18 @@
         "XR",
         "Community"
       ],
-      "summary": "I organized campus AR sessions and demonstrated smart glasses with developers.",
-      "related": "agentcraft"
+      "points": [
+        {
+          "project": null,
+          "label": "Campus workshops",
+          "text": "I worked with student clubs to demonstrate AR glasses."
+        },
+        {
+          "project": null,
+          "label": "Developer outreach",
+          "text": "I connected campus XR projects with developers and gathered feedback at events."
+        }
+      ]
     },
     {
       "id": "fluxverse",
@@ -334,7 +519,18 @@
       "org": "Fluxverse · Nanjing Hackathon S2",
       "role": "Sponsorship Coordination · Community Operations",
       "body": "I help plan the Fluxverse hackathon, communicate with sponsors, and coordinate event resources. I also support a maker community of more than 500 members.",
-      "summary": "I help organize hackathons and coordinate with sponsors through the NJU Maker Club."
+      "points": [
+        {
+          "project": null,
+          "label": "Sponsorship",
+          "text": "I worked with sponsors to secure resources for the hackathon."
+        },
+        {
+          "project": null,
+          "label": "Community",
+          "text": "I helped organise events for a community of over 500 makers."
+        }
+      ]
     }
   ],
   "education": [

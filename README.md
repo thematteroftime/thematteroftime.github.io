@@ -18,11 +18,13 @@ The locally hosted fonts are subsets of [EB Garamond](https://github.com/google/
 
 ## Figure notes
 
-- Code agent. The three frames illustrate approach, alignment, and verification using the original demonstration. The pseudocode is a research idea. The hand-picked frames carry no claim about autonomous execution.
+- The pending Code Agent topic has its own single-line entry and no project media.
+- Sharpa Wave. The five-finger delay comparison uses the first 170 frames of a simulator recording. The institute entry includes a bench photo and a separate camera view of a static spool test.
+- Rokid. The current competition entry is a three-device garment review prototype with replayed recognition, simulated gestures and manual measurements in the AIUI preview.
 - Piano. The main clip shows two three-key contact simulations with a synchronized map of the index pad. Each chapter reports peak travel over that trial. The second clip and `content/keystrokes.json` come from a separate fixed-wrist sweep at three command durations, one simulated press per condition.
 - Tactile support. The short video shows one controller losing one or two supports. The full comparison adds the hand-coded baseline. The two clips illustrate individual cases, and the accompanying text reports the grouped comparison.
-- Active vision. The excerpt shows coin alignment with two cameras. The offline selection example uses a separate banana-grasping demonstration.
-- SVSDF. The green and purple poses show the robot body now and five samples over four seconds. The three blue sweeps represent body geometry. Leg contact and control remain separate questions.
+- Active vision. The dual-camera nut sequence shows offline Qwen and GroundingDINO processing of recorded footage at 2 Hz. The four coin pairs are separately prepared dataset examples, selected using annotations.
+- SVSDF. The green and purple poses show the robot body now and five samples over four seconds. The three blue sweeps represent body geometry. Leg contact and control remain separate questions. The separate orientation chart compares initial and first-pass discrete poses for three December test scenes. It records the relative rotation angle at changed indices alone, without disclosing trajectories.
 - OpenArm. The platform photograph comes from [Enactic’s OpenArm repository](https://github.com/enactic/openarm/blob/main/website/static/img/hardware/openarm_and_cell.png).
 - The plasma figure reproduces two-temperature dynamics in [agentic-md-for-dummies](https://github.com/thematteroftime/agentic-md-for-dummies).
 - The portrait, Rokid certificate and trophy, ambassador appointment and photos from the AI Hackathon Tour at Shanghai Jiao Tong University were supplied by the author.

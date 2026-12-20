@@ -166,7 +166,7 @@ for (const player of document.querySelectorAll('.player')) {
     video.addEventListener('timeupdate',()=>{
       const active=chapters.filter(b=>video.currentTime>=Number(b.dataset.time)).pop();
       if(!active || active.getAttribute('aria-pressed')==='true')return;
-      peak.value=active.dataset.result;
+      if (peak) peak.value=active.dataset.result;
       chapters.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
     });
   }
