@@ -164,7 +164,9 @@ def build(code, dest):
             compact = 'assets/video/compact/' + Path(item['video']).name
             src = f' src="{path}"'
             sources = ''
-            if (ROOT/compact).is_file():
+            if thumbnail and (ROOT/compact).is_file():
+                src = f' src="{asset(compact)}"'
+            elif (ROOT/compact).is_file():
                 src = ''
                 sources = f'<source media="(max-width: 900px)" src="{asset(compact)}" type="video/mp4"><source src="{path}" type="video/mp4">'
             element = f"""<div class="player"><video controls playsinline preload="none" data-poster="{cover}" {dimensions(poster)} aria-label="{caption}"{src}>{sources}</video>
