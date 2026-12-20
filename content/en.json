@@ -27,10 +27,10 @@
     "backTop": "Back to top",
     "portraitAlt": "Jiedong Zhang playing the piano",
     "fieldnotes": "Outside the lab",
-    "fieldnotesIntro": "I play classical piano and team up with friends from different fields at hackathons.",
+    "fieldnotesIntro": "I play classical piano and enjoy teaming up with people from different fields at hackathons. I also help organize events and connect teams with sponsors.",
     "openVideo": "Open video",
     "otherName": "张杰栋",
-    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand plays the piano. I compare fingertip and finger pad strikes in simulation and explore how touch could help a hand learn to avoid neighboring keys. I’m also reproducing the SVSDF motion planner and developing a garment inspection tool for a Rokid competition.",
+    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand can play one piano key without hitting its neighbors. In simulation, I compare different ways to press a key and explore how to train the hand using touch. I also study how much room a quadruped needs to turn.",
     "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -123,8 +123,8 @@
       "id": "tactile",
       "year": "2026.12 – Present",
       "role": "Tactile feedback · Simulation",
-      "name": "Can touch help a robotic hand regain its balance?",
-      "summary": "I dropped the supports under the index and middle fingers in two simulations. Only the hand on the right adjusted its joints in response to touch. Its peak tilt was 2.8°, compared with 10.8° on the left.",
+      "name": "Can a hand stay upright when two fingers lose support?",
+      "summary": "I dropped the supports under two fingers of a simulated hand. When I added feedback from the fingertips, the hand regained its balance and peak palm tilt fell from 10.8° to 2.8°.",
       "tags": [
         "Tactile feedback",
         "Balance control",
@@ -135,70 +135,74 @@
       ],
       "sections": [
         {
-          "text": "How soon can the controller tell that a finger has lost support? I started by fixing the wrist in simulation and pressing one finger at a time. Each command lasted 40 ms. With a 20 ms delay, at least half of the press had elapsed by the time the first change in force reached the controller.",
-          "figure": {
-            "video": "assets/video/finger-delay.mp4",
-            "caption": "Five independent simulated presses in slow motion. Green shows contact force and gold dots show readings received by the controller."
-          }
-        },
-        {
-          "text": "I sampled touch at 180 Hz and added 20 milliseconds of transmission delay. Plotting the two signals together shows how force can already be falling while the reading available to the controller is still rising."
-        },
-        {
-          "heading": "Can the other fingers take the load?",
-          "text": "I dropped the plates under the index and middle fingers by 8.3 mm. Both simulated hands started in the same pose. The one on the left relied on its initial preload. On the right, the controller also adjusted the joints in response to the load on each finger. Peak palm tilt fell from 10.8° to 2.8°.",
+          "text": "Both simulated hands started in the same pose. I lowered the plates under the index and middle fingers by 8.3 mm. On the left, the hand relied on its initial preload. Palm tilt reached 10.8° and a joint exceeded its limit. On the right, the controller adjusted the joints in response to each finger’s load. The fingers regained contact with the plates and peak tilt was 2.8°.",
           "figure": {
             "video": "assets/video/reflex-pair.mp4",
-            "caption": "Two paired simulations in slow motion. Each trace shows palm tilt. The red dot marks the first time the housing touches the ground.",
+            "caption": "Two simulations with the same support drop, shown in slow motion. Orange marks the moving plates. The traces show palm tilt. Only the right hand uses a rule that adjusts joints in response to load.",
             "steps": [
               [
                 0,
-                "Index and middle"
+                "Initial pose"
               ],
               [
-                9,
-                "Little finger"
+                2,
+                "Plate drop"
+              ],
+              [
+                5.6,
+                "Recovery"
               ]
-            ]
-          },
-          "preview": true
+            ],
+            "brief": "Only the hand on the right responds to touch. The curves track palm tilt."
+          }
         },
         {
-          "heading": "What counts as recovery?",
-          "text": "When the plate under the little finger dropped, the reflex reduced peak tilt from 75.8° to 4.4°. That looked like a recovery until I checked the replay. The housing on the right touched the ground just 102 ms after the finger lost support. I counted both trials as failures and tracked tilt, ground contact and the return of load to the fingers separately."
+          "heading": "Does a smaller tilt mean the hand stayed upright?",
+          "text": "In a separate experiment, I dropped only the plate under the little finger. Feedback reduced peak tilt from 75.8° to 4.4°, yet the housing hit the ground just 102 ms after the finger lost support. I counted both trials as failures. I now track palm tilt, ground contact and the return of load to the fingers separately."
+        },
+        {
+          "text": "In a separate simulation, I fixed the wrist and pressed one finger at a time. Each command lasted 40 ms. With a 20 ms delay, at least half of the command had elapsed by the time the first change in force reached the controller.",
+          "figure": {
+            "video": "assets/video/finger-delay.mp4",
+            "caption": "Five independent simulated presses in slow motion. Green shows contact force and gold dots show readings received by the controller."
+          },
+          "heading": "What can the controller miss in 20 milliseconds?"
+        },
+        {
+          "text": "I sampled touch at 180 Hz and added 20 milliseconds of transmission delay. Plotting the two signals together shows how force can already be falling while the reading available to the controller is still rising."
         }
       ]
     },
     {
       "id": "svsdf",
       "year": "2026.08 – Present",
-      "role": "Motion planning · SE(3) · In progress",
-      "name": "SVSDF · How much room does a turn take?",
+      "role": "SVSDF · Motion planning in simulation",
+      "name": "How much room does a quadruped need to turn?",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "summary": "A quadruped’s centerline may clear a post while its shoulder clips it. I trace the volume the body sweeps through a turn to see where it needs more room.",
+      "summary": "A quadruped can follow a path around a post and still clip it with a shoulder. I map the space its body occupies throughout the turn to check where clearance gets tight.",
       "sections": [
         {
-          "text": "I first reproduced planar motion planning for a simulated GO2 using FAST Lab’s SVSDF method. I then added body height, pitch and roll. The robot needs to duck under a low beam and leave room to straighten up after clearing a post.",
+          "text": "As the front of the robot clears a corner, the rear can still swing out. The blue region shows the space the body occupies along the way. I’m reproducing a method from Zhejiang University’s FAST Lab that uses a swept volume signed distance field (SVSDF) to check clearance along a trajectory.",
           "figure": {
-            "video": "assets/video/quadruped-turn.mp4",
-            "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds."
+            "video": "assets/video/swept-turn.mp4",
+            "caption": "Two slow-motion excerpts from a simulated turn. The blue volume shows the space swept by the body, especially on the outside of the bend.",
+            "brief": "Blue marks the space swept by the body. Watch the outside of the turn."
           }
         },
         {
-          "heading": "Between the sampled poses",
-          "text": "A corner of the body can graze a wall between two purple boxes. I trace the volume swept by the body along the trajectory and use its signed distance field to check clearance and refine the motion.",
+          "text": "In this earlier GO2 replay, the purple outlines show the body at selected times. Two consecutive outlines might clear a post even if a corner grazes it in between. After implementing planar planning in simulation, I began adding height, pitch and roll so the robot could duck under a beam and straighten up after a turn.",
           "figure": {
-            "video": "assets/video/swept-turn.mp4",
-            "caption": "Two slow-motion excerpts from a simulated turn. The blue volume shows the space swept by the body, especially on the outside of the bend."
+            "video": "assets/video/quadruped-turn.mp4",
+            "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds."
           },
-          "preview": true
+          "heading": "What can a few snapshots miss?"
         },
         {
-          "heading": "Same positions, different orientations",
+          "heading": "How much can body orientation change along the same path?",
           "text": "I recently compared the initial search with the first refinement in three separate test scenes. In Neon all 180 positions stayed fixed. The orientation changed at 25 of them, by almost 90° in the largest case. A plot of the centreline alone would show identical paths.",
           "figure": {
             "plot": "poses",
@@ -212,10 +216,10 @@
     },
     {
       "id": "rokid-review",
-      "role": "Rokid competition · In progress",
+      "role": "Garment inspection · Competition prototype",
       "year": "Dec 2026 – present",
-      "name": "Rokid · A three-device inspection tool",
-      "summary": "How do you check a previous measurement with both hands on a tape measure? In my prototype, a ring selects the record, glasses show what to measure and a monitor displays both samples.",
+      "name": "Rokid · Comparing garment measurements",
+      "summary": "I designed a workflow in which glasses show where to measure, a ring switches records and a monitor compares the readings. The revised pocket sat 128 mm above the hem, down from 132 mm but still 3 mm over the limit.",
       "tags": [
         "Garment inspection",
         "Multi-device interaction"
@@ -229,7 +233,7 @@
           "figure": {
             "video": "assets/video/rokid-review.mp4",
             "caption": "AIUI preview with simulated ring gestures, synthetic garment images, replayed recognition results and a manually entered measurement.",
-            "brief": "AIUI prototype with simulated ring gestures and manually entered measurements.",
+            "brief": "AIUI preview with simulated ring input and manual measurements. The limit is 125 mm.",
             "steps": [
               [
                 0,
@@ -265,7 +269,7 @@
         "Object detection",
         "Region selection"
       ],
-      "summary": "The wrist camera sees the opening of the nut. The external view keeps the bolt in sight. I checked which details the model retained during pickup, alignment and withdrawal.",
+      "summary": "To fit a nut onto a stud, the arm needs a clear view of the gap between them. I synchronized footage from two cameras and checked whether the gap stayed visible as the model reduced detail elsewhere.",
       "sections": [
         {
           "text": "To fit a nut onto a stud, the arm first has to locate both parts and then align the hole with the stud. Shrinking the entire image blurs the rim and the threads. I kept both camera views intact and reduced resolution only outside selected regions.",
@@ -320,8 +324,8 @@
       "id": "evo-rl",
       "year": "2026",
       "role": "MinT · Real-world RL",
-      "name": "Evo-RL · Learning from corrections",
-      "summary": "Even a successful assembly can include several missed attempts. Our team selected useful actions from human corrections and autonomous trials for further training. I illustrated the method and plotted the results.",
+      "name": "Evo-RL · Learning from corrections in assembly",
+      "summary": "A finished assembly hides the number of retries. Our team selected useful actions from human corrections and autonomous attempts for further training. I drew the paper’s figures, comparing three methods by the fraction of insertion attempts that succeeded.",
       "tags": [
         "PiperX",
         "SO-101",
@@ -331,7 +335,15 @@
       "link": "github.com/MINT-SJTU/Evo-RL",
       "sections": [
         {
-          "text": "At the MinT Lab at Shanghai Jiao Tong University, we studied a two-arm assembly task on PiperX. One arm holds a sleeve while the other picks up a bolt and inserts it. Once the bolt is in, which parts of that attempt should the robot practice again?",
+          "text": "At MinT Lab at Shanghai Jiao Tong University, our team studied bolt insertion on a two-arm PiperX robot. Counting completed assemblies alone hides the retries. I plotted the share of individual attempts that succeeded. For Evo-RL, that figure was 88.24% after the first training round.",
+          "figure": {
+            "plot": "insertion",
+            "plotLabel": "Team results · Success per insertion attempt",
+            "caption": "Successful insertions divided by all attempts. SFT + Int. adds human corrections to supervised fine-tuning. The comparison uses the first round of Evo-RL, as reported in Fig. 6a."
+          }
+        },
+        {
+          "text": "One arm holds the sleeve while the other picks up the bolt, aligns it and pushes it in. Even a successful run can include several misses. Which parts should the robot practice again?",
           "figure": {
             "image": "assets/piperx-bolt-insertion.webp",
             "caption": "The two arms pick up the bolt and sleeve, align them, seat the bolt and place the assembly in a box.",
@@ -339,7 +351,8 @@
               "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
               "label": "Ye et al., Evo-RL · Fig. 4A, cropped and converted · CC BY-NC-SA 4.0"
             }
-          }
+          },
+          "heading": "What does an attempt look like?"
         },
         {
           "heading": "Which actions are worth rehearsing?",
@@ -354,14 +367,7 @@
           }
         },
         {
-          "heading": "How often does an attempt succeed?",
-          "text": "I prepared all the figures for the paper and helped write and review the final drafts. The plots show how often each insertion attempt succeeded, so repeated attempts remain visible even when the robot ultimately finished the task.",
-          "preview": true,
-          "figure": {
-            "plot": "insertion",
-            "plotLabel": "PiperX insertion · Success per attempt",
-            "caption": "Successful insertions divided by all attempts. SFT + Int. adds human corrections to supervised fine-tuning. The comparison uses the first round of Evo-RL, as reported in Fig. 6a."
-          }
+          "text": "I prepared all the figures for the paper and helped write and review the final drafts."
         }
       ]
     },
@@ -375,23 +381,23 @@
         "Reinforcement learning",
         "Perception distillation"
       ],
-      "summary": "The task was to cross a platform up to 1.2 m high using an 8 kg box. I split training into two skills, pushing the box in a low stance and stepping up onto it.",
+      "summary": "I led the online reinforcement learning experiments. To help the robot climb a platform using an 8 kg box, I trained pushing and climbing separately, then switched policies once the box was in place.",
       "sections": [
         {
-          "text": "In Task D of ATEC Track 2, a quadruped has to use a box to cross a high platform. Pushing calls for a low stance, while climbing requires the robot to stand tall and lift its legs. We trained separate policies and switched from pushing to climbing once the box reached the wall."
-        },
-        {
-          "heading": "How high should the robot lift its feet?",
-          "text": "The simulator supplied a local height map during training. In the online evaluation, the robot had to infer those heights from its sensors. We trained a GRU to estimate the map from lidar and the robot’s own motion, then fed that estimate to the existing climbing policy."
-        },
-        {
-          "heading": "Online competition results",
-          "text": "I led Team ATEpi and designed the training and evaluation pipeline, including reproductions of HIMLoco and Extreme Parkour. We scored 52 points in Track 2, placing 16th overall in the online L1 round.",
+          "text": "I led team ATEpi in Track 2 of ATEC 2026 and designed our reinforcement learning experiments and training pipeline. We scored 52 points, placing 16th overall in the L1 online round, with full marks in obstacle traversal.",
           "figure": {
             "plot": "score",
             "value": "36 / 36",
-            "caption": "Online round · Obstacle traversal"
+            "caption": "Online round · Obstacle traversal score"
           }
+        },
+        {
+          "text": "In Task D, the robot had to use an 8 kg box to climb a platform up to 1.2 m high. Pushing called for a low stance, while climbing required the robot to rise and lift its legs. We trained separate policies and switched to climbing once the box was against the wall.",
+          "heading": "Why train pushing and climbing separately?"
+        },
+        {
+          "heading": "How high should the robot lift its feet?",
+          "text": "I reproduced HIMLoco and Extreme Parkour. During training the simulator supplied terrain heights directly. For the online evaluation, we trained a GRU to estimate a local height map from lidar and the robot’s own motion, then passed it to the climbing policy."
         }
       ]
     },
@@ -465,7 +471,7 @@
       ],
       "sections": [
         {
-          "text": "My teammates and I built two smart glasses prototypes. We wanted to see if we could arrange several objects in a 3D scene with one spoken request. In the demo, we name the shape and the system works out a position for each of the six models.",
+          "text": "My teammates and I built two smart glasses prototypes to explore how one spoken instruction could move several objects. In the demo, naming a shape gives each of the six models a new position. Rotating the view lets us check the spacing.",
           "figure": {
             "video": "assets/video/agentcraft-scene.mp4",
             "caption": "Excerpt from our Rokid Spatial Joy 2025 entry. The glasses display the transcribed command, then the 3D viewer shows the arrangement. The wait between the two views is omitted.",
@@ -754,12 +760,30 @@
     {
       "image": "assets/hackathon-building.webp",
       "alt": "Hands-on collaboration at the AI Hackathon Tour, Shanghai Jiao Tong University",
-      "caption": "Testing the prototype with teammates at Shanghai Jiao Tong University’s AI Hackathon Tour."
+      "caption": "My teammates and I tested our prototype at the 2026 AI Hackathon Tour at Shanghai Jiao Tong University. We advanced to the next round.",
+      "title": "Testing a prototype"
     },
     {
-      "image": "assets/hackathon-team.webp",
-      "alt": "Photo at the Shanghai Jiao Tong University AI Hackathon Tour",
-      "caption": "Our team receiving a certificate for the next round."
+      "image": "assets/agentcraft-booth.webp",
+      "alt": "Three team members at the Agentcraft booth beside a display of 3D models at Rokid Spatial Joy",
+      "title": "Agentcraft at Rokid",
+      "caption": "I led the design and implementation of Agentcraft. A spoken instruction rearranges six 3D objects in the smart glasses.",
+      "target": "#/work/agentcraft",
+      "credit": {
+        "label": "Photo · Rokid via Lotto",
+        "url": "https://bonjour.bio/6wnis5"
+      }
+    },
+    {
+      "image": "assets/flux-s2.webp",
+      "alt": "Group photo at the opening of Flux Hackathon S2 in Nanjing",
+      "title": "Organizing Flux S2",
+      "caption": "I helped organize Flux Hackathon S2 in May 2026. Before the event, I worked with sponsors to match what they could offer with what the teams needed.",
+      "target": "#/exp/fluxverse",
+      "credit": {
+        "label": "Opening photo · NJU Alumni",
+        "url": "https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm"
+      }
     }
   ]
 }

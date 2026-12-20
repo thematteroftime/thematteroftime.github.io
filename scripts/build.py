@@ -38,6 +38,8 @@ def structure(item):
 
 for key in ('projects','experience'):
     assert list(map(structure,languages['en'][key])) == list(map(structure,languages['zh'][key])), key
+assert [(p['image'],p.get('target')) for p in languages['en']['gallery']] == [
+    (p['image'],p.get('target')) for p in languages['zh']['gallery']]
 
 @lru_cache(None)
 def fingerprint(path):
@@ -295,6 +297,17 @@ def build(code, dest):
           </nav>
         </main>"""
 
+    def gallery_card(photo):
+        title = h(photo['title'])
+        if photo.get('target'):
+            title = f'<a href="{h(photo["target"])}">{title}{arrow}</a>'
+        credit = photo.get('credit')
+        source = external(credit['url'],credit['label']) if credit else ''
+        return f"""<figure>
+          <a href="{h(photo['image'])}" target="_blank" rel="noopener">{img(photo['image'],photo['alt'])}</a>
+          <figcaption><strong>{title}</strong>{h(photo['caption'])}{source}</figcaption>
+        </figure>"""
+
     endLinks=external('https://github.com/thematteroftime','GitHub',github)
     fields={k:h(v) for k,v in u.items() if isinstance(v,str)}
     fields.update(version=version,orbit=orbit,arrow=arrow,endLinks=endLinks,
@@ -309,7 +322,7 @@ def build(code, dest):
         experience=''.join(map(experience,data['experience'])),
         schools=''.join(map(school,data['education'])),
         distinctions=''.join(map(distinction,data['honors'])),
-        photos=''.join(f'<figure><a href="{h(p["image"])}" target="_blank" rel="noopener">{img(p["image"],p["alt"])}</a><figcaption>{h(p["caption"])}</figcaption></figure>' for p in data['gallery']),
+        photos=''.join(map(gallery_card,data['gallery'])),
         details=''.join(detail(group,kind,i) for group,kind in [('projects','work'),('experience','exp')] for i in range(len(data[group]))))
     page = re.sub(r'@@(\w+)@@',lambda m:fields[m[1]],template)
     (ROOT/dest).write_text(re.sub(r' +$', '', page, flags=re.M))
