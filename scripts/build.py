@@ -134,25 +134,45 @@ def build(code, dest):
         caption = f'<figcaption>{h(item["caption"])}</figcaption>' if in_article else ''
         return f'<figure class="insertion"><div class="rates"><span>{h(item["plotLabel"])}</span>{rows}</div>{caption}</figure>'
 
-    def token_flow(item):
-        # One synchronized observation. The wrist crop is a second scale, not a third camera.
-        streams = [('environment', 8), ('wrist', 8), ('detail', 16)]
-        tiles = []
-        for (key, rows), label in zip(streams, item['labels']):
-            picture = img(f'assets/coin-patches-{key}.webp', '', full=True)
-            tiles.append(f"""<div class="stream"><div class="patches" style="--rows:{rows}">{picture}</div>
-                <span>{h(label)}</span> <b>{rows} × 16</b> = {rows * 16}</div>""")
-        return f"""<figure class="tokens">
-          <div class="token-plate">
-            <div class="token-title">{h(item['title'])}</div>
-            <div class="streams">{''.join(tiles)}</div>
-            <div class="encoder">{h(item['encoder'])}</div>
-            <div class="resampling">
-              <div><i class="features" aria-hidden="true"></i><strong>512</strong> {h(item['input'])}</div>
-              <span>{h(item['operation'])}<svg viewBox="0 0 90 12" aria-hidden="true"><path d="M1 6H88L81 1M88 6L81 11"/></svg></span>
-              <div><i class="vectors" aria-hidden="true"></i><strong>16</strong> {h(item['output'])}</div>
-            </div>
-          </div><figcaption>{h(item['caption'])}</figcaption>
+    def observation(item, thumbnail):
+        # Same 96 px source square in each view. Bounds round outwards in the 224 px inputs.
+        examples = [('locate', [(175, 149, 17, 31), (76, 74, 72, 73)]),
+                    ('align', [(123, 116, 18, 31), (128, 102, 35, 35)])]
+        assert len(item['stages']) == len(examples)
+        switches, panels = [], []
+        for i, (key, bounds) in enumerate(examples[:1] if thumbnail else examples):
+            stage = item['stages'][i]
+            if not thumbnail:
+                switches.append(f"""<label><input type="radio" name="coin-phase" value="{key}"{' checked' if not i else ''}>
+                  <span>{h(stage['name'])}</span></label>""")
+            columns = []
+            for j, (x, y, w, height) in enumerate(bounds):
+                method = ('uniform', 'focus')[j]
+                path = f'assets/vision/{key}-{method}.png'
+                photo = f'<img src="{path}" alt="{h(stage["views"][j])}" loading="lazy" decoding="async" width="224" height="224">'
+                box = f'<rect x="{x}" y="{y}" width="{w}" height="{height}"/>'
+                label = h(item['methods'][j])
+                detail = ''
+                if not thumbnail:
+                    label += f'<small>{h(stage["crop"] if j else item["baseline"])}</small>'
+                    # A CSS viewport onto the original input pixels. Keep the native aspect ratio.
+                    style = (f'aspect-ratio:{w}/{height};--scale:{22400/w:.4f}%;'
+                             f'--x:{-100*x/w:.4f}%;--y:{-100*y/height:.4f}%')
+                    detail = f"""<div class="enlargement">
+                      <div class="pixel-window" style="{style}"><img src="{path}" loading="lazy" alt=""></div>
+                      <span>{h(stage['subject'])}<b>{w} × {height} px</b></span></div>"""
+                columns.append(f"""<div class="observation-column">
+                  <div class="input-label">{label}</div>
+                  <div class="policy-frame">{photo}<svg aria-hidden="true" viewBox="0 0 224 224">{box}</svg></div>
+                  {detail}</div>""")
+            source = '' if thumbnail else f'<div class="input-camera">{h(stage["camera"])} · 224 × 224</div>'
+            panels.append(f'<div class="observation-pair {key}">{source}{"".join(columns)}</div>')
+        if thumbnail:
+            return f'<figure class="observation">{"".join(panels)}</figure>'
+        return f"""<figure class="observation">
+          <div class="stage-switch" role="radiogroup" aria-label="{h(item['selector'])}"><b>{h(item['selector'])}</b>{''.join(switches)}</div>
+          {''.join(panels)}
+          <figcaption>{h(item['caption'])}</figcaption>
         </figure>"""
 
     def stops(item):
@@ -171,8 +191,8 @@ def build(code, dest):
         plot = item.get('plot')
         if plot == 'keystrokes':
             return strokes()
-        if plot == 'token-flow':
-            return token_flow(item)
+        if plot == 'observation':
+            return observation(item, thumbnail)
         if plot == 'insertion':
             return insertion_plot(item, in_article)
         caption = h(item['caption'] if in_article else item.get('brief', item['caption']))

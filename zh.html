@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=2706866b81" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=83ef59ce34" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
-  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=e9a4158dd561" as="font" crossorigin>
+  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=99215d666679" as="font" crossorigin>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('jz-theme') || 'light' } catch {}</script>
   <style>@font-face{font-family:Garamond;src:url(assets/fonts/garamond.woff2?v=aea50442fea2) format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:Garamond;src:url(assets/fonts/garamond-Italic.woff2?v=72571c459ddf) format('woff2');font-weight:400 800;font-style:italic;font-display:swap}
-@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=e9a4158dd561) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=99215d666679) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
 :root{
   --paper:#f8f5ed;--ink:#202e2c;--type:#374641;--muted:#606862;--accent:#9c412b;
   --engraving:#365b59;--line:#c5c5b6;--light:#deddd0;--glass:rgba(248,245,237,.96);
@@ -327,34 +327,44 @@ body:has(.detail:target) #home{display:none}
 .copy figcaption a{margin-inline-start:.2em}
 .copy .passage{scroll-margin-top:8px}
 .copy figure,.measurements{margin:clamp(22px,2.5vw,32px) auto}
-/* Visual tokens. The two grids below show counts, not measured attention maps. */
-.token-plate{border-block:1px solid var(--line);padding:18px 0 16px;text-align:center;color:var(--engraving);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
-.token-title{font-weight:500;color:var(--ink);font-size:16px;margin-bottom:14px}
-.streams{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px;align-items:center}
-.stream{font-size:13px;color:var(--muted);white-space:nowrap}
-.stream span{display:block;color:var(--type);font-size:14px;margin:6px 0 1px}
-.stream b{font-weight:400}
-.patches{position:relative;aspect-ratio:16/var(--rows)}
-.detail .patches img{position:absolute;inset:0;height:100%;max-height:none}
-.patches::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#fff4 1px,transparent 1px),linear-gradient(to bottom,#fff4 1px,transparent 1px);background-size:6.25% calc(100% / var(--rows));box-shadow:inset 0 0 0 1px #0001}
-.encoder{display:flex;align-items:center;gap:14px;margin:17px 0;font-size:14px}
-.encoder::before,.encoder::after{content:"";height:1px;flex:1;background:var(--line)}
-.resampling{display:grid;grid-template-columns:1fr auto 1fr;max-width:530px;align-items:center;margin:auto}
-.resampling i{display:block;margin:0 auto 6px;width:min(100%,154px);aspect-ratio:2;background:radial-gradient(circle closest-side,currentColor 59%,transparent 76%) 0 0 / 3.125% 6.25%}
-.resampling .vectors{color:var(--accent);background-size:12.5% 50%}
-.resampling strong{font:500 32px/1 var(--serif);vertical-align:-.07em;color:var(--ink);margin-right:3px}
-.resampling span{margin-bottom:36px;color:var(--muted)}
-.resampling svg{display:block;width:clamp(64px,12vw,106px);fill:none;stroke:currentColor;stroke-width:1.25;margin:2px auto}
-@media(max-width:580px){
-  .token-title{font-size:14px;text-wrap:balance}
-  .streams{grid-template-columns:1fr 1fr;gap:12px 16px}
-  .stream:last-child{grid-area:1/2/3/3}
-  .stream span{margin:3px 0 0;font-size:13px}
-  .stream,.resampling{font-size:12px}
-  .resampling i{width:100%;max-width:130px}
-  .resampling strong{display:block;font-size:28px;margin:0}
-  .resampling span{font-size:12px;margin:0 6px 50px}
-  .resampling svg{width:100%;max-width:67px}
+/* The paper's uniform and stage-aware inputs, shown at an identical scale. */
+.copy .observation{max-width:696px}
+.stage-switch{display:flex;align-items:center;gap:4px;border-block:1px solid var(--line);font-size:14px;line-height:1.4}
+.stage-switch b{color:var(--muted);font-weight:400;margin-right:8px}
+.stage-switch label{position:relative;cursor:pointer}
+.stage-switch input{position:absolute;width:1px;height:1px;opacity:0}
+.stage-switch span{display:block;padding:11px clamp(8px,1.6vw,16px)}
+.input-label small{font-size:13px;font-weight:400}
+.stage-switch input:checked+span{color:var(--accent);box-shadow:inset 0 -2px var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);font-weight:600}
+.stage-switch input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.stage-switch label:hover span{color:var(--accent)}
+.observation-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(10px,2vw,22px)}
+.input-camera{grid-column:1/-1;text-align:right;color:var(--muted);font-size:13px;line-height:20px;margin:-32px 0 26px;pointer-events:none}
+.observation-pair.align,.observation:has([value="align"]:checked) .locate{display:none}
+.observation:has([value="align"]:checked) .align{display:grid}
+.input-label{display:flex;align-items:baseline;justify-content:center;gap:.7em;font-weight:600;font-size:16px;color:var(--ink);margin-bottom:7px}
+.input-label small{color:var(--muted)}
+.policy-frame,.pixel-window{position:relative;overflow:hidden}
+.policy-frame{aspect-ratio:1}
+.observation .policy-frame img{width:100%;height:auto;max-height:none}
+.policy-frame svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:white;stroke-width:1.15;filter:drop-shadow(0 0 1px #000b)}
+.enlargement{display:flex;gap:clamp(12px,2vw,24px);justify-content:center;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.pixel-window{height:clamp(82px,8vw,106px)}
+.detail .pixel-window img{position:absolute;left:var(--x);top:var(--y);width:var(--scale);max-width:none;height:auto;max-height:none;image-rendering:pixelated}
+.enlargement b{display:block;color:var(--type);font-size:16px;font-variant-numeric:tabular-nums;font-weight:500}
+.preview .input-label{margin:0;padding:4px;font-size:12px;color:var(--engraving);font-weight:500}
+.preview .observation-pair{gap:6px}
+.preview .policy-frame svg{stroke-width:2}
+@media(max-width:600px){
+  .stage-switch{justify-content:center;font-size:13px}
+  .stage-switch b{margin-right:0}
+  .stage-switch span{padding:11px 7px}
+  .input-label{display:block;text-align:center;font-size:14px}
+  .input-label small{display:block;font-size:12px}
+  .input-camera{margin:9px 0 7px;text-align:center;font-size:12px}
+  .enlargement{flex-direction:column;gap:6px;padding:10px 0;text-align:center}
+  .enlargement b{font-size:14px}
+  .policy-frame svg{stroke-width:1.65}
 }
 .measurements{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
 .measurements caption{font:500 19px/1.5 var(--serif);margin-bottom:12px;text-align:left}
@@ -512,7 +522,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=2706866b81" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=83ef59ce34" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -520,7 +530,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">研究与实践</a><a href="#fieldnotes">实验室之外</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=2706866b81" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=83ef59ce34" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -661,8 +671,14 @@ body:has(.detail:target) #home{display:none}
         <div class="catalog"><article class="project active-vision" id="entry-active-vision">
           <div class="project-meta"><span class="date">2026 年</span><span>PAIRS · 阶段工作已完成</span></div>
           <div class="project-text"><h3><a href="#/work/active-vision">主动视觉 · 机器人操作中的信息压缩<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>从夹起硬币到把它投入存钱罐，机械臂需要看清的地方一直在变。我们跟着动作选出关键区域，把外围画面像素化，再把视觉特征压缩成少量 token，供模型预测下一步动作。</p></div>
-          <div class="preview"><figure><div class="comparison"><div><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/preview/coin-source.webp" alt="桌上的粉色存钱罐和右边的硬币。" loading="lazy" width="448" height="252" decoding="async"></div><span>相机原图</span></div><div><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-periphery.webp" alt="同一帧中，硬币边缘依然清楚，存钱罐和周围环境呈现为色块。" loading="lazy" width="448" height="252" decoding="async"></div><span>保留硬币细节</span></div></div></figure></div>
+          <p>夹硬币时，机械臂要看清硬币的边缘。投币时，它要看清硬币和槽口之间的空隙。我们根据动作阶段切换相机和取景范围，让关键细节在有限的画面里占更多像素。</p></div>
+          <div class="preview"><figure class="observation"><div class="observation-pair locate"><div class="observation-column">
+                  <div class="input-label">基线</div>
+                  <div class="policy-frame"><img src="assets/vision/locate-uniform.png" alt="桌上的硬币只占整幅画面右下角的一小块。" loading="lazy" decoding="async" width="224" height="224"><svg aria-hidden="true" viewBox="0 0 224 224"><rect x="175" y="149" width="17" height="31"/></svg></div>
+                  </div><div class="observation-column">
+                  <div class="input-label">主动视觉</div>
+                  <div class="policy-frame"><img src="assets/vision/locate-focus.png" alt="从同一帧取出硬币附近的区域，能看到硬币边缘和支架。" loading="lazy" decoding="async" width="224" height="224"><svg aria-hidden="true" viewBox="0 0 224 224"><rect x="76" y="74" width="72" height="73"/></svg></div>
+                  </div></div></figure></div>
         </article><article class="project evo-rl" id="entry-evo-rl">
           <div class="project-meta"><span class="date">2026 年</span><span>MinT · 论文图表与写作</span></div>
           <div class="project-text"><h3><a href="#/work/evo-rl">Evo-RL · 真机强化学习<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
@@ -809,22 +825,34 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026 年</span>PAIRS · 阶段工作已完成</div>
             <h1>主动视觉<span class="divider"> · </span><span class="topic">机器人操作中的信息压缩</span></h1>
-            <div class="copy"><div class="passage" id="note-active-vision-0"><p>机械臂夹取硬币时，需要看清硬币的边缘。等它移到存钱罐上方，狭窄的投币口就成了关键。如果把整幅画面一起缩小，这些细节很容易丢失。因此，我们会随着动作的变化调整画面中保持清晰的区域。</p><figure><div class="comparison"><a href="assets/coin-source.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-source.webp" alt="桌上的粉色存钱罐和右边的硬币。" loading="lazy" width="1280" height="720" decoding="async"></div><span>相机原图</span></a><a href="assets/coin-periphery.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-periphery.webp" alt="同一帧中，硬币边缘依然清楚，存钱罐和周围环境呈现为色块。" loading="lazy" width="448" height="252" decoding="async"></div><span>保留硬币细节</span></a></div><figcaption>两张图取自同一帧。预先指定硬币的位置后，存钱罐变成了色块，硬币的边缘依然清楚。点图可查看完整画面。 </figcaption></figure></div><div class="passage" id="note-active-vision-1"><h2>从桌面找到硬币，再对准投币口</h2><p>夹爪靠近硬币时，容易挡住外部相机。换到腕部视角，就能看清硬币是否落在两指之间。夹起后，先用外部相机找到存钱罐，再切回腕部相机，观察硬币和红色槽口是否对齐。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-focus-replay.webp" width="1208" height="432" aria-label="实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><source media="(max-width: 900px)" src="assets/video/compact/coin-focus-replay.mp4?v=8439521f8808" type="video/mp4"><source src="assets/video/coin-focus-replay.mp4?v=adf072bc9427" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="外部相机 · 找到桌上的硬币" aria-pressed="true"><i>0:00</i> 定位</button><button type="button" data-time="1.5" data-result="腕部相机 · 看清两指间的硬币" aria-pressed="false"><i>0:01.5</i> 夹取</button><button type="button" data-time="8.6" data-result="外部相机 · 找到存钱罐" aria-pressed="false"><i>0:08.6</i> 转移</button><button type="button" data-time="9.6" data-result="腕部相机 · 对齐硬币和槽口" aria-pressed="false"><i>0:09.6</i> 对准</button><button type="button" data-time="15.7" data-result="外部相机 · 夹爪离开存钱罐" aria-pressed="false"><i>0:15.7</i> 撤离</button></div><div class="sample travel"><span>当前视角</span><output>外部相机 · 找到桌上的硬币</output></div><figcaption>实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。 <a href="assets/video/coin-focus-replay.mp4?v=adf072bc9427" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-active-vision-2"><h2>怎样减少视觉 token？</h2><p>像素化决定了画面中哪些细节能保留下来。要减少传给动作模型的视觉 token，还需要在编码后做一次重采样。以对准投币口为例，我们保留两路全景，再从腕部原图截取硬币和槽口的特写。三幅图一共分成 512 个图块，每个图块都由同一个视觉编码器提取特征。</p><figure class="tokens">
-          <div class="token-plate">
-            <div class="token-title">对准投币口 · 两台相机，三路输入</div>
-            <div class="streams"><div class="stream"><div class="patches" style="--rows:8"><img src="assets/coin-patches-environment.webp" alt="" loading="lazy" width="256" height="128" decoding="async"></div>
-                <span>外部全景</span> <b>8 × 16</b> = 128</div><div class="stream"><div class="patches" style="--rows:8"><img src="assets/coin-patches-wrist.webp" alt="" loading="lazy" width="256" height="128" decoding="async"></div>
-                <span>腕部全景</span> <b>8 × 16</b> = 128</div><div class="stream"><div class="patches" style="--rows:16"><img src="assets/coin-patches-detail.webp" alt="" loading="lazy" width="256" height="256" decoding="async"></div>
-                <span>腕部特写</span> <b>16 × 16</b> = 256</div></div>
-            <div class="encoder">共享视觉编码器（ViT）</div>
-            <div class="resampling">
-              <div><i class="features" aria-hidden="true"></i><strong>512</strong> 图块特征</div>
-              <span>重采样<svg viewBox="0 0 90 12" aria-hidden="true"><path d="M1 6H88L81 1M88 6L81 11"/></svg></span>
-              <div><i class="vectors" aria-hidden="true"></i><strong>16</strong> 视觉 token</div>
-            </div>
-          </div><figcaption>每个点代表一个特征向量。模型用 16 个可学习的查询，通过交叉注意力汇总不同位置的信息，得到 16 个视觉 token。动作模型再结合机器人当前的状态，预测接下来的一连串动作。</figcaption>
-        </figure></div><div class="passage" id="note-active-vision-3"><p>我负责采集和清洗示教数据、微调模型，并参与仿真和真机测试。在螺母装配任务中，我还用 Qwen 判断动作阶段，用 GroundingDINO 定位夹爪和零件，检查对准时能否保留螺母与螺柱之间的间隙。</p></div></div>
+            <div class="copy"><div class="passage" id="note-active-vision-0"><p>相机拍下的是 1280 × 720 的画面，模型接收的是 224 × 224 的图像。把整帧画面压成正方形，硬币就变得又小又窄。我们根据机械臂当前的动作，先选相机和取景区域，再把选中的画面缩放到同样的尺寸。</p><figure class="observation">
+          <div class="stage-switch" role="radiogroup" aria-label="切换阶段"><b>切换阶段</b><label><input type="radio" name="coin-phase" value="locate" checked>
+                  <span>定位硬币</span></label><label><input type="radio" name="coin-phase" value="align">
+                  <span>对准投币口</span></label></div>
+          <div class="observation-pair locate"><div class="input-camera">外部相机 · 224 × 224</div><div class="observation-column">
+                  <div class="input-label">基线<small>整帧缩放</small></div>
+                  <div class="policy-frame"><img src="assets/vision/locate-uniform.png" alt="桌上的硬币只占整幅画面右下角的一小块。" loading="lazy" decoding="async" width="224" height="224"><svg aria-hidden="true" viewBox="0 0 224 224"><rect x="175" y="149" width="17" height="31"/></svg></div>
+                  <div class="enlargement">
+                      <div class="pixel-window" style="aspect-ratio:17/31;--scale:1317.6471%;--x:-1029.4118%;--y:-480.6452%"><img src="assets/vision/locate-uniform.png" loading="lazy" alt=""></div>
+                      <span>硬币周围<b>17 × 31 px</b></span></div></div><div class="observation-column">
+                  <div class="input-label">主动视觉<small>围绕硬币取景</small></div>
+                  <div class="policy-frame"><img src="assets/vision/locate-focus.png" alt="从同一帧取出硬币附近的区域，能看到硬币边缘和支架。" loading="lazy" decoding="async" width="224" height="224"><svg aria-hidden="true" viewBox="0 0 224 224"><rect x="76" y="74" width="72" height="73"/></svg></div>
+                  <div class="enlargement">
+                      <div class="pixel-window" style="aspect-ratio:72/73;--scale:311.1111%;--x:-105.5556%;--y:-101.3699%"><img src="assets/vision/locate-focus.png" loading="lazy" alt=""></div>
+                      <span>硬币周围<b>72 × 73 px</b></span></div></div></div><div class="observation-pair align"><div class="input-camera">腕部相机 · 224 × 224</div><div class="observation-column">
+                  <div class="input-label">基线<small>整帧缩放</small></div>
+                  <div class="policy-frame"><img src="assets/vision/align-uniform.png" alt="腕部相机拍到整个存钱罐，夹爪与红色槽口位于画面中央。" loading="lazy" decoding="async" width="224" height="224"><svg aria-hidden="true" viewBox="0 0 224 224"><rect x="123" y="116" width="18" height="31"/></svg></div>
+                  <div class="enlargement">
+                      <div class="pixel-window" style="aspect-ratio:18/31;--scale:1244.4444%;--x:-683.3333%;--y:-374.1935%"><img src="assets/vision/align-uniform.png" loading="lazy" alt=""></div>
+                      <span>槽口局部<b>18 × 31 px</b></span></div></div><div class="observation-column">
+                  <div class="input-label">主动视觉<small>腕部固定窗口</small></div>
+                  <div class="policy-frame"><img src="assets/vision/align-focus.png" alt="从同一帧取出腕部相机的固定窗口，放大夹爪、硬币和红色投币口。" loading="lazy" decoding="async" width="224" height="224"><svg aria-hidden="true" viewBox="0 0 224 224"><rect x="128" y="102" width="35" height="35"/></svg></div>
+                  <div class="enlargement">
+                      <div class="pixel-window" style="aspect-ratio:35/35;--scale:640.0000%;--x:-365.7143%;--y:-291.4286%"><img src="assets/vision/align-focus.png" loading="lazy" alt=""></div>
+                      <span>槽口局部<b>35 × 35 px</b></span></div></div></div>
+          <figcaption>白框对应原图中同一块 96 × 96 像素的区域。下方是白框内的局部放大图，数字表示这块区域在两种输入中各占多少像素。</figcaption>
+        </figure></div><div class="passage" id="note-active-vision-1"><h2>哪些细节可以省去？</h2><p>找硬币时，知道存钱罐在哪儿就能帮机械臂确定方位，罐子表面的花纹并不重要。我们也试过保留完整视野，把目标以外的区域处理成较大的色块。</p><figure><div class="comparison"><a href="assets/coin-source.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-source.webp" alt="桌上的粉色存钱罐和右边的硬币。" loading="lazy" width="1280" height="720" decoding="async"></div><span>相机原图</span></a><a href="assets/coin-periphery.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-periphery.webp" alt="同一帧中，硬币边缘依然清楚，存钱罐和周围环境呈现为色块。" loading="lazy" width="448" height="252" decoding="async"></div><span>保留硬币细节</span></a></div><figcaption>这次我们预先标出了硬币的位置。处理后，硬币的边缘依然清楚，存钱罐只留下大致轮廓。 </figcaption></figure></div><div class="passage" id="note-active-vision-2"><h2>从夹取到对准，视角怎样切换？</h2><p>夹爪靠近硬币时，机械臂可能挡住外部相机的视线。这时从腕部看，正好能判断硬币是否落在两指之间。夹起硬币后，我们切回外部相机寻找存钱罐，最后再从腕部观察硬币和红色槽口是否对齐。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-focus-replay.webp" width="1208" height="432" aria-label="实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><source media="(max-width: 900px)" src="assets/video/compact/coin-focus-replay.mp4?v=8439521f8808" type="video/mp4"><source src="assets/video/coin-focus-replay.mp4?v=adf072bc9427" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="外部相机 · 找到桌上的硬币" aria-pressed="true"><i>0:00</i> 定位</button><button type="button" data-time="1.5" data-result="腕部相机 · 看清两指间的硬币" aria-pressed="false"><i>0:01.5</i> 夹取</button><button type="button" data-time="8.6" data-result="外部相机 · 找到存钱罐" aria-pressed="false"><i>0:08.6</i> 转移</button><button type="button" data-time="9.6" data-result="腕部相机 · 对齐硬币和槽口" aria-pressed="false"><i>0:09.6</i> 对准</button><button type="button" data-time="15.7" data-result="外部相机 · 夹爪离开存钱罐" aria-pressed="false"><i>0:15.7</i> 撤离</button></div><div class="sample travel"><span>当前视角</span><output>外部相机 · 找到桌上的硬币</output></div><figcaption>实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。 <a href="assets/video/coin-focus-replay.mp4?v=adf072bc9427" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-active-vision-3"><h2>图像编码后，怎样减少视觉 token？</h2><p>前面的取景方式改变了像素的分配，图像尺寸保持不变。在另一组投币实验中，我们进一步压缩了编码后的视觉特征。对准投币口时，两路全景和一张腕部特写共提供 512 个图块特征。模型通过交叉注意力将它们汇总成 16 个视觉 token，再结合机器人的状态预测动作。</p></div><div class="passage" id="note-active-vision-4"><p>我负责采集和清洗示教数据、微调模型，并参与仿真和真机测试。在螺母装配任务中，我还用 Qwen 判断动作阶段，用 GroundingDINO 定位夹爪和零件，检查对准时能否保留螺母与螺柱之间的间隙。</p></div></div>
             <div class="references">双相机示教 · 区域选择 · 视觉 token 压缩</div>
           </article>
           <nav class="turn">

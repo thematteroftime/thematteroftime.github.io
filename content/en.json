@@ -264,10 +264,45 @@
         "Region selection",
         "Visual token compression"
       ],
-      "summary": "To pick up a coin, a robot needs to see its edge. To deposit it, the robot also needs to see the slot. We shift the area of sharp focus as the task progresses, pixelate the periphery and compress the visual features into a small set of tokens for action prediction.",
+      "summary": "A robot needs a clear view of the coin’s edge to pick it up, then a close look at the gap between the coin and the slot. We switch cameras and adjust the crop so the details that matter at each stage occupy more pixels.",
       "sections": [
         {
-          "text": "A robot has to put a coin into a piggy bank. Shrinking the entire image can blur both the coin’s edge and the narrow slot. We explored how to preserve different levels of detail across the scene, starting with the coin on the table.",
+          "text": "The camera captures a 1280 × 720 frame, but the policy takes a 224 × 224 image. Squeezing the whole frame into a square makes the coin small and narrow. We choose the camera and a square region for the current stage of the task, then resize that region to the same input size.",
+          "figure": {
+            "plot": "observation",
+            "selector": "Stage",
+            "methods": [
+              "Baseline",
+              "Active vision"
+            ],
+            "stages": [
+              {
+                "name": "Locate the coin",
+                "camera": "External camera",
+                "subject": "Coin region",
+                "views": [
+                  "The coin occupies a small area near the lower right of the full frame.",
+                  "A crop from the same frame shows the rim of the coin and its holder."
+                ],
+                "crop": "Crop around coin"
+              },
+              {
+                "name": "Align with the slot",
+                "camera": "Wrist camera",
+                "subject": "Slot detail",
+                "views": [
+                  "The wrist camera shows the entire piggy bank with the gripper near the red slot.",
+                  "A fixed window from the same wrist frame gives a closer view of the gripper, the coin and the slot."
+                ],
+                "crop": "Fixed wrist crop"
+              }
+            ],
+            "caption": "The white boxes mark the same 96 × 96 pixel region in the source frame. The close-ups below show how many pixels that region occupies in each input.",
+            "baseline": "Full frame"
+          }
+        },
+        {
+          "text": "When locating the coin, the position of the piggy bank gives a useful point of reference. The pattern on its surface matters less. We also tried keeping the full field of view and pixelating the periphery while preserving the edge of the coin.",
           "figure": {
             "photos": [
               {
@@ -281,18 +316,19 @@
                 "alt": "The same frame with a sharp coin and a pixelated piggy bank and background."
               }
             ],
-            "caption": "Two crops of the same frame. We supplied the coin location for this example. The piggy bank turns into blocks of color while the coin’s edge stays sharp. Open either image to see the full frame.",
+            "caption": "Here we specified the location of the coin in advance. The outline of the piggy bank remains visible on the right, with its surface details reduced to blocks.",
             "framing": [
               1.6,
               83,
               92
             ],
             "plot": "matched-frame"
-          }
+          },
+          "heading": "How much background detail do we need?"
         },
         {
-          "heading": "From locating the coin to lining it up",
-          "text": "As the gripper approaches the coin, it can block the external camera. The wrist camera shows the coin between the fingers. After the grasp, the external view helps locate the piggy bank. The wrist view then reveals whether the coin’s edge lines up with the red slot.",
+          "heading": "When does the view change?",
+          "text": "As the gripper approaches the coin, the arm can block the external camera. The wrist view shows whether the coin is between the fingers. After the grasp, the external camera helps locate the piggy bank. The wrist view then shows how the coin lines up with the red slot.",
           "figure": {
             "video": "assets/video/coin-focus-replay.mp4",
             "caption": "Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage.",
@@ -327,22 +363,8 @@
           }
         },
         {
-          "heading": "How do we reduce the token count?",
-          "text": "Pixelation determines which details stay visible. To reduce the number of visual tokens passed to the action model, we resample the features after encoding. As the gripper aligns the coin with the slot, we keep both camera views and take a close-up of the coin and slot from the original wrist image. A shared vision encoder extracts features from 512 patches across these three images.",
-          "figure": {
-            "plot": "token-flow",
-            "title": "Coin alignment · Two cameras, three inputs",
-            "labels": [
-              "External view",
-              "Wrist view",
-              "Wrist crop"
-            ],
-            "encoder": "Shared vision encoder (ViT)",
-            "input": "patch features",
-            "operation": "Resampling",
-            "output": "visual tokens",
-            "caption": "Each dot represents a feature vector. Through cross-attention, each of 16 learned queries combines information from different parts of the scene into one visual token. The action model uses these 16 tokens and the current robot state to predict a sequence of actions."
-          }
+          "heading": "Reducing the token count after encoding",
+          "text": "The comparison above changes which details are visible at a fixed input size. In a separate coin experiment, we compressed the encoded features. During alignment, the two wide views and a wrist close-up supplied 512 patch features. Cross-attention pooled them into 16 visual tokens, which the policy used alongside the robot state to predict actions."
         },
         {
           "text": "I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. For nut assembly, I also used Qwen to identify the task stage and GroundingDINO to locate the gripper and parts. I checked whether the selected regions preserved the gap between the nut and stud during alignment."
