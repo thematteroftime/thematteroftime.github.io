@@ -56,83 +56,21 @@
     "paper": "Paper"
   },
   "research": [
-    "piano",
     "tactile",
     "svsdf",
     "rokid-review"
   ],
   "projects": [
     {
-      "id": "piano",
-      "year": "2026.12 – Present",
-      "role": "Piano · Contact simulation",
-      "name": "Two ways to press the same piano key",
-      "summary": "I set up three keys in simulation and had the index finger press the middle one. With the pad of the finger, only the middle key moved. With the tip, the key on the left also sank 3.44 mm.",
-      "tags": [
-        "Piano",
-        "Tactile feedback",
-        "Reinforcement learning"
-      ],
-      "related": [
-        "tactile"
-      ],
-      "sections": [
-        {
-          "text": "In both trials the index finger pressed the middle key down 10 mm. What changed was the finger’s posture. With the pad on the key, the key to the left stayed still. When I curled the finger to press with the tip, the left key moved down 3.44 mm as well.",
-          "figure": {
-            "video": "assets/video/piano-three-keys.mp4",
-            "caption": "The heat map shows simulated contact force. Brighter areas carry more load.",
-            "brief": "The brightest spot on the right shows where contact force is highest. Watch how it shifts between presses.",
-            "steps": [
-              [
-                0,
-                "Finger pad",
-                "Middle 10.00 mm   ·   Left 0.00 mm"
-              ],
-              [
-                7,
-                "Fingertip",
-                "Middle 10.00 mm   ·   Left 3.44 mm"
-              ]
-            ],
-            "readout": "Peak travel"
-          }
-        },
-        {
-          "text": "As the finger curled, the brightest patch on the heat map shifted. I want to test whether a physical tactile sensor could detect that shift before the neighboring key starts to move."
-        },
-        {
-          "text": "In a separate experiment I fixed the wrist and shortened the press command from 200 ms to 80 ms. The fingertip produced a larger peak force, yet the key traveled less. I saw the same pattern with the pad.",
-          "heading": "Does a faster press move the key farther?",
-          "figure": {
-            "video": "assets/video/piano-contact.mp4",
-            "caption": "Fixed wrist and a 120 ms command. The tip is on the left and the pad on the right. Blue marks key travel."
-          }
-        },
-        {
-          "figure": {
-            "plot": "keystrokes"
-          }
-        },
-        {
-          "text": "I’m studying how to train a piano policy with reinforcement learning. I want to reward pressing and releasing on time while limiting force on neighboring keys. Starting from identical hand poses, I plan to compare policies with and without touch by counting unintended presses and measuring timing errors.",
-          "heading": "Learning to control a keystroke"
-        }
-      ]
-    },
-    {
       "id": "tactile",
       "year": "2026.12 – Present",
-      "role": "Tactile feedback · Simulation",
+      "role": "Robotic hands · Simulated touch",
       "name": "How can fingers use touch to adjust force?",
       "summary": "When I lowered the supports under two of the five fingers, the simulated hand tipped to one side. Letting the hand adjust its joints in response to the load on each finger reduced peak palm tilt from 10.8° to 2.8°.",
       "tags": [
         "Tactile feedback",
         "Balance control",
         "Dynamics simulation"
-      ],
-      "related": [
-        "piano"
       ],
       "sections": [
         {
@@ -193,6 +131,10 @@
               ]
             ]
           }
+        },
+        {
+          "heading": "How much force does a keystroke need?",
+          "text": "A hand holding a part has time to tighten its grip. A pianist’s finger has much less time to adjust. In simulation, I fixed the wrist and shortened the downward motion from 200 to 80 milliseconds. Peak fingertip force rose, yet the key moved less. I plan to train policies with and without touch to see whether feedback helps the hand play on time and avoid neighboring keys."
         }
       ]
     },
@@ -582,19 +524,18 @@
       "org": "Shanghai Innovation Institute",
       "role": "Dexterous manipulation and touch",
       "related": [
-        "piano",
         "tactile"
       ],
       "points": [
         {
-          "project": "piano",
-          "label": "Piano playing",
-          "text": "I compare simulated keystrokes and study how touch and reinforcement learning might reduce stray notes."
-        },
-        {
           "project": "tactile",
           "label": "Tactile feedback",
           "text": "I simulate how fingers share a load and adjust their grip when a part is pushed sideways."
+        },
+        {
+          "project": null,
+          "label": "Piano playing",
+          "text": "I compare key travel and accidental presses on neighboring keys across simulated keystrokes."
         },
         {
           "project": null,

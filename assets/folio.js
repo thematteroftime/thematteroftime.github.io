@@ -226,6 +226,11 @@ language.addEventListener('click', e => {
   } catch {}
 });
 function route() {
+  // The former piano study is now part of the tactile feedback project.
+  if (location.hash === '#/work/piano' || location.hash === '#entry-piano') {
+    location.replace(location.hash.replace('piano','tactile'));
+    return;
+  }
   syncMotion();
   const article = currentArticle();
   document.title = article ? article.querySelector('h1').textContent + ' · ' + homeTitle : homeTitle;
