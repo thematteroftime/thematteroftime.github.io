@@ -142,16 +142,16 @@
       "id": "svsdf",
       "year": "2026.08 – Present",
       "role": "SVSDF · 3D trajectory planning",
-      "name": "Why roll on a nearly straight path?",
+      "name": "Planning body roll through a twisting passage",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "summary": "I compared two points about 45 metres apart in a twisting passage on the Neon course. The directions of travel differ by just 4.6°, yet the green arrows marking the top of the body are 162.5° apart.",
+      "summary": "The openings along the spiral section of the Neon course gradually rotate. I plan the body’s roll together with its forward motion so the side panels can follow the changing orientation of the openings.",
       "sections": [
         {
-          "text": "The centreline runs almost straight through this section of the Neon course, but the surrounding frames twist along its length. To leave room for the side panels, the planner has to decide where to start rolling the body and how far to turn it.",
+          "text": "Over the 60-metre spiral section of the Neon course, the reference orientation rotates by 180° from entrance to exit. The body needs to roll with the passage. My goal is to plan how far it should roll at each position and how to move smoothly between those orientations.",
           "figure": {
             "photos": [
               {
@@ -165,13 +165,13 @@
                 "alt": "Farther along the same passage the body still travels to the right, but the green arrow now points down."
               }
             ],
-            "brief": "Blue shows the direction of travel, orange marks the nose and green points out from the top of the body.",
-            "caption": "Two frames from the same simulated trajectory, about 45 metres apart. Blue marks the direction of travel, orange the nose and green the top of the body. The blue arrows differ by 4.6° and the green arrows by 162.5°."
+            "brief": "The green arrow points from the top of the body and turns with it. Blue shows the direction of travel and orange marks the nose.",
+            "caption": "Two positions about 45 metres apart on the same simulated trajectory. As the body rolls with the passage, the green arrows marking the top of the body point 162.5° apart. The directions of travel (blue) differ by 4.6°. Orange marks the nose."
           }
         },
         {
           "heading": "Connecting poses into a continuous motion",
-          "text": "I tested trajectory fitting on three simulated courses. On Neon, the search produced 180 poses, each with a position and orientation. I used MINCO to fit the position curve and connected the orientations in the rotation space SO(3). The resulting 179 timed segments let me replay the motion and look for turns that are too abrupt."
+          "text": "I tested trajectory fitting on three simulated courses. On Neon, the search produced 180 poses, each with a position and orientation. I used MINCO to fit the position curve and connected the orientations in the rotation space SO(3). I can replay the resulting 179 timed segments to see how smoothly the body rolls as it advances."
         },
         {
           "text": "This fitting pass did not impose collision constraints. I still need to check clearance along the full curve and verify that angular speed and angular acceleration stay within the motion limits."
