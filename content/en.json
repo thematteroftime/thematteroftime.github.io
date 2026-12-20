@@ -36,7 +36,6 @@
     "menu": "Menu",
     "skip": "Skip to content",
     "code": "Repository",
-    "platform": "Platform reference",
     "showCourses": "Selected courses",
     "play": "Play",
     "pause": "Pause background motion",
@@ -58,7 +57,8 @@
     "focusLabels": [
       "Camera frame",
       "Focus output"
-    ]
+    ],
+    "paper": "Paper"
   },
   "research": [
     "piano",
@@ -243,7 +243,7 @@
     },
     {
       "id": "active-vision",
-      "year": "From Aug 2026",
+      "year": "2026",
       "role": "PAIRS · Phase complete",
       "name": "Active vision · From the workbench to the nut",
       "body": "Placing a nut over a bolt starts with finding both parts and ends with aligning a small opening. Shrinking the whole image can blur the rim and the threads together. I kept both views, preserving detail in selected regions and reducing it elsewhere.",
@@ -328,20 +328,22 @@
       ]
     },
     {
-      "id": "openarm",
+      "id": "evo-rl",
       "year": "2026",
-      "role": "MINT · Systems integration",
-      "name": "OpenArm VR teleoperation",
-      "body": "I helped integrate OpenArm with a Jetson Orin so an operator could control the arms from a Quest 3 on a different network.\n\nI compare controller commands and arm feedback on a shared timeline. When motion stops unexpectedly, I use the logs to trace what happened during connection, session handoff and command delivery.",
+      "role": "MinT · Real-world RL",
+      "name": "Evo-RL · Learning from corrections",
+      "summary": "A robot can fumble several times before it inserts a bolt. We train the next policy on human corrections and on selected parts of successful trials.",
+      "body": "Which parts of a successful trial are worth repeating? At the MinT Lab at Shanghai Jiao Tong University, we studied this question on a two-arm PiperX setup. One arm holds a sleeve while the other picks up a bolt, aligns it and inserts it. A successful run can still include several missed attempts.\n\nEvo-RL keeps the original demonstrations. When a person takes over and helps the robot finish a task, we keep the segment they controlled. A value model also identifies actions in demonstrations and successful autonomous runs that did better than the policy would typically do from the same state. We sample these segments more often in the next round of training.\n\nI prepared all the figures for the paper and helped write and review the final drafts. The plots show how often each insertion attempt succeeded, so repeated attempts remain visible even when the robot ultimately finished the task.",
       "tags": [
-        "OPENARM",
-        "Meta Quest 3",
-        "Jetson Orin"
+        "PiperX",
+        "SO-101",
+        "arXiv:2610.13345"
       ],
-      "image": "assets/openarm-platform-reference.webp",
-      "caption": "OpenArm reference image from Enactic’s official OpenArm repository.",
-      "link": "github.com/enactic/openarm",
-      "summary": "I use a Quest 3 to teleoperate OpenArm across networks and log commands alongside the arm’s response."
+      "plot": "insertion",
+      "plotLabel": "PiperX insertion · Success per attempt",
+      "caption": "Successful insertions divided by all attempts. SFT + Int. adds human corrections to supervised fine-tuning. The comparison uses the first round of Evo-RL, as reported in Fig. 6a.",
+      "paper": "arxiv.org/abs/2610.13345",
+      "link": "github.com/MINT-SJTU/Evo-RL"
     },
     {
       "id": "atec",
@@ -439,10 +441,10 @@
     },
     {
       "id": "pairs",
-      "year": "From Aug 2026",
+      "year": "2026.08 – Present",
       "org": "HKUST (Guangzhou) · PAIRS Lab",
       "role": "Research intern · Part-time, remote",
-      "body": "During my remote part-time internship at PAIRS, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target.\n\nI collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded.",
+      "body": "At PAIRS, I work remotely as a part-time research intern. For our active vision project, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target.\n\nI collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded.",
       "related": "active-vision",
       "points": [
         {
@@ -460,25 +462,20 @@
     {
       "id": "evomind",
       "year": "2026.07 – Present",
-      "org": "Shanghai Jiao Tong University · MINT Lab",
+      "org": "Shanghai Jiao Tong University · MinT Lab",
       "role": "Robotics research intern · Full-time, on site",
-      "body": "At MINT I worked on real-world reinforcement learning experiments. I adapted starVLA to different benchmarks, helped calibrate an extended seven-axis SO101, and worked on data collection, training, and inference on Piper. I also deployed a Jetson Orin and set up the data link for Quest 3 teleoperation of OpenArm across local networks.\n\nI made all the figures for Evo-RL and contributed to late-stage writing and detailed review. The paper was submitted to ICRA 2027.\n\nFor Learn the Task, Not the Schedule, which studies spurious coupling in bimanual data, I surveyed bimanual demonstration datasets and traced the scheduling coverage figures back to their sources. That paper was submitted to ICLR 2027.",
-      "related": "openarm",
+      "body": "My main project at MinT is Evo-RL. We study how human corrections and the robot’s own experience can improve manipulation policies. I prepared all the figures and helped write and review the manuscript, which we submitted to ICRA 2027.\n\nI helped calibrate a seven-axis SO101, collected demonstrations on Piper, and trained and tested policies on the robot. I also adapted starVLA to several benchmarks and helped integrate OpenArm with a Jetson Orin.\n\nFor Learn the Task, Not the Schedule, which studies spurious coupling in bimanual data, I surveyed bimanual demonstration datasets and traced the scheduling coverage figures back to their sources. That paper was submitted to ICLR 2027.",
+      "related": "evo-rl",
       "points": [
         {
-          "project": "openarm",
-          "label": "OpenArm",
-          "text": "I helped integrate a Jetson Orin and set up remote control of the arm with a Quest 3."
+          "project": "evo-rl",
+          "label": "Evo-RL",
+          "text": "I prepared all the figures, compared policy performance across rounds and helped revise the paper."
         },
         {
           "project": null,
           "label": "Hardware experiments",
           "text": "I helped calibrate a seven-axis SO101, collected Piper demonstrations and tested policies."
-        },
-        {
-          "project": null,
-          "label": "Evo-RL",
-          "text": "I made the figures and helped write and review the manuscript."
         },
         {
           "project": null,
@@ -489,12 +486,12 @@
     },
     {
       "id": "rokid",
-      "year": "2025.09 – 2026.07",
+      "year": "2025.09 – Present",
       "org": "Rokid",
       "role": "Campus Ambassador",
-      "body": "As a Rokid campus ambassador, I worked with student groups to organize AR sessions and coordinate XR projects. At S-Startup, Google DevFest and AdventureX, I asked developers and users when they wore smart glasses and what they found awkward about using them.",
+      "body": "As a Rokid campus ambassador, I work with student groups to organize AR sessions and coordinate XR projects. At S-Startup, Google DevFest and AdventureX, I asked developers and users when they wore smart glasses and what they found awkward about using them.",
       "image": "assets/rokid-ambassador.webp",
-      "caption": "My Rokid campus ambassador appointment for September 2025 to July 2026.",
+      "caption": "Rokid campus ambassador appointment for the term starting in September 2025.",
       "tags": [
         "AR",
         "XR",
@@ -504,12 +501,12 @@
         {
           "project": null,
           "label": "Campus workshops",
-          "text": "I worked with student clubs to demonstrate AR glasses."
+          "text": "I work with student clubs to demonstrate AR glasses."
         },
         {
           "project": null,
           "label": "Developer outreach",
-          "text": "I connected campus XR projects with developers and gathered feedback at events."
+          "text": "I connect campus XR projects with developers and gather feedback at events."
         }
       ]
     },

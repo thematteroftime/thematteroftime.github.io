@@ -5,14 +5,444 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=ea61aee69d" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=f95d52fb0a" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
-  <link rel="preload" href="assets/fonts/garamond.woff2" as="font" crossorigin>
-  <link rel="preload" href="assets/fonts/serif-sc.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
+  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=20cf2f290862" as="font" crossorigin>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('jz-theme') || 'light' } catch {}</script>
-  <link rel="stylesheet" href="assets/folio.css?v=ea61aee69d">
-  <script src="assets/folio.js?v=ea61aee69d" defer></script>
+  <style>@font-face{font-family:Garamond;src:url(assets/fonts/garamond.woff2?v=aea50442fea2) format('woff2');font-weight:400 800;font-display:swap}
+@font-face{font-family:Garamond;src:url(assets/fonts/garamond-Italic.woff2?v=72571c459ddf) format('woff2');font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=20cf2f290862) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+:root{
+  --paper:#f8f5ed;--ink:#202e2c;--type:#374641;--muted:#606862;--accent:#9c412b;
+  --engraving:#365b59;--line:#c5c5b6;--light:#deddd0;--glass:rgba(248,245,237,.96);
+  --serif:Garamond,BookSC,'Songti SC',STSong,SimSun,Georgia,serif;
+  --sans:'Helvetica Neue',Helvetica,Arial,'PingFang SC','Microsoft YaHei',sans-serif;
+  --bar:76px;--outer:clamp(22px,6.2vw,104px);--gap:clamp(24px,4vw,64px);
+  --chapter:clamp(40px,4.6vw,68px);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#17201f;--ink:#eee8db;--type:#d3d6ca;--muted:#acb8af;--accent:#efa183;
+  --engraving:#a3c4bc;--line:#485651;--light:#394441;--glass:rgba(23,32,31,.96);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(var(--bar) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);overflow-wrap:break-word}
+::selection{background:color-mix(in srgb,var(--accent) 21%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+:where(h1,h2,h3,h4,p,ul,figure){margin:0;padding:0}
+:where(h1,h2,h3,h4){font:500 1em/1.2 var(--serif);text-wrap:balance}
+:where(p,figcaption){text-wrap:pretty}
+a,button,summary{color:inherit;cursor:pointer}
+a{text-decoration:none}
+button{font:inherit;background:none;padding:0;border:0}
+img,video,svg{display:block;max-width:100%}
+img,video{height:auto}
+.wrap{width:min(calc(100% - 2 * var(--outer)),1160px);margin-inline:auto}
+.skip{position:fixed;z-index:20;top:-100px;left:10px;padding:10px 18px;background:var(--ink);color:var(--paper)}
+.skip:focus{top:10px}
+.icon,.tools svg{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.arrow{width:.94em;height:.94em;stroke-width:1.6;color:var(--accent);display:inline-block;vertical-align:-.03em}
+:where(h3,.address) .arrow{width:.7em;height:.7em;margin-left:.47em;vertical-align:.04em}
+.project h3 a,.post h3 a,.feature h3 a{display:flex;align-items:flex-start}
+:is(.project,.post,.feature) h3 .arrow{margin-top:.3em}
+:lang(zh) :is(.project,.post,.feature) h3 .arrow{margin-top:.4em}
+:where(a,summary):hover,button:hover,.post h3 a:hover{color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  .arrow{transition:transform .18s ease-out}
+  a:hover .arrow{transform:translate(2px,-2px)}
+  a,button,h3{transition:color .18s}
+}
+/* The full-page field lives behind the paper, strongest along the edges. */
+body{isolation:isolate}
+.field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.94}
+@media(max-width:800px){.field{opacity:.6}}
+@media print{.field,.tools,.stops,.play{display:none!important}}
+/* Running head */
+.masthead{position:sticky;top:0;background:var(--glass);z-index:10;backdrop-filter:blur(10px)}
+.bar,.tools,.signature,#contents,.links,.links a,.section-title,footer{display:flex;align-items:center}
+.bar{height:var(--bar);border-bottom:1px solid var(--line);gap:clamp(24px,4vw,63px)}
+.signature{gap:13px;margin-right:auto;font:500 23px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+:lang(en) .signature span{font-size:19px;letter-spacing:.1em}
+.signature img{width:36px;height:36px}
+#contents{gap:clamp(22px,3vw,46px);font-size:15px}
+#contents a{position:relative;display:block;padding-block:10px}
+#contents a[aria-current]{color:var(--accent)}
+#contents a[aria-current]::after{content:'';height:1px;background:currentColor;position:absolute;inset:auto 0 6px}
+.tools{gap:9px}
+.tools::before{content:"";height:18px;width:1px;background:var(--line);margin-right:12px}
+.tools :is(button,a){min-width:36px;height:42px;display:grid;place-items:center}
+.tools svg{width:20px;height:20px}
+.tools button.menu,.sun,[data-theme=dark] .moon{display:none}
+.motion .start,.paused .motion .stop,html:not(.js) .tools button.motion,html:not(.js) .tools button.theme{display:none}
+.paused .motion .start{display:block}
+[data-theme=dark] .sun{display:block}
+.language{font-size:14px;font-weight:500;letter-spacing:.04em}
+:lang(zh) .language{font:600 17px var(--serif)}
+/* Frontispiece */
+.cover,.endpaper{position:relative;isolation:isolate;overflow:clip}
+.cover::before,.cover::after,.endpaper::after{
+  content:"";position:absolute;z-index:-1;background:url(assets/waves.svg?v=ee0f4fc4fa3e) center/100% 100% no-repeat;
+  width:clamp(540px,58vw,1100px);aspect-ratio:740/380;opacity:.26;pointer-events:none;
+  animation:wave 14s ease-in-out infinite alternate paused;
+}
+.cover::before{animation-duration:18s;animation-direction:alternate-reverse}
+.moving .cover::after,.moving .cover::before,.moving .endpaper::after{animation-play-state:running}
+@keyframes wave{
+  from{translate:0 0;scale:1 1}
+  to{translate:-6% 9%;scale:1.1 .79}
+}
+.cover::after{top:-18%;right:-23%;transform:rotate(-26deg);mask-image:linear-gradient(90deg,transparent 6%,#000 58%)}
+.cover::before{width:clamp(420px,48vw,810px);left:-24%;bottom:-31%;transform:rotate(-9deg);mask-image:linear-gradient(90deg,#000 32%,transparent 92%);opacity:.18}
+[data-theme=dark] :is(.cover,.endpaper)::after,[data-theme=dark] .cover::before{filter:invert(1)}
+.hero{display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:clamp(12px,2.7vw,46px);padding-block:clamp(38px,3.5vw,64px)}
+.intro{max-width:565px;min-width:0}
+.place,.date,.project-meta,.role,.byline,.references,figcaption,.back,.turn span,footer{font:14px/1.55 var(--sans);color:var(--muted)}
+.place{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:13px;letter-spacing:.14em}
+.place::before{content:'';width:36px;height:1px;background:currentColor}
+:lang(en) .place{font:600 14px/1.3 var(--serif);text-transform:uppercase;letter-spacing:.16em}
+.intro h1{font:500 clamp(54px,6.45vw,90px)/1.08 var(--serif);letter-spacing:-.031em;margin:18px 0 20px}
+:lang(zh) .intro h1{font-size:clamp(56px,5.9vw,83px);letter-spacing:.07em;line-height:1.25;margin:14px 0 22px}
+.lead{font:500 clamp(23px,2.03vw,30px)/1.25 var(--serif);max-width:33ch;text-wrap:balance}
+:lang(zh) .lead{font-size:clamp(19px,1.78vw,24px);line-height:1.6;max-width:none}
+.about{margin-top:15px;max-width:56ch;font-size:clamp(16px,1.23vw,18px);color:var(--type);line-height:1.75}
+:lang(zh) .about{max-width:32em;line-height:1.95}
+.links{margin-top:clamp(20px,2.2vw,32px);flex-wrap:wrap;column-gap:clamp(18px,2.4vw,36px);row-gap:10px;font-size:15px}
+.links a{gap:8px;min-height:36px;font-weight:500;border-bottom:1px solid var(--line)}
+.links a:hover{border-color:currentColor}
+.links .arrow{width:.82em;height:.82em;margin-left:-2px}
+.portrait{position:relative;width:106%;justify-self:center;aspect-ratio:580/474}
+.orbit{color:var(--engraving);position:absolute;width:100%;height:100%;inset:0}
+.portrait img{position:absolute;left:23.28%;top:17.3%;width:53.44%;height:65.4%;border-radius:50%;object-fit:cover;object-position:14% center}
+/* Numbered chapters and figure plates */
+.chapter,.endpaper .wrap{padding-block:var(--chapter);border-top:1px solid var(--line)}
+.chapter:first-child{border-top:3px double var(--line);padding-top:clamp(32px,3vw,46px)}
+.section-title{margin-bottom:clamp(24px,2.6vw,38px);gap:16px;line-height:1}
+.section-title .num{font:italic 500 21px/1 var(--serif);color:var(--accent);padding-right:16px;border-right:1px solid var(--line)}
+.section-title h2{font-size:clamp(32px,3.1vw,44px);letter-spacing:-.02em}
+:lang(zh) .section-title h2{font-size:clamp(25px,2.15vw,32px);letter-spacing:.04em}
+.section-title i{font:italic 21px/1.2 var(--serif);color:var(--muted);padding-top:4px}
+/* Notebook spreads share a baseline on wide screens. */
+.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);row-gap:36px}
+.feature{min-width:0;display:flex;flex-direction:column;position:relative}
+.feature:nth-child(even)::before{content:"";position:absolute;inset:0 auto 0 calc(var(--gap) / -2);border-left:1px solid var(--line)}
+.folio-head{display:flex;align-items:center;justify-content:space-between;gap:16px;font:14px/1.5 var(--sans);color:var(--accent)}
+.folio-head .plate{width:clamp(100px,10vw,145px);height:auto;flex:none;margin:0}
+.feature h3{margin:13px 0 10px;text-wrap:pretty}
+.feature h3 a{width:fit-content}
+.feature>p{font-size:16px;line-height:1.72;color:var(--type);margin-bottom:20px}
+.feature>p:lang(zh){line-height:1.9}
+.feature .read{margin-top:18px;font-size:14px;display:inline-flex;width:fit-content;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:4px}
+.feature .read:hover{border-color:var(--accent)}
+.feature .read svg{width:13px}
+.feature figcaption a{display:none}
+.story{display:flex;flex-direction:column}
+.stops{display:flex;margin:0 0 14px;border-block:1px solid var(--line)}
+.stops button{flex:1 1 0;padding:9px 0;position:relative;font:500 14px/1.5 var(--sans);color:var(--muted);min-height:43px}
+.stops button i{font:italic 500 17px/1 var(--serif);margin-right:5px}
+.stops button[aria-pressed=true],.stops button:hover{color:var(--accent)}
+.stops button[aria-pressed=true]::after{content:"";position:absolute;height:2px;bottom:-1px;left:0;right:0;background:var(--accent)}
+html:not(.js) .stops{display:none}
+.frames{display:grid}
+.frame{position:relative;grid-area:1/1}
+.frame>img,.copy .frame>img{width:100%;height:auto;aspect-ratio:1.6;object-fit:contain;background:#151420;max-height:none}
+.frame:not(:first-child){visibility:hidden}
+.frame.current{visibility:visible}
+.js .frame:not(.current){visibility:hidden}
+.sample{display:flex;align-items:center;gap:10px;padding:9px 12px;color:#eeeade;background:#203331;font-size:12px;line-height:1.5}
+.sample span{color:#c6d8c9;flex:none}
+.travel output{font-size:13px;font-variant-numeric:tabular-nums}
+.travel{justify-content:space-between}
+html:not(.js) .travel{display:none}
+.decision{margin-top:10px;font-size:15px;line-height:1.7;color:var(--type)}
+.story figcaption{margin-top:8px}
+.feature .story figcaption{order:1;margin-top:6px;margin-bottom:0}
+.js .feature{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}
+@supports not (grid-template-rows:subgrid){.js .feature{display:flex}}
+.feature figure{align-self:start;width:100%;margin:0}
+.feature .read{align-self:end}
+.feature .player .play svg{width:50px;height:50px;padding:14px}
+.feature .player.ready .play{background:transparent}
+.plate{width:100%;color:var(--engraving);stroke-width:1.14;stroke-linecap:round;stroke-linejoin:round}
+.plate .fine{stroke-width:.78;opacity:.43}
+.plate .ink{stroke-width:1.2}
+.plate .mesh{stroke-width:.87;opacity:.84}
+.plate .point{stroke:none;fill:var(--accent)}
+.plate .rust{stroke:var(--accent);stroke-width:1.75}
+.plate .tint{fill:var(--engraving);fill-opacity:.09}
+.plate text{font:italic 15px var(--serif);fill:var(--accent);stroke:none}
+h3,h4{font-size:clamp(23px,2.05vw,29px);line-height:1.27}
+:lang(zh) :is(h3,h4){font-size:clamp(20px,1.66vw,24px);line-height:1.5}
+.project p,.post p,.school p,.notes,.honors li,.endpaper p{line-height:1.7;color:var(--type)}
+.post p,.school p,.project p{margin-top:8px}
+:lang(zh) :is(.project,.post,.school,.endpaper) p,.notes:lang(zh){line-height:1.85}
+.post p,.school p{font-size:15px}
+/* The project index keeps demonstrations playable in place. */
+.project{border-top:1px solid var(--light);display:grid;grid-template-columns:minmax(140px,.66fr) 1.96fr 1.12fr;gap:var(--gap);align-items:center;padding-block:30px;position:relative}
+.project-meta{display:grid;gap:6px;font-size:13px}
+.date{font-size:13px;letter-spacing:.025em;color:var(--accent);font-variant-numeric:tabular-nums}
+.project h3 a::after{content:'';position:absolute;inset:0}
+.project-text{min-width:0}
+.project p{font-size:16px;max-width:51ch}
+.preview{min-width:0;justify-self:stretch}
+.preview figure{position:relative}
+.preview figcaption{display:block;line-height:1.55}
+.preview figcaption a{display:none}
+video{width:100%;background:#161d1a;object-fit:contain;aspect-ratio:16/9}
+.player{position:relative;isolation:isolate}
+.player .play{display:none}
+.player.ready .play{display:grid;position:absolute;inset:0;width:100%;height:100%;place-items:center;background:rgba(25,36,31,.08)}
+.player.ready svg{color:#fff;width:42px;height:42px;padding:12px;background:#172522d9;border-radius:50%;outline:1px solid #ffffffc7;outline-offset:-1px}
+.player .play:hover svg{background:var(--accent);color:var(--paper)}
+html:not(.js) .theme{display:none}
+video[src*="dual-view"]{aspect-ratio:32/9}
+video[src*="piano-contact"]{aspect-ratio:850/238}
+video[src*="tactile-support"]{aspect-ratio:1136/774}
+video[src*="three-keys"]{aspect-ratio:1136/640}
+video[src*="support-loss"]{aspect-ratio:554/564}
+video[src*="quadruped-turn"]{aspect-ratio:776/642}
+video[src*="coin-alignment"]{aspect-ratio:822/336}
+.still{display:block;background:rgba(121,116,98,.05)}
+.still img{width:100%;height:clamp(115px,10.5vw,155px);object-fit:contain}
+.agentcraft .still img{object-fit:cover;object-position:center 45%}
+.rates{font:13px/1.45 var(--sans);font-variant-numeric:tabular-nums;padding:14px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
+.rates>span{display:block;margin-bottom:12px;color:var(--muted)}
+.rates div{display:grid;grid-template-columns:5.3em 1fr 4.3em;gap:6px;align-items:center}
+.rates div+div{margin-top:9px}
+.rates b{text-align:right;font-weight:500}
+.rates i{height:.58em;background:linear-gradient(90deg,var(--engraving) var(--asr),var(--light) var(--asr))}
+.rates div:last-child{--engraving:var(--accent);color:var(--accent);font-weight:600}
+.copy .rates{font-size:clamp(13px,2vw,16px);padding:clamp(14px,3vw,26px)}
+.score{color:var(--engraving);font:italic 54px/1.4 var(--serif);text-align:center}
+.score span{font-size:.59em;color:var(--muted)}
+.journey{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(50px,7.3vw,112px)}
+.post,.school{display:block;border-top:1px solid var(--light);padding:24px 0}
+.post:last-child,.school:last-child{padding-bottom:0}
+.post h3,.school h4{font-size:24px;margin:6px 0}
+.org-name{white-space:nowrap}
+:lang(zh) :is(.post h3,.school h4){font-size:20px}
+.role{font-size:14px}
+.contributions{margin-top:11px;padding-inline-start:1.1em;color:var(--type);font-size:15px;line-height:1.65}
+.contributions:lang(zh){line-height:1.8}
+.contributions li+li{margin-top:5px}
+.contributions li::marker{color:var(--accent);font-size:.8em}
+.contributions strong{color:var(--ink);font-weight:550;margin-inline-end:.34em}
+.contributions a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}
+.contributions a:hover{text-decoration-color:currentColor}
+.education{border-left:1px solid var(--line);padding-left:clamp(26px,4.5vw,66px)}
+.education>h3{margin-bottom:18px}
+.school details summary,.school .date+p,.school p+p{color:var(--muted);font-size:14px}
+.school details{margin-top:10px}
+.school details p{color:var(--muted)}
+.honors{list-style:none}
+.honors li{display:grid;grid-template-columns:105px minmax(0,1fr);border-top:1px solid var(--light);padding:14px 0;align-items:baseline}
+.honors li:last-child{padding-bottom:0}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:24px}
+.photos img{width:100%;aspect-ratio:3/2;object-fit:cover}
+figcaption{margin-top:10px;font-size:13px;line-height:1.6}
+.endpaper::after{width:min(64vw,1050px);right:-12%;top:-6%;transform:rotate(-13deg);mask-image:linear-gradient(90deg,transparent 6%,#000 66%)}
+.endpaper p{max-width:34em}
+.address{font:500 clamp(30px,4.2vw,62px)/1.4 var(--serif);letter-spacing:-.03em;display:inline-block;margin-top:15px}
+.endpaper .links span{color:var(--muted)}
+footer{border-top:1px solid var(--line);justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:25px}
+
+/* Measurements and camera frames use the same scale at both reading widths. */
+.notebook-todo{display:flex;align-items:center;gap:18px;padding:18px 0 0;border-top:1px solid var(--line);margin-top:36px;scroll-margin-top:calc(var(--bar) + 24px)}
+.notebook-todo span{font-size:14px;color:var(--accent)}
+.notebook-todo strong{font:italic 500 23px/1.2 var(--serif)}
+.notebook-todo strong::before{content:'';display:inline-block;width:11px;height:11px;border:1px solid var(--muted);margin:0 11px 1px 0}
+@media (min-width:801px){
+ .feature:nth-child(n+3){border-top:1px solid var(--line);padding-top:20px}
+}
+.setup{display:grid;grid-template-columns:1fr 3.16fr;gap:8px;align-items:center}
+.detail .setup img{width:100%;height:auto;max-height:none}
+video[src*="nut-focus"]{aspect-ratio:32/21}
+.angles{font-variant-numeric:tabular-nums}
+.scale{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.45;color:var(--muted)}
+.scale b{font-weight:500;color:var(--engraving)}
+.scale span:last-child{text-align:right}
+.route-row svg{overflow:visible;border-bottom:1px solid var(--line);width:100%;height:60px;fill:none;stroke:var(--engraving);stroke-width:1.6}
+.route-row .reference{stroke:var(--accent);stroke-dasharray:6 5;stroke-width:1}
+.route-row .reference{stroke:var(--line)}
+.route-row{display:grid;align-items:center;grid-template-columns:62px minmax(0,1fr) 84px;gap:1em;padding:13px 0;font-size:15px}
+.route-row svg{height:55px;stroke-width:2.4;stroke:var(--accent);stroke-linecap:round}
+.route-row>span:last-child{text-align:right}
+.route-row small{color:var(--muted);display:block;margin-top:4px}
+.angles{padding-block:16px;border-block:1px solid var(--light)}
+.pair{display:grid;grid-template-columns:16fr 9fr;gap:8px}
+.pair img,.detail .pair img{display:block;width:100%;height:auto;max-height:none}
+.pair span{display:block;color:var(--muted);font-size:13px;margin:6px 0}
+.frame{min-width:0}
+.story .decision{margin-top:8px}
+.jumps button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+@media(max-width:475px){.jumps button{flex-direction:column;font-size:13px}.jumps button i{font-size:15px;margin:0}}
+#entry-svsdf figure,#entry-tactile figure{align-self:center}
+@media(max-width:600px){
+ .route-row{grid-template-columns:49px minmax(0,1fr) 63px;gap:8px;font-size:12px}
+ .route-row svg{stroke-width:1.7;stroke-linecap:butt}
+ .route-row svg path{vector-effect:non-scaling-stroke}
+ .scale{font-size:11px}
+ .story .stops button{font-size:13px}
+ .story .stops button i{display:none}
+ .notebook-todo{margin-top:24px}
+}
+
+/* Linked entries are plain HTML so a deep link also works before scripts load. */
+.detail{display:none;max-width:830px;padding-block:clamp(26px,4vw,58px) var(--chapter)}
+.detail:target{display:block}
+body:has(.detail:target) #home{display:none}
+.detail:focus{outline:0}
+.back,.turn span,.references a,figcaption a{color:var(--accent)}
+.detail article{margin-block:36px 64px}
+.byline,.references{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.detail h1{font-size:clamp(38px,5vw,66px);line-height:1.12;letter-spacing:-.03em;margin:15px 0 25px}
+:lang(zh) .detail h1{font-size:clamp(30px,4vw,50px);line-height:1.4;letter-spacing:.015em}
+.copy p{font:400 clamp(21px,1.75vw,25px)/1.54 var(--serif);max-width:66ch;margin-bottom:.85em;color:var(--type)}
+:lang(zh) .copy p{font:400 clamp(17px,1.32vw,19px)/1.95 var(--sans);max-width:40em}
+.references{border-top:1px solid var(--line);padding-top:17px;margin-block:28px 38px}
+.references a,.detail figcaption a{display:inline-flex;gap:5px;align-items:center}
+.detail figure img{max-height:72vh;width:100%;object-fit:contain}
+.copy figure,.measurements{margin:clamp(22px,2.5vw,32px) auto}
+.measurements{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
+.measurements caption{font:500 19px/1.5 var(--serif);margin-bottom:12px;text-align:left}
+.measurements th,.measurements td{padding:10px 4px;border-bottom:1px solid var(--line)}
+.measurements th{font-weight:500;color:var(--engraving)}
+.measurements thead{background:color-mix(in srgb,var(--engraving) 6%,transparent)}
+.measurements thead tr:first-child th+th,.measurements thead tr:nth-child(2) th:nth-child(odd),.measurements tbody td:nth-child(even){border-left:1px solid var(--line)}
+.measurements tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.detail h2{margin:36px 0 15px;font-size:23px}
+.clips{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.clips figure:only-child{max-width:620px}
+.detail .player:has(video[src*="support-loss"]){max-width:560px;margin:auto}
+.detail .player:has(video[src*="quadruped-turn"]){max-width:700px;margin:auto}
+.copy .story{max-width:740px}
+.copy h2,.copy h2:lang(zh){font-size:clamp(21px,2.2vw,28px);margin-top:42px;line-height:1.5}
+.turn{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);padding-top:26px}
+.turn a{font:500 22px/1.36 var(--serif)}
+:lang(zh) .turn a{font-size:18px}
+.turn a:last-child{text-align:right}
+.turn span{display:block;margin-bottom:8px}
+@media(max-width:1030px){
+  :root{--outer:4.8vw;--bar:68px}
+  .project{grid-template-columns:1.45fr 1fr;gap:10px 32px}
+  .project-meta{display:flex;gap:6px 15px;flex-wrap:wrap;align-self:end}
+  .preview{grid-column:2;grid-row:1/3}
+  .project-text{align-self:start}
+  .post h3,.school h4{font-size:23px}
+  .feature>p{font-size:15px}
+  .stops button{font-size:13px}
+  .hero{grid-template-columns:1.15fr 1fr;gap:14px}
+  .intro h1{font-size:6.9vw}
+  .about{font-size:15.5px}
+  .portrait{width:108%}
+  .links{gap:18px;font-size:14px}
+  .section-title i{font-size:19px}
+  .bar{gap:24px}
+  #contents{gap:22px;font-size:14px}
+  .tools::before{margin-right:5px}
+}
+@media(max-width:800px){
+  :root{--outer:max(20px,5.7vw);--bar:63px}
+  .tools::before{display:none}
+  .tools{gap:6px}
+  .js .tools button.menu{display:grid}
+  .signature{font-size:21px;gap:10px}
+  .signature img{width:32px;height:32px}
+  #contents{display:flex;position:absolute;inset:calc(var(--bar) - 1px) 0 auto;padding:14px var(--outer);background:var(--paper);border-block:1px solid var(--line);font-size:16px;gap:8px;justify-content:space-between;box-shadow:0 18px 20px -24px #18161050}
+  .js #contents:not(.open){display:none}
+  html:not(.js) .masthead{margin-bottom:74px}
+  html:not(.js){scroll-padding-top:145px}
+  .hero{grid-template-columns:minmax(0,1fr) 39%;gap:0 15px;padding:32px 0 38px}
+  .intro{display:contents}
+  .intro h1,.place,.lead{grid-column:1}
+  .intro h1,:lang(zh) .intro h1{font-size:clamp(45px,7.7vw,61px);margin:12px 0;align-self:center}
+  .place{align-self:end}
+  .lead{align-self:start;font-size:22px}
+  .about,.hero .links{grid-column:1/-1;max-width:none}
+  :lang(zh) .about{max-width:none}
+  .portrait{grid-column:2;grid-row:1/4;width:114%}
+  .subjects{grid-template-columns:1fr}
+  .feature:nth-child(even)::before{display:none}
+  .feature+.feature{border-top:1px solid var(--line);padding-top:24px}
+  .js .feature{display:flex;gap:0;grid-row:auto}
+  .feature .read{align-self:start}
+  .feature h3,.feature h3:lang(zh){font-size:clamp(21px,5vw,26px)}
+  .folio-head .plate{width:124px}
+  .journey{gap:40px;grid-template-columns:1fr}
+  .education{padding-left:0;border:0}
+  .education>h3{font-size:27px}
+  .post,.school{padding-block:20px}
+  .honors li{grid-template-columns:84px 1fr}
+  .copy p{font-size:21px}
+  .endpaper::after{top:55%;opacity:.14}
+  .endpaper .links{gap:10px 24px}
+}
+@media(max-width:600px){
+  .post h3:has(.org-name){text-wrap:wrap}
+  #entry-pairs .org-name:last-child{display:block}
+  #entry-pairs .dot{display:none}
+  .hero{grid-template-columns:1fr 42%;gap:0 5px;padding:28px 0 36px}
+  .intro h1,:lang(zh) .intro h1{margin:10px 0 0;font-size:clamp(40px,10.4vw,58px);align-self:start;letter-spacing:-.03em}
+  :lang(zh) .intro h1{letter-spacing:.045em;font-size:clamp(42px,12.2vw,64px)}
+  .portrait{grid-row:1/3;width:116%}
+  .lead,:lang(zh) .lead{grid-column:1/-1;margin-top:19px}
+  :lang(zh) .lead{font-size:clamp(17px,4.8vw,22px)}
+  .about{margin-top:12px}
+  .links{column-gap:22px;row-gap:8px}
+  .place{font-size:12px;gap:8px}
+  .place::before{width:22px}
+  :lang(en) .place{font-size:12px}
+  .cover::before{display:none}
+  .cover::after{width:380px;right:-40%;top:-18%}
+  .section-title{gap:12px;flex-wrap:wrap}
+  .section-title .num{font-size:18px;padding-right:12px}
+  .section-title i{font-size:17px}
+  .sample{padding:9px}
+  .sample span{display:none}
+  .sample.travel span{display:block}
+  .travel output{font-size:12px}
+  .folio-head{font-size:13px;gap:8px}
+  .folio-head .plate{width:95px}
+  .stops button i{font-size:15px;margin-right:2px}
+  .measurements{font-size:13px}
+  .measurements caption{font-size:16px}
+  .project p{font-size:15px}
+  .project{grid-template-columns:1fr;gap:10px;padding-block:24px}
+  .preview{grid-column:auto;grid-row:auto;margin-top:6px}
+  .still img,.agentcraft .still img{height:auto;max-height:230px;object-fit:contain}
+  .atec .preview{display:none}
+  .preview .player{max-height:none}
+  .tactile .preview figure{max-width:420px;margin:auto}
+  .preview figcaption{display:block;font-size:12px}
+  .preview figcaption a{display:none}
+  .photos{grid-template-columns:1fr}
+  .honors li{font-size:15px;grid-template-columns:71px 1fr}
+  .honors .date{font-size:12px}
+  .detail article{margin-block:22px 36px}
+  .turn{gap:20px}
+  .turn a,:lang(zh) .turn a{font-size:17px}
+  .notes,.endpaper p{font-size:15px}
+  footer{font-size:13px}
+}
+@media(max-width:380px){
+  .signature{font-size:18px}
+  .bar{gap:4px}
+  .story .stops button i{display:none}
+  .tools{gap:2px}
+  #contents{font-size:14px}
+  .links{column-gap:14px;font-size:13px}
+  .links a{gap:5px}
+  .section-title i{display:none}
+  .place{letter-spacing:.06em}
+  :lang(en) .place{letter-spacing:.08em}
+  .measurements{font-size:12px}
+  :lang(zh) .lead{font-size:clamp(16px,5.1vw,18px)}
+}
+@media(max-width:350px){.signature span{display:none}}
+.preview figure.fallback figcaption,.preview figure.fallback figcaption a{display:block}
+</style>
 </head>
 <body id="top">
   <canvas class="field" aria-hidden="true"></canvas>
@@ -20,7 +450,7 @@
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=ea61aee69d" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=f95d52fb0a" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -28,7 +458,7 @@
         <a href="#path">经历</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=ea61aee69d" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=f95d52fb0a" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -122,7 +552,7 @@
   </g>
 </svg>
 
-          <img src="assets/portrait-piano.jpg" alt="张杰栋在钢琴前" fetchpriority="high" width="1440" height="960">
+          <img src="assets/portrait-piano.webp" srcset="assets/preview/portrait-piano.webp 540w, assets/portrait-piano.webp 1080w" sizes="(max-width: 820px) 34vw, min(36vw, 465px)" alt="张杰栋在钢琴前" fetchpriority="high" width="1080" height="720">
         </div>
       </div>
     </div>
@@ -133,24 +563,24 @@
           <div class="folio-head"><span>钢琴触键 · 接触仿真</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><g transform="translate(51 53) skewX(-22)"><path d="M0 0h27v58h-27z m0 58v7h27v-7" class="ink"/><path d="M27 0h27v58h-27z m0 58v7h27v-7" class="ink"/><path d="M54 0h27v58h-27z m0 58v7h27v-7" class="ink"/><path d="M81 0h27v58h-27z m0 58v7h27v-7" class="ink"/><path d="M108 5h27v58h-27z m0 58v7h27v-7" class="rust"/><path d="M135 0h27v58h-27z m0 58v7h27v-7" class="ink"/><path d="M162 0h27v58h-27z m0 58v7h27v-7" class="ink"/><path d="M189 0h27v58h-27z m0 58v7h27v-7" class="ink"/><rect x="108" y="5" width="27" height="58" fill="var(--accent)" fill-opacity=".12" stroke="none"/><path d="M20 -4h14v38h-14z m0 38v5h14v-5" fill="var(--paper)"/><path d="M20 -4h14v38h-14Z" fill="url(#hatch)"/><path d="M47 -4h14v38h-14z m0 38v5h14v-5" fill="var(--paper)"/><path d="M47 -4h14v38h-14Z" fill="url(#hatch)"/><path d="M101 -4h14v38h-14z m0 38v5h14v-5" fill="var(--paper)"/><path d="M101 -4h14v38h-14Z" fill="url(#hatch)"/><path d="M128 -4h14v38h-14z m0 38v5h14v-5" fill="var(--paper)"/><path d="M128 -4h14v38h-14Z" fill="url(#hatch)"/><path d="M155 -4h14v38h-14z m0 38v5h14v-5" fill="var(--paper)"/><path d="M155 -4h14v38h-14Z" fill="url(#hatch)"/></g><path class="fine" d="M12 125H261M17 31H245M154 9V120" stroke-dasharray="2 4"/><path d="M154 18V92M149 85L154 92 159 85" class="rust"/><circle cx="154" cy="98" r="3.2" class="point"/><text x="162" y="22">F(t)</text><path d="M24.0,31.0 25.2,27.5 26.4,24.3 27.6,21.4 28.8,19.0 30.0,17.2 31.2,15.9 32.4,15.2 33.6,15.1 34.8,15.6 36.0,16.6 37.2,18.0 38.4,19.9 39.6,22.1 40.8,24.5 42.0,27.1 43.2,29.6 44.4,32.2 45.6,34.5 46.8,36.6 48.0,38.5 49.2,40.0 50.4,41.1 51.6,41.8 52.8,42.1 54.0,42.0 55.2,41.4 56.4,40.6 57.6,39.4 58.8,38.0 60.0,36.4 61.2,34.7 62.4,32.9 63.6,31.1 64.8,29.4 66.0,27.8 67.2,26.5 68.4,25.3 69.6,24.4 70.8,23.7 72.0,23.4 73.2,23.3 74.4,23.5 75.6,24.0 76.8,24.7 78.0,25.6 79.2,26.6 80.4,27.8 81.6,29.0 82.8,30.3 84.0,31.5 85.2,32.6 86.4,33.7 87.6,34.6 88.8,35.3 90.0,35.8 91.2,36.2 92.4,36.3 93.6,36.3 94.8,36.1 96.0,35.7 97.2,35.1 98.4,34.4 99.6,33.7 100.8,32.8 102.0,32.0 103.2,31.1 104.4,30.3 105.6,29.5 106.8,28.8 108.0,28.3 109.2,27.8 110.4,27.5 111.6,27.3 112.8,27.3 114.0,27.4 115.2,27.6 116.4,27.9 117.6,28.3 118.8,28.9 120.0,29.4 121.2,30.0 122.4,30.6 123.6,31.2 124.8,31.7 126.0,32.3 127.2,32.7 128.4,33.1 129.6,33.3 130.8,33.5 132.0,33.6 133.2,33.6 134.4,33.5" class="ink"/></svg></div>
           <h3><a href="#/work/piano">怎样让灵巧手只按一个键？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>我让灵巧手在仿真中用指腹和指尖各弹一次。两次都按下了中间的琴键，换成指尖时，左边的键也跟着下沉了 3.44 毫米。</p>
-          <figure><div class="stops" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="主键 10.00 mm　左邻键 0.00 mm" aria-pressed="true"><i>0:00</i> 指腹触键</button><button type="button" data-time="7" data-result="主键 10.00 mm　左邻键 3.44 mm" aria-pressed="false"><i>0:07</i> 指尖触键</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/piano-three-keys.webp" src="assets/video/piano-three-keys.mp4" aria-label="右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。"></video>
+          <figure><div class="stops" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="主键 10.00 mm　左邻键 0.00 mm" aria-pressed="true"><i>0:00</i> 指腹触键</button><button type="button" data-time="7" data-result="主键 10.00 mm　左邻键 3.44 mm" aria-pressed="false"><i>0:07</i> 指尖触键</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/piano-three-keys.webp" aria-label="右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。" src="assets/video/piano-three-keys.mp4?v=1ae99b766c36"></video>
             <button type="button" class="play" aria-label="播放 右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>
                   <div class="sample travel"><span>最大下沉</span><output>主键 10.00 mm　左邻键 0.00 mm</output></div>
-                  <div class="decision">对照两段回放，留意手指弯曲时，右侧热图的亮区移到了哪里。</div><figcaption>右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。 <a href="assets/video/piano-three-keys.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+                  <div class="decision">对照两段回放，留意手指弯曲时，右侧热图的亮区移到了哪里。</div><figcaption>右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。 <a href="assets/video/piano-three-keys.mp4?v=1ae99b766c36" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/piano">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-tactile">
           <div class="folio-head"><span>触觉反馈 · 动力学仿真</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><ellipse cx="78" cy="69" rx="15" ry="12.299999999999999" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="20" ry="16.4" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="25" ry="20.5" transform="rotate(-32 78 69)" class="rust"/><ellipse cx="78" cy="69" rx="30" ry="24.599999999999998" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="35" ry="28.7" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="40" ry="32.8" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="45" ry="36.9" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="50" ry="41.0" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="55" ry="45.099999999999994" transform="rotate(-32 78 69)" class="fine"/><circle class="point" cx="78" cy="69" r="3"/><path d="M78 69H261M125 96H261M187 27V104" class="fine" stroke-dasharray="3 3"/><path class="ink" d="M125.0,96.0 126.0,96.0 127.0,96.0 128.0,96.0 129.0,96.0 130.0,96.0 131.0,96.0 132.0,96.0 133.0,96.0 134.0,96.0 135.0,96.0 136.0,96.0 137.0,96.0 138.0,96.0 139.0,96.0 140.0,96.0 141.0,96.0 142.0,96.0 143.0,96.0 144.0,96.0 145.0,96.0 146.0,96.0 147.0,96.0 148.0,96.0 149.0,96.0 150.0,96.0 151.0,96.0 152.0,96.0 153.0,95.9 154.0,95.9 155.0,95.9 156.0,95.8 157.0,95.7 158.0,95.6 159.0,95.5 160.0,95.3 161.0,95.0 162.0,94.6 163.0,94.2 164.0,93.6 165.0,92.9 166.0,92.0 167.0,90.8 168.0,89.5 169.0,87.9 170.0,86.1 171.0,83.9 172.0,81.5 173.0,78.8 174.0,75.8 175.0,72.5 176.0,69.1 177.0,65.6 178.0,61.9 179.0,58.3 180.0,54.8 181.0,51.6 182.0,48.6 183.0,46.0 184.0,43.9 185.0,42.3 186.0,41.3 187.0,41.0 188.0,41.3 189.0,42.3 190.0,43.9 191.0,46.0 192.0,48.6 193.0,51.6 194.0,54.8 195.0,58.3 196.0,61.9 197.0,65.6 198.0,69.1 199.0,72.5 200.0,75.8 201.0,78.8 202.0,81.5 203.0,83.9 204.0,86.1 205.0,87.9 206.0,89.5 207.0,90.8 208.0,91.8 209.0,92.6 210.0,93.0 211.0,92.9 212.0,92.4 213.0,91.2 214.0,89.4 215.0,87.0 216.0,84.5 217.0,82.1 218.0,80.4 219.0,79.9 220.0,80.5 221.0,82.3 222.0,84.8 223.0,87.5 224.0,90.1 225.0,92.2 226.0,93.7 227.0,94.8 228.0,95.4 229.0,95.7 230.0,95.9 231.0,95.9 232.0,96.0 233.0,96.0 234.0,96.0 235.0,96.0 236.0,96.0 237.0,96.0 238.0,96.0 239.0,96.0 240.0,96.0 241.0,96.0 242.0,96.0 243.0,96.0 244.0,96.0 245.0,96.0 246.0,96.0 247.0,96.0 248.0,96.0 249.0,96.0 250.0,96.0 251.0,96.0 252.0,96.0 253.0,96.0 254.0,96.0 255.0,96.0 256.0,96.0 257.0,96.0 258.0,96.0 259.0,96.0"/><text x="192" y="32">F</text></svg></div>
           <h3><a href="#/work/tactile">手指受力后，控制器多久才知道？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>我让五根手指在仿真中分别下压，比较指腹受力的时刻和控制器收到信号的时刻。再让手指突然失去支撑，看它来不来得及调整姿态。</p>
-          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/finger-delay.webp" src="assets/video/finger-delay.mp4" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"></video>
-            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/finger-delay.webp" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。" src="assets/video/finger-delay.mp4?v=51288421b2af"></video>
+            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/tactile">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-svsdf">
           <div class="folio-head"><span>运动规划 · SE(3) · 进行中</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><path class="fine" d="M9 114H268M23 8V124M36 26H240M36 60H242" stroke-dasharray="2 4"/><circle cx="84" cy="52" r="24" class="fine" stroke-dasharray="3 3"/><circle cx="84" cy="52" r="19" fill="url(#hatch)"/><circle cx="192" cy="79" r="21" class="fine" stroke-dasharray="3 3"/><circle cx="192" cy="79" r="16" fill="url(#hatch)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(33.0 43.9) rotate(36.15)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(43.7 52.6) rotate(41.26)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(54.4 62.3) rotate(43.18)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(65.1 72.3) rotate(42.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(75.8 81.4) rotate(38.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(86.5 88.9) rotate(30.57)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(97.2 93.9) rotate(18.58)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(107.9 96.0) rotate(2.78)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(118.6 94.9) rotate(-13.70)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(129.3 90.8) rotate(-27.12)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(140.0 84.1) rotate(-36.15)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(150.7 75.4) rotate(-41.26)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(161.4 65.7) rotate(-43.18)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(172.1 55.7) rotate(-42.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(182.8 46.6) rotate(-38.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(193.5 39.1) rotate(-30.57)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(204.2 34.1) rotate(-18.58)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(214.9 32.0) rotate(-2.78)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(225.6 33.1) rotate(13.70)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(236.3 37.2) rotate(27.12)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(247.0 43.9) rotate(36.15)"/><path class="rust" d="M33.0,43.9 35.1,45.5 37.3,47.2 39.4,48.9 41.6,50.7 43.7,52.6 45.8,54.5 48.0,56.4 50.1,58.4 52.3,60.3 54.4,62.3 56.5,64.4 58.7,66.4 60.8,68.4 63.0,70.3 65.1,72.3 67.2,74.2 69.4,76.1 71.5,77.9 73.7,79.7 75.8,81.4 77.9,83.1 80.1,84.7 82.2,86.2 84.4,87.6 86.5,88.9 88.6,90.1 90.8,91.2 92.9,92.2 95.1,93.1 97.2,93.9 99.3,94.5 101.5,95.1 103.6,95.5 105.8,95.8 107.9,96.0 110.0,96.0 112.2,95.9 114.3,95.7 116.5,95.4 118.6,94.9 120.7,94.3 122.9,93.6 125.0,92.8 127.2,91.9 129.3,90.8 131.4,89.7 133.6,88.4 135.7,87.1 137.9,85.6 140.0,84.1 142.1,82.5 144.3,80.8 146.4,79.1 148.6,77.3 150.7,75.4 152.8,73.5 155.0,71.6 157.1,69.6 159.3,67.7 161.4,65.7 163.5,63.6 165.7,61.6 167.8,59.6 170.0,57.7 172.1,55.7 174.2,53.8 176.4,51.9 178.5,50.1 180.7,48.3 182.8,46.6 184.9,44.9 187.1,43.3 189.2,41.8 191.4,40.4 193.5,39.1 195.6,37.9 197.8,36.8 199.9,35.8 202.1,34.9 204.2,34.1 206.3,33.5 208.5,32.9 210.6,32.5 212.8,32.2 214.9,32.0 217.0,32.0 219.2,32.1 221.3,32.3 223.5,32.6 225.6,33.1 227.7,33.7 229.9,34.4 232.0,35.2 234.2,36.1 236.3,37.2 238.4,38.3 240.6,39.6 242.7,40.9 244.9,42.4 247.0,43.9"/><circle cx="33.0" cy="43.9" r="3.2" class="point"/><circle cx="140.0" cy="84.1" r="3.2" class="point"/><circle cx="247.0" cy="43.9" r="3.2" class="point"/><text x="43" y="30">q₀</text><text x="225" y="24">q₁</text></svg></div>
           <h3><a href="#/work/svsdf">SVSDF 复现 · 转身需要多大空间？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>机器狗的中心能通过窄道，转弯时肩部却可能碰到立柱。我沿着路线追踪机身的位置和朝向，把它经过的空间画出来。</p>
-          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-beams.webp" src="assets/video/svsdf-swept-beams.mp4" aria-label="低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。"></video>
-            <button type="button" class="play" aria-label="播放 低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。 <a href="assets/video/svsdf-swept-beams.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-beams.webp" aria-label="低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-beams.mp4?v=af203ab8e9b5" type="video/mp4"><source src="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。 <a href="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/svsdf">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-rokid-review">
           <div class="folio-head"><span>Rokid 参赛项目 · 进行中</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
@@ -165,8 +595,8 @@
     </g></svg></div>
           <h3><a href="#/work/rokid-review">Rokid 三端协同质检台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>复核返修的样衣时，手里还拿着尺子。我把操作分给三个设备。戒指负责选择，眼镜提示下一步，大屏对照两版样衣并记录尺寸。</p>
-          <figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-review.webp" src="assets/video/rokid-review.mp4" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"></video>
-            <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-review.webp" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
+            <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4?v=274337e0e2f5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/rokid-review">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article></div>
         <aside class="notebook-todo" id="/work/code-agent">
@@ -176,16 +606,16 @@
       <section id="work" class="chapter">
         <div class="section-title"><span class="num">02</span><h2>更多项目</h2><i lang="en">More projects</i></div>
         <div class="catalog"><article class="project active-vision" id="entry-active-vision">
-          <div class="project-meta"><span class="date">2026.08 起</span><span>PAIRS · 阶段工作已完成</span></div>
+          <div class="project-meta"><span class="date">2026 年</span><span>PAIRS · 阶段工作已完成</span></div>
           <div class="project-text"><h3><a href="#/work/active-vision">主动视觉：从整张工作台到螺母内孔<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>夹爪拿起螺母后，腕部镜头能看清内孔，外部相机还能看见螺柱。我用两路录像检查模型在抓取、对准和撤离时分别保留了哪些细节。</p></div>
-          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/nut-focus.webp" src="assets/video/nut-focus.mp4" aria-label="实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"></video>
-            <button type="button" class="play" aria-label="播放 实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。 <a href="assets/video/nut-focus.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
-        </article><article class="project openarm" id="entry-openarm">
-          <div class="project-meta"><span class="date">2026 年</span><span>MINT · 系统集成</span></div>
-          <div class="project-text"><h3><a href="#/work/openarm">OpenArm VR 遥操作<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>用 Quest 3 跨网络操作 OpenArm，记录控制指令和机械臂的反馈。</p></div>
-          <div class="preview"><a class="still" href="#/work/openarm" tabindex="-1" aria-hidden="true"><img src="assets/openarm-platform-reference.webp" alt="" loading="lazy" width="1500" height="762" decoding="async"></a></div>
+          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/nut-focus.webp" aria-label="实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。" src="assets/video/nut-focus.mp4?v=c921beb52615"></video>
+            <button type="button" class="play" aria-label="播放 实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。 <a href="assets/video/nut-focus.mp4?v=c921beb52615" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+        </article><article class="project evo-rl" id="entry-evo-rl">
+          <div class="project-meta"><span class="date">2026 年</span><span>MinT · 真机强化学习</span></div>
+          <div class="project-text"><h3><a href="#/work/evo-rl">Evo-RL · 机械臂如何从纠错中学习？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <p>机械臂把螺栓插进套筒前，可能反复试探好几次。我们把人接手纠正的动作和成功轨迹中有帮助的片段挑出来，用于下一轮训练。</p></div>
+          <div class="preview"><figure class="insertion"><div class="rates"><span>PiperX 螺栓插入 · 单次尝试成功率</span><div><span>RECAP</span><i style="--asr:57.78%" aria-hidden="true"></i><b>57.78%</b></div><div><span>SFT + Int.</span><i style="--asr:78.72%" aria-hidden="true"></i><b>78.72%</b></div><div><span>Evo-RL</span><i style="--asr:88.24%" aria-hidden="true"></i><b>88.24%</b></div></div></figure></div>
         </article><article class="project atec" id="entry-atec">
           <div class="project-meta"><span class="date">2026 年</span><span>队长 · 强化学习</span></div>
           <div class="project-text"><h3><a href="#/work/atec">ATEC 2026 机器人挑战赛 · ATEpi 队<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
@@ -195,12 +625,12 @@
           <div class="project-meta"><span class="date">2025.01 — 2026.06</span><span>项目负责人 · 模拟引擎开发</span></div>
           <div class="project-text"><h3><a href="#/work/agentic-md">各向异性复杂等离子体模拟<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>我写了一个复杂等离子体模拟引擎，用它复现了文献中的双温动力学。</p></div>
-          <div class="preview"><a class="still" href="#/work/agentic-md" tabindex="-1" aria-hidden="true"><img src="assets/plasma-simulation.webp" alt="" loading="lazy" width="2000" height="663" decoding="async"></a></div>
+          <div class="preview"><a class="still" href="#/work/agentic-md" tabindex="-1" aria-hidden="true"><img src="assets/preview/plasma-simulation.webp" alt="" loading="lazy" width="820" height="272" decoding="async"></a></div>
         </article><article class="project agentcraft" id="entry-agentcraft">
           <div class="project-meta"><span class="date">2025.07 — 2026.01</span><span>团队负责人 · 整体设计与实现</span></div>
           <div class="project-text"><h3><a href="#/work/agentcraft">Agentcraft 智能眼镜原型<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>我和团队做了两个原型，尝试在 AI 眼镜里把二维内容变成三维。</p></div>
-          <div class="preview"><a class="still" href="#/work/agentcraft" tabindex="-1" aria-hidden="true"><img src="assets/rokid-award.webp" alt="" loading="lazy" width="1000" height="662" decoding="async"></a></div>
+          <div class="preview"><a class="still" href="#/work/agentcraft" tabindex="-1" aria-hidden="true"><img src="assets/preview/rokid-award.webp" alt="" loading="lazy" width="636" height="421" decoding="async"></a></div>
         </article></div>
       </section>
       <section id="path" class="chapter">
@@ -211,15 +641,15 @@
           <h3><a href="#/exp/sii"><span>上海创智学院</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <div class="role">灵巧操作与触觉感知</div>
           <ul class="contributions"><li><strong><a href="#/work/piano">钢琴演奏</a></strong> 仿真对比指尖和指腹触键，探索用触觉反馈和强化学习减少误触。</li><li><strong><a href="#/work/tactile">触觉与平衡</a></strong> 在仿真中让指下的平台突然下沉，观察其他手指如何接力承重。</li><li><strong>灵巧手调试</strong> 用 MANUS 数据手套测试 22 个关节的跟随情况。</li></ul></article><article class="post" id="entry-pairs">
-          <span class="date">2026.08 起</span>
+          <span class="date">2026.08 — 至今</span>
           <h3><a href="#/exp/pairs"><span><span class="org-name">香港科技大学（广州）</span> <span class="org-name"><span class="dot">· </span>PAIRS 实验室</span></span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <div class="role">科研实习生 · 线上兼职</div>
           <ul class="contributions"><li><strong><a href="#/work/active-vision">主动视觉</a></strong> 整理投币和螺母装配的双机位示教，检查每个阶段该保留哪些细节。</li><li><strong>模型训练</strong> 微调 Qwen，在 Piper 机械臂上训练和测试 π₀、π₀.₅。</li></ul></article><article class="post" id="entry-evomind">
           <span class="date">2026.07 — 至今</span>
-          <h3><a href="#/exp/evomind"><span><span class="org-name">上海交通大学</span> <span class="org-name"><span class="dot">· </span>MINT 实验室</span></span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <h3><a href="#/exp/evomind"><span><span class="org-name">上海交通大学</span> <span class="org-name"><span class="dot">· </span>MinT 实验室</span></span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <div class="role">机器人科研实习生 · 线下全职</div>
-          <ul class="contributions"><li><strong><a href="#/work/openarm">OpenArm</a></strong> 参与 Jetson Orin 集成，搭建 Quest 3 远程控制机械臂的链路。</li><li><strong>真机实验</strong> 参与七轴 SO101 标定，采集 Piper 示教数据并测试策略。</li><li><strong>Evo-RL</strong> 绘制论文图表，参与后期写作和校对。</li><li><strong>双臂示教</strong> 调研公开数据集，核对双臂动作时序的覆盖情况。</li></ul></article><article class="post" id="entry-rokid">
-          <span class="date">2025.09 — 2026.07</span>
+          <ul class="contributions"><li><strong><a href="#/work/evo-rl">Evo-RL</a></strong> 绘制全部论文图表，对比各轮策略的表现，参与后期写作和校对。</li><li><strong>真机实验</strong> 参与七轴 SO101 标定，采集 Piper 示教数据并测试策略。</li><li><strong>双臂示教</strong> 调研公开数据集，核对双臂动作时序的覆盖情况。</li></ul></article><article class="post" id="entry-rokid">
+          <span class="date">2025.09 — 至今</span>
           <h3><a href="#/exp/rokid"><span>Rokid（杭州灵伴科技有限公司）</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <div class="role">校园大使</div>
           <ul class="contributions"><li><strong>技术分享</strong> 和高校社团一起办 AR 活动，演示智能眼镜的用法。</li><li><strong>开发者交流</strong> 对接校园 XR 项目，在展会和黑客松收集使用反馈。</li></ul></article><article class="post" id="entry-fluxverse">
@@ -237,7 +667,7 @@
       <section id="fieldnotes" class="chapter">
         <div class="section-title"><span class="num">05</span><h2>实验室之外</h2><i lang="en">Outside the lab</i></div>
         <p class="notes">空闲时我弹古典钢琴，也会和不同专业的朋友组队参加黑客松。这两张照片拍于上海交通大学的 AI Hackathon Tour。</p>
-        <div class="photos"><figure><a href="assets/hackathon-building.webp" target="_blank" rel="noopener"><img src="assets/hackathon-building.webp" alt="上海交通大学 AI Hackathon Tour 现场与队友协作" loading="lazy" width="1400" height="933" decoding="async"></a><figcaption>和队友一起调试原型。</figcaption></figure><figure><a href="assets/hackathon-team.webp" target="_blank" rel="noopener"><img src="assets/hackathon-team.webp" alt="上海交通大学 AI Hackathon Tour 活动现场合影" loading="lazy" width="1400" height="933" decoding="async"></a><figcaption>和队友一起领取复赛证书。</figcaption></figure></div>
+        <div class="photos"><figure><a href="assets/hackathon-building.webp" target="_blank" rel="noopener"><img src="assets/preview/hackathon-building.webp" alt="上海交通大学 AI Hackathon Tour 现场与队友协作" loading="lazy" width="1050" height="700" decoding="async"></a><figcaption>和队友一起调试原型。</figcaption></figure><figure><a href="assets/hackathon-team.webp" target="_blank" rel="noopener"><img src="assets/preview/hackathon-team.webp" alt="上海交通大学 AI Hackathon Tour 活动现场合影" loading="lazy" width="1050" height="700" decoding="async"></a><figcaption>和队友一起领取复赛证书。</figcaption></figure></div>
       </section>
     </div>
     <section id="contact" class="endpaper">
@@ -254,11 +684,11 @@
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>钢琴触键 · 接触仿真</div>
             <h1>怎样让灵巧手只按一个键？</h1>
-            <div class="copy"><p>我在仿真里给灵巧手摆了三个并排的琴键，只让它按中间那一个。先用指腹按，再把手指弯起来用指尖按。两次主键都下沉了 10 毫米，但第二次，左边的琴键也下沉了 3.44 毫米。</p><figure><div class="stops" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="主键 10.00 mm　左邻键 0.00 mm" aria-pressed="true"><i>0:00</i> 指腹触键</button><button type="button" data-time="7" data-result="主键 10.00 mm　左邻键 3.44 mm" aria-pressed="false"><i>0:07</i> 指尖触键</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/piano-three-keys.webp" src="assets/video/piano-three-keys.mp4" aria-label="右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。"></video>
+            <div class="copy"><p>我在仿真里给灵巧手摆了三个并排的琴键，只让它按中间那一个。先用指腹按，再把手指弯起来用指尖按。两次主键都下沉了 10 毫米，但第二次，左边的琴键也下沉了 3.44 毫米。</p><figure><div class="stops" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="主键 10.00 mm　左邻键 0.00 mm" aria-pressed="true"><i>0:00</i> 指腹触键</button><button type="button" data-time="7" data-result="主键 10.00 mm　左邻键 3.44 mm" aria-pressed="false"><i>0:07</i> 指尖触键</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/piano-three-keys.webp" aria-label="右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。" src="assets/video/piano-three-keys.mp4?v=1ae99b766c36"></video>
             <button type="button" class="play" aria-label="播放 右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>
                   <div class="sample travel"><span>最大下沉</span><output>主键 10.00 mm　左邻键 0.00 mm</output></div>
-                  <div class="decision">对照两段回放，留意手指弯曲时，右侧热图的亮区移到了哪里。</div><figcaption>右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。 <a href="assets/video/piano-three-keys.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>右边的热图显示食指软垫上哪些地方在受力。看指腹和指尖触键的两段回放，可以看到受力区域随姿势改变。热图来自接触仿真，下一步我想用实测触觉数据检验，能不能在邻键被压下之前识别出这类变化。</p><h2>按得越快，琴键就压得越深吗？</h2><p>另一个问题是力度和速度。在另一组固定手腕的实验里，我把下压时间从 200 毫秒缩短到 80 毫秒。指尖触键时，峰值力变大了，琴键反而压得更浅。用指腹按也出现了相同的趋势。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/piano-contact.webp" src="assets/video/piano-contact.mp4" aria-label="固定手腕，下压指令为 120 毫秒。左为指尖，右为指腹。蓝点跟随琴键移动。"></video>
-            <button type="button" class="play" aria-label="播放 固定手腕，下压指令为 120 毫秒。左为指尖，右为指腹。蓝点跟随琴键移动。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>固定手腕，下压指令为 120 毫秒。左为指尖，右为指腹。蓝点跟随琴键移动。 <a href="assets/video/piano-contact.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><table class="measurements">
+                  <div class="decision">对照两段回放，留意手指弯曲时，右侧热图的亮区移到了哪里。</div><figcaption>右侧热图显示仿真中的接触力分布，颜色越亮，局部受力越大。 <a href="assets/video/piano-three-keys.mp4?v=1ae99b766c36" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>右边的热图显示食指软垫上哪些地方在受力。看指腹和指尖触键的两段回放，可以看到受力区域随姿势改变。热图来自接触仿真，下一步我想用实测触觉数据检验，能不能在邻键被压下之前识别出这类变化。</p><h2>按得越快，琴键就压得越深吗？</h2><p>另一个问题是力度和速度。在另一组固定手腕的实验里，我把下压时间从 200 毫秒缩短到 80 毫秒。指尖触键时，峰值力变大了，琴键反而压得更浅。用指腹按也出现了相同的趋势。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/piano-contact.webp" aria-label="固定手腕，下压指令为 120 毫秒。左为指尖，右为指腹。蓝点跟随琴键移动。" src="assets/video/piano-contact.mp4?v=643ac6b60a39"></video>
+            <button type="button" class="play" aria-label="播放 固定手腕，下压指令为 120 毫秒。左为指尖，右为指腹。蓝点跟随琴键移动。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>固定手腕，下压指令为 120 毫秒。左为指尖，右为指腹。蓝点跟随琴键移动。 <a href="assets/video/piano-contact.mp4?v=643ac6b60a39" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><table class="measurements">
           <caption>同一琴键的六次仿真，每种条件各一次</caption>
           <thead><tr><th scope="col" rowspan="2">下压时长</th>
             <th scope="colgroup" colspan="2">峰值力 (N)</th>
@@ -278,11 +708,11 @@
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>触觉反馈 · 动力学仿真</div>
             <h1>手指受力后，控制器多久才知道？</h1>
-            <div class="copy"><p>在仿真中，我固定手腕，让五根手指分别下压。每次指令持续 40 毫秒。如果触觉信号晚到 20 毫秒，控制器收到最初的受力变化时，这次下压就已经过半了。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/finger-delay.webp" src="assets/video/finger-delay.mp4" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"></video>
-            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>我把触觉采样率设为 180 Hz，给读数加入 20 毫秒的传输延迟。把接触力和控制器收到的数值放到一条时间轴上，就能看到同一次按压中，力已经开始减小，控制器收到的读数还在上升。</p><h2>指下的平台突然下沉，会发生什么？</h2><p>另一组仿真让灵巧手靠五根手指在平台上行走。上方的回放中，一根手指踩空。下方有两根手指同时失去支撑。我想知道，持续读取其他手指的受力，能不能帮这只手重新迈步。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/support-loss.webp" src="assets/video/support-loss.mp4" aria-label="同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。"></video>
-            <button type="button" class="play" aria-label="播放 同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。 <a href="assets/video/support-loss.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>控制器先按规则调整手指落点，再用学习得到的策略短时间修正各关节的动作。为了分清触觉起了多大作用，我保持最初的反应和策略参数不变，一组固定最初的受力读数，另一组持续读取最新的受力。</p><p>在这一轮的 96 个仿真场景中，固定读数时有 23 次恢复迈步，持续更新时有 22 次。两组各有 60 次严重失衡。仅凭这一轮还看不出持续更新的优势。现在我把手指重新承重、手背有没有碰地、能否继续迈步分开记录。</p></div>
-            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/tactile-support.webp" src="assets/video/tactile-support.mp4" aria-label="失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。"></video>
-            <button type="button" class="play" aria-label="播放 失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。 <a href="assets/video/tactile-support.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+            <div class="copy"><p>在仿真中，我固定手腕，让五根手指分别下压。每次指令持续 40 毫秒。如果触觉信号晚到 20 毫秒，控制器收到最初的受力变化时，这次下压就已经过半了。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/finger-delay.webp" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。" src="assets/video/finger-delay.mp4?v=51288421b2af"></video>
+            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>我把触觉采样率设为 180 Hz，给读数加入 20 毫秒的传输延迟。把接触力和控制器收到的数值放到一条时间轴上，就能看到同一次按压中，力已经开始减小，控制器收到的读数还在上升。</p><h2>指下的平台突然下沉，会发生什么？</h2><p>另一组仿真让灵巧手靠五根手指在平台上行走。上方的回放中，一根手指踩空。下方有两根手指同时失去支撑。我想知道，持续读取其他手指的受力，能不能帮这只手重新迈步。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/support-loss.webp" aria-label="同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。" src="assets/video/support-loss.mp4?v=276e694f64a5"></video>
+            <button type="button" class="play" aria-label="播放 同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。 <a href="assets/video/support-loss.mp4?v=276e694f64a5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>控制器先按规则调整手指落点，再用学习得到的策略短时间修正各关节的动作。为了分清触觉起了多大作用，我保持最初的反应和策略参数不变，一组固定最初的受力读数，另一组持续读取最新的受力。</p><p>在这一轮的 96 个仿真场景中，固定读数时有 23 次恢复迈步，持续更新时有 22 次。两组各有 60 次严重失衡。仅凭这一轮还看不出持续更新的优势。现在我把手指重新承重、手背有没有碰地、能否继续迈步分开记录。</p></div>
+            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/tactile-support.webp" aria-label="失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。" src="assets/video/tactile-support.mp4?v=78f292c65ae0"></video>
+            <button type="button" class="play" aria-label="播放 失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。 <a href="assets/video/tactile-support.mp4?v=78f292c65ae0" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
             <div class="references">触觉反馈 · 平衡控制 · 强化学习</div>
           </article>
           <nav class="turn">
@@ -294,9 +724,9 @@
           <article>
             <div class="byline"><span class="date">2026.08 — 至今</span>运动规划 · SE(3) · 进行中</div>
             <h1>SVSDF 复现 · 转身需要多大空间？</h1>
-            <div class="copy"><p>复现浙江大学 FAST Lab 的 SVSDF 规划方法时，我先在仿真中完成了平面规划，再把机身的高度、俯仰和侧倾加入规划。过低梁时，机身要压低。出弯时，还得留出把身体转正的空间。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/quadruped-turn.webp" src="assets/video/quadruped-turn.mp4" aria-label="早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。"></video>
-            <button type="button" class="play" aria-label="播放 早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。 <a href="assets/video/quadruped-turn.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>从几个姿态到整段轨迹</h2><p>只看紫色框，有可能漏掉机身一角从两个姿态之间扫过障碍物的瞬间。下面的蓝色区域把这一段运动经过的空间连了起来。我用扫掠体的有符号距离检查障碍物和机身的间隔，再调整轨迹。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-beams.webp" src="assets/video/svsdf-swept-beams.mp4" aria-label="低梁下的机身扫掠体。"></video>
-            <button type="button" class="play" aria-label="播放 低梁下的机身扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>低梁下的机身扫掠体。 <a href="assets/video/svsdf-swept-beams.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>机身位置一样，朝向能差多少？</h2><p>最近我在三个独立的测试场景中对比了路径搜索结果和第一轮姿态调整。以 Neon 为例，180 个路径点的位置全部不变，其中 25 个点的朝向发生变化，最大的旋转差接近 90°。只画中心线，两条路线看起来会完全重合。</p><figure class="angles"><div class="scale"><b>旋转角度差 · 0–90°</b><span>朝向有变化的点 / 路径点总数</span></div><div class="route-row">
+            <div class="copy"><p>复现浙江大学 FAST Lab 的 SVSDF 规划方法时，我先在仿真中完成了平面规划，再把机身的高度、俯仰和侧倾加入规划。过低梁时，机身要压低。出弯时，还得留出把身体转正的空间。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/quadruped-turn.webp" aria-label="早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。" src="assets/video/quadruped-turn.mp4?v=b80aeccec34e"></video>
+            <button type="button" class="play" aria-label="播放 早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。 <a href="assets/video/quadruped-turn.mp4?v=b80aeccec34e" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>从几个姿态到整段轨迹</h2><p>只看紫色框，有可能漏掉机身一角从两个姿态之间扫过障碍物的瞬间。下面的蓝色区域把这一段运动经过的空间连了起来。我用扫掠体的有符号距离检查障碍物和机身的间隔，再调整轨迹。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-beams.webp" aria-label="低梁下的机身扫掠体。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-beams.mp4?v=af203ab8e9b5" type="video/mp4"><source src="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 低梁下的机身扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>低梁下的机身扫掠体。 <a href="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>机身位置一样，朝向能差多少？</h2><p>最近我在三个独立的测试场景中对比了路径搜索结果和第一轮姿态调整。以 Neon 为例，180 个路径点的位置全部不变，其中 25 个点的朝向发生变化，最大的旋转差接近 90°。只画中心线，两条路线看起来会完全重合。</p><figure class="angles"><div class="scale"><b>旋转角度差 · 0–90°</b><span>朝向有变化的点 / 路径点总数</span></div><div class="route-row">
               <span>Neon</span><svg aria-hidden="true" viewBox="0 0 600 48" preserveAspectRatio="none">
               <path d="M0 25H600" class="reference"/><path d="M95.00 48v-7.20M121.67 48v-3.61M125.00 48v-7.23M128.33 48v-10.84M131.67 48v-11.45M135.00 48v-11.45M138.33 48v-11.45M141.67 48v-11.45M195.00 48v-10.49M408.33 48v-11.49M411.67 48v-11.49M538.33 48v-3.61M541.67 48v-15.06M545.00 48v-28.81M548.33 48v-32.42M551.67 48v-43.86M555.00 48v-45.99M558.33 48v-45.99M561.67 48v-45.99M565.00 48v-45.99M568.33 48v-45.99M571.67 48v-45.99M575.00 48v-45.99M578.33 48v-45.99M581.67 48v-45.99"/></svg>
               <span>25 / 180<small>max 89.98°</small></span></div><div class="route-row">
@@ -306,9 +736,9 @@
               <span>Reactor</span><svg aria-hidden="true" viewBox="0 0 600 48" preserveAspectRatio="none">
               <path d="M0 25H600" class="reference"/><path d="M253.62 48v-2.38"/></svg>
               <span>1 / 207<small>max 4.66°</small></span></div><figcaption>每一列对应一个路径点。竖线越高，同一点调整前后的旋转差越大。三行各自按路径顺序排列。</figcaption></figure><p>目前我能用保存的中间结果复核局部调整，仍在排查为什么从起终点重新搜索时，无法完整重现之前的路线。上面的 GO2 视频展示早期机身几何规划，足端接触、步态稳定和实机跟踪要另外验证。</p></div>
-            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-pillars.webp" src="assets/video/svsdf-swept-pillars.mp4" aria-label="绕立柱转身时的扫掠体。"></video>
-            <button type="button" class="play" aria-label="播放 绕立柱转身时的扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>绕立柱转身时的扫掠体。 <a href="assets/video/svsdf-swept-pillars.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-ramps.webp" src="assets/video/svsdf-swept-ramps.mp4" aria-label="经过坡道时的扫掠体。"></video>
-            <button type="button" class="play" aria-label="播放 经过坡道时的扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>经过坡道时的扫掠体。 <a href="assets/video/svsdf-swept-ramps.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-pillars.webp" aria-label="绕立柱转身时的扫掠体。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-pillars.mp4?v=2ea02117f142" type="video/mp4"><source src="assets/video/svsdf-swept-pillars.mp4?v=c1f90f7cc219" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 绕立柱转身时的扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>绕立柱转身时的扫掠体。 <a href="assets/video/svsdf-swept-pillars.mp4?v=c1f90f7cc219" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-ramps.webp" aria-label="经过坡道时的扫掠体。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-ramps.mp4?v=92fe5150bced" type="video/mp4"><source src="assets/video/svsdf-swept-ramps.mp4?v=80571f90b679" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 经过坡道时的扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>经过坡道时的扫掠体。 <a href="assets/video/svsdf-swept-ramps.mp4?v=80571f90b679" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
             <div class="references">SVSDF · 运动规划 · SE(2) / SE(3)</div>
           </article>
           <nav class="turn">
@@ -329,8 +759,8 @@
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>Rokid 参赛项目 · 进行中</div>
             <h1>Rokid 三端协同质检台</h1>
-            <div class="copy"><p>一件样衣返修后，左前袋的位置改对了吗？我把首样和返样放在同一个页面，标出从袋口到下摆的距离。首样是 132 毫米，这次手动录入 128 毫米，虽然缩短了 4 毫米，仍然超过 125 毫米的上限。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-review.webp" src="assets/video/rokid-review.mp4" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"></video>
-            <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>哪些信息值得放在眼前？</h2><p>我让眼镜只显示当前样衣和待确认的操作。复核人员用戒指选中记录，在大屏查看两张图、输入读数，再轻按一次确认归档。重新打开历史记录时，可以同时查到这次的图片、读数和复核意见。</p><p>这段流程已在 Rokid AIUI 预览环境中跑通，实物眼镜和戒指的联调还需要验证。</p></div>
+            <div class="copy"><p>一件样衣返修后，左前袋的位置改对了吗？我把首样和返样放在同一个页面，标出从袋口到下摆的距离。首样是 132 毫米，这次手动录入 128 毫米，虽然缩短了 4 毫米，仍然超过 125 毫米的上限。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-review.webp" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
+            <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4?v=274337e0e2f5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>哪些信息值得放在眼前？</h2><p>我让眼镜只显示当前样衣和待确认的操作。复核人员用戒指选中记录，在大屏查看两张图、输入读数，再轻按一次确认归档。重新打开历史记录时，可以同时查到这次的图片、读数和复核意见。</p><p>这段流程已在 Rokid AIUI 预览环境中跑通，实物眼镜和戒指的联调还需要验证。</p></div>
 
             <div class="references">样衣质检 · 多端协作</div>
           </article>
@@ -352,29 +782,29 @@
     <circle cx="35" cy="19" r="3" class="point"/><circle cx="244" cy="29" r="3" class="point"/>
     <text x="12" y="20">C₁</text><text x="251" y="28">C₂</text><text x="145" y="22">z</text></svg></div>
           <article>
-            <div class="byline"><span class="date">2026.08 起</span>PAIRS · 阶段工作已完成</div>
+            <div class="byline"><span class="date">2026 年</span>PAIRS · 阶段工作已完成</div>
             <h1>主动视觉：从整张工作台到螺母内孔</h1>
-            <div class="copy"><p>把螺母套到螺柱上，先要找到两件东西，接着才是对准内孔。如果把整幅图一起缩小，孔边和螺纹很容易糊在一起。我保留两个机位的全景，把模型选中的局部留清楚，再把外围处理得粗一些。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 找螺母</button><button type="button" data-time="12.3" aria-pressed="false"><i>0:12.3</i> 对准</button><button type="button" data-time="22.5" aria-pressed="false"><i>0:22.5</i> 撤离</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/nut-focus.webp" src="assets/video/nut-focus.mp4" aria-label="实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"></video>
-            <button type="button" class="play" aria-label="播放 实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。 <a href="assets/video/nut-focus.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>怎么决定保留哪里？</h2><p>我每隔半秒用 Qwen 判断当前动作阶段，再用 GroundingDINO 在两路画面中分别找夹爪、螺母和螺柱。处理时把检测框向外扩一点，也保留正在相互靠近的物体之间的区域。这样就能检查模型有没有把对准时最重要的间隙抹掉。</p><p>12.3 秒时，腕部相机能清楚拍到螺母内孔。到 22.5 秒，夹爪已开始撤离，模型的阶段判断却从 3 退回到 2。复查时，我发现标注把撤离单列为第 4 阶段，而模型的选项只到第 3 阶段。这段录像用来检查模型选取的区域，没有运行机械臂的动作策略。</p><h2>投币示教里的四个瞬间</h2><p>整理投币数据时，我先按已有标注回看同一个动作。找硬币时看桌面，夹取时换到手腕，最后把硬币和槽口放在同一张图里。下面可以逐步对照原画面和整理后的训练输入。</p><figure class="story">
+            <div class="copy"><p>把螺母套到螺柱上，先要找到两件东西，接着才是对准内孔。如果把整幅图一起缩小，孔边和螺纹很容易糊在一起。我保留两个机位的全景，把模型选中的局部留清楚，再把外围处理得粗一些。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 找螺母</button><button type="button" data-time="12.3" aria-pressed="false"><i>0:12.3</i> 对准</button><button type="button" data-time="22.5" aria-pressed="false"><i>0:22.5</i> 撤离</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/nut-focus.webp" aria-label="实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。" src="assets/video/nut-focus.mp4?v=c921beb52615"></video>
+            <button type="button" class="play" aria-label="播放 实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。 <a href="assets/video/nut-focus.mp4?v=c921beb52615" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>怎么决定保留哪里？</h2><p>我每隔半秒用 Qwen 判断当前动作阶段，再用 GroundingDINO 在两路画面中分别找夹爪、螺母和螺柱。处理时把检测框向外扩一点，也保留正在相互靠近的物体之间的区域。这样就能检查模型有没有把对准时最重要的间隙抹掉。</p><p>12.3 秒时，腕部相机能清楚拍到螺母内孔。到 22.5 秒，夹爪已开始撤离，模型的阶段判断却从 3 退回到 2。复查时，我发现标注把撤离单列为第 4 阶段，而模型的选项只到第 3 阶段。这段录像用来检查模型选取的区域，没有运行机械臂的动作策略。</p><h2>投币示教里的四个瞬间</h2><p>整理投币数据时，我先按已有标注回看同一个动作。找硬币时看桌面，夹取时换到手腕，最后把硬币和槽口放在同一张图里。下面可以逐步对照原画面和整理后的训练输入。</p><figure class="story">
           <div class="stops" role="group" aria-label="切换画面"><button type="button" aria-pressed="true"><i>01</i> 定位</button><button type="button" aria-pressed="false"><i>02</i> 夹取</button><button type="button" aria-pressed="false"><i>03</i> 靠近</button><button type="button" aria-pressed="false"><i>04</i> 对准</button></div>
           <div class="frames" aria-live="polite"><div class="frame"><div class="pair"><div><img src="assets/coin-0-raw.webp" alt="投币示教 · 定位" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-0-focus.webp" alt="投币示教 · 定位 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">外部相机拍到整张桌面，聚焦图保留硬币。</div></div><div class="frame"><div class="pair"><div><img src="assets/coin-1-raw.webp" alt="投币示教 · 夹取" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-1-focus.webp" alt="投币示教 · 夹取 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">切到腕部相机，看两侧夹爪与硬币边缘的间隙。</div></div><div class="frame"><div class="pair"><div><img src="assets/coin-3-raw.webp" alt="投币示教 · 靠近" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-3-focus.webp" alt="投币示教 · 靠近 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">靠近存钱罐时，同时保留硬币边缘和红色槽口。</div></div><div class="frame"><div class="pair"><div><img src="assets/coin-4-raw.webp" alt="投币示教 · 对准" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-4-focus.webp" alt="投币示教 · 对准 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">对准时，夹爪会遮住一部分槽口。剩下的边缘仍能帮助判断方向。</div></div></div>
           <figcaption>按数据集的阶段标注选取相机和区域，右侧是 224 × 224 像素的输入。</figcaption></figure><p>这项工作目前告一段落。我负责数据采集与清洗、模型微调，也参与了仿真和真机测试。回看这些录像时，我最关心的是，当任务从抓住物体变成对准目标，模型能否及时换到下一处需要看清的位置。</p></div>
-            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-alignment.webp" src="assets/video/coin-alignment.mp4" aria-label="投币原始示教节选，两路画面同步播放。"></video>
-            <button type="button" class="play" aria-label="播放 投币原始示教节选，两路画面同步播放。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>投币原始示教节选，两路画面同步播放。 <a href="assets/video/coin-alignment.mp4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-alignment.webp" aria-label="投币原始示教节选，两路画面同步播放。" src="assets/video/coin-alignment.mp4?v=e01e30efe088"></video>
+            <button type="button" class="play" aria-label="播放 投币原始示教节选，两路画面同步播放。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>投币原始示教节选，两路画面同步播放。 <a href="assets/video/coin-alignment.mp4?v=e01e30efe088" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
             <div class="references">双相机示教 · 目标检测 · 区域选择</div>
           </article>
           <nav class="turn">
             <a href="#/work/rokid-review"><span>← 上一篇</span>Rokid 三端协同质检台</a>
-            <a href="#/work/openarm"><span>下一篇 →</span>OpenArm VR 遥操作</a>
+            <a href="#/work/evo-rl"><span>下一篇 →</span>Evo-RL · 机械臂如何从纠错中学习？</a>
           </nav>
-        </main><main id="/work/openarm" class="detail wrap" tabindex="-1">
-          <div class="folio-head"><a class="back" href="#entry-openarm">← 项目</a></div>
+        </main><main id="/work/evo-rl" class="detail wrap" tabindex="-1">
+          <div class="folio-head"><a class="back" href="#entry-evo-rl">← 项目</a></div>
           <article>
-            <div class="byline"><span class="date">2026 年</span>MINT · 系统集成</div>
-            <h1>OpenArm VR 遥操作</h1>
-            <div class="copy"><p>我参与了 OpenArm 和 Jetson Orin 的集成调试，让操作者能通过另一局域网里的 Quest 3 控制机械臂。</p><figure><a href="assets/openarm-platform-reference.webp" target="_blank" rel="noopener"><img src="assets/openarm-platform-reference.webp" alt="OpenArm 平台参考图，来自 Enactic 的 OpenArm 官方仓库。" loading="lazy" width="1500" height="762" decoding="async"></a><figcaption>OpenArm 平台参考图，来自 Enactic 的 OpenArm 官方仓库。 </figcaption></figure><p>调试时，我把手柄发出的指令和机械臂返回的状态放在同一条时间线上。遇到动作中断，就沿着记录检查连接、会话切换和指令传输，找出哪一步出了问题。</p></div>
+            <div class="byline"><span class="date">2026 年</span>MinT · 真机强化学习</div>
+            <h1>Evo-RL · 机械臂如何从纠错中学习？</h1>
+            <div class="copy"><p>一条成功的轨迹里，哪些动作值得再学一遍？在上海交通大学 MinT 实验室，我们用 PiperX 做双臂装配实验。一只机械臂握住套筒，另一只抓起螺栓，对准开口后插入。即使最后装好了，中间也可能有好几次无效的尝试。</p><figure class="insertion"><div class="rates"><span>PiperX 螺栓插入 · 单次尝试成功率</span><div><span>RECAP</span><i style="--asr:57.78%" aria-hidden="true"></i><b>57.78%</b></div><div><span>SFT + Int.</span><i style="--asr:78.72%" aria-hidden="true"></i><b>78.72%</b></div><div><span>Evo-RL</span><i style="--asr:88.24%" aria-hidden="true"></i><b>88.24%</b></div></div><figcaption>按成功插入次数除以总尝试次数计算。SFT + Int. 表示在监督微调中加入人工纠正。这里展示 Evo-RL 第一轮的结果，数据来自论文图 6a。</figcaption></figure><p>在 Evo-RL 中，我们保留原始示教数据。人接手帮机器人完成任务时，我们取出人实际操控的那一段。对于示教和机器人自主完成的轨迹，我们用价值模型估计哪些动作比策略在当时的通常表现更好，让这些片段在下一轮训练中更常出现。</p><p>我负责绘制论文的全部图表，也参与了后期写作和校对。只看任务最终是否完成，很难区分一次对准和多次尝试后才成功。按尝试次数统计，就能看出这个差别。</p></div>
 
-            <div class="references">OPENARM · Meta Quest 3 · Jetson Orin<a href="https://github.com/enactic/openarm" target="_blank" rel="noopener">平台资料<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references">PiperX · SO-101 · arXiv:2610.13345<a href="https://arxiv.org/abs/2610.13345" target="_blank" rel="noopener">论文原文<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="https://github.com/MINT-SJTU/Evo-RL" target="_blank" rel="noopener">项目仓库<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/work/active-vision"><span>← 上一篇</span>主动视觉：从整张工作台到螺母内孔</a>
@@ -390,7 +820,7 @@
             <div class="references">强化学习 · 全身控制 · Sim2Real</div>
           </article>
           <nav class="turn">
-            <a href="#/work/openarm"><span>← 上一篇</span>OpenArm VR 遥操作</a>
+            <a href="#/work/evo-rl"><span>← 上一篇</span>Evo-RL · 机械臂如何从纠错中学习？</a>
             <a href="#/work/agentic-md"><span>下一篇 →</span>各向异性复杂等离子体模拟</a>
           </nav>
         </main><main id="/work/agentic-md" class="detail wrap" tabindex="-1">
@@ -424,7 +854,7 @@
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>灵巧操作与触觉感知</div>
             <h1>上海创智学院</h1>
-            <div class="copy"><p>从 2026 年 12 月起，我在上海创智学院研究灵巧手弹钢琴。要让机器手弹出一个音，我先要弄清手指能不能在预定的时刻到达预定的位置。</p><p>我用 MANUS 数据手套遥操作灵巧手，把 22 个关节的目标位置和实际位置按时间对齐，逐个查看每次屈伸时的跟随情况。</p><p>触键实验目前在仿真中进行。我先固定手腕，只改变食指的姿势和下压时长，这样就能分开观察手指动作和琴键的响应。</p><p>现在我在研究触觉信号怎样参与强化学习训练，尤其关心食指开始接触琴键后，策略还能不能及时调整落点和力度。</p><h2>实物调试记录</h2><p>下面两张照片记录了调试时的手部安装和传感器检查。第二张照片中，线轴由人工放置，机械手保持静止。</p><figure><div class="setup"><a href="assets/wave-rig.webp" target="_blank" rel="noopener"><img src="assets/wave-rig.webp" alt="固定在桌面底座上的 Sharpa Wave 灵巧手，正面可以看到五指的接触垫。" loading="lazy" width="720" height="1280" decoding="async"></a><a href="assets/wave-spool.webp" target="_blank" rel="noopener"><img src="assets/wave-spool.webp" alt="相机拍摄的静止手掌和白色线轴。" loading="lazy" width="768" height="432" decoding="async"></a></div><figcaption>Sharpa Wave 的桌面安装与掌心放置线轴时的相机视角。</figcaption></figure></div>
+            <div class="copy"><p>从 2026 年 12 月起，我在上海创智学院研究灵巧手弹钢琴。要让机器手弹出一个音，我先要弄清手指能不能在预定的时刻到达预定的位置。</p><p>我用 MANUS 数据手套遥操作灵巧手，把 22 个关节的目标位置和实际位置按时间对齐，逐个查看每次屈伸时的跟随情况。</p><p>触键实验目前在仿真中进行。我先固定手腕，只改变食指的姿势和下压时长，这样就能分开观察手指动作和琴键的响应。</p><p>现在我在研究触觉信号怎样参与强化学习训练，尤其关心食指开始接触琴键后，策略还能不能及时调整落点和力度。</p><h2>实物调试记录</h2><p>下面两张照片记录了调试时的手部安装和传感器检查。第二张照片中，线轴由人工放置，机械手保持静止。</p><figure><div class="setup"><a href="assets/wave-rig.webp" target="_blank" rel="noopener"><img src="assets/preview/wave-rig.webp" alt="固定在桌面底座上的 Sharpa Wave 灵巧手，正面可以看到五指的接触垫。" loading="lazy" width="450" height="800" decoding="async"></a><a href="assets/wave-spool.webp" target="_blank" rel="noopener"><img src="assets/wave-spool.webp" alt="相机拍摄的静止手掌和白色线轴。" loading="lazy" width="768" height="432" decoding="async"></a></div><figcaption>Sharpa Wave 的桌面安装与掌心放置线轴时的相机视角。</figcaption></figure></div>
 
             <div class="references"><a href="#/work/piano">相关项目 · 怎样让灵巧手只按一个键？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
@@ -435,24 +865,24 @@
         </main><main id="/exp/pairs" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-pairs">← 经历</a></div>
           <article>
-            <div class="byline"><span class="date">2026.08 起</span>科研实习生 · 线上兼职</div>
+            <div class="byline"><span class="date">2026.08 — 至今</span>科研实习生 · 线上兼职</div>
             <h1>香港科技大学<span class="org-name">（广州）</span>· PAIRS 实验室</h1>
-            <div class="copy"><p>在 PAIRS 的线上兼职实习期间，我参与了主动视觉研究。机械臂靠近目标时，夹爪经常挡住外部相机。我将外部相机和腕部相机的画面逐帧对齐，比较同一时刻能从不同角度看到哪些细节。</p><p>我负责数据采集和清洗，微调 Qwen-4B 并用它生成数据，在 Piper 机械臂上训练和测试 π₀ 和 π₀.₅，也参与了论文撰写和图表制作。主动视觉这部分工作已暂时收尾。</p></div>
+            <div class="copy"><p>我在 PAIRS 远程参与机器人主动视觉研究。机械臂靠近目标时，夹爪经常挡住外部相机。我将外部相机和腕部相机的画面逐帧对齐，比较同一时刻能从不同角度看到哪些细节。</p><p>我负责数据采集和清洗，微调 Qwen-4B 并用它生成数据，在 Piper 机械臂上训练和测试 π₀ 和 π₀.₅，也参与了论文撰写和图表制作。主动视觉这部分工作已暂时收尾。</p></div>
 
             <div class="references"><a href="#/work/active-vision">相关项目 · 主动视觉：从整张工作台到螺母内孔<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/exp/sii"><span>← 上一篇</span>上海创智学院</a>
-            <a href="#/exp/evomind"><span>下一篇 →</span>上海交通大学 · MINT 实验室</a>
+            <a href="#/exp/evomind"><span>下一篇 →</span>上海交通大学 · MinT 实验室</a>
           </nav>
         </main><main id="/exp/evomind" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-evomind">← 经历</a></div>
           <article>
             <div class="byline"><span class="date">2026.07 — 至今</span>机器人科研实习生 · 线下全职</div>
-            <h1>上海交通大学 · MINT 实验室</h1>
-            <div class="copy"><p>我在 MINT 参与真机强化学习实验，把 starVLA 适配到不同的基准任务。我还参与了七轴扩展版 SO101 的标定，在 Piper 上采集数据、训练模型并运行推理。我也部署了 Jetson Orin，搭建 Quest 3 跨局域网遥操作 OpenArm 的数据链路。</p><p>我为 Evo-RL 绘制了全部图表，也参与了论文后期的写作和校对。这篇论文已投稿至 ICRA 2027。</p><p>另一项工作关注双臂示教数据中的虚假耦合。我调研了常用的双臂数据集，逐项核对了调度覆盖度指标的来源。相关论文 Learn the Task, Not the Schedule 已投稿至 ICLR 2027。</p></div>
+            <h1>上海交通大学 · MinT 实验室</h1>
+            <div class="copy"><p>我在上海交大 MinT 实验室主要参与 Evo-RL，研究怎样利用人工纠错和机器人自己积累的经验来改进操作策略。我负责绘制论文的全部图表，参与后期写作和校对。论文已投稿至 ICRA 2027。</p><p>在真机实验中，我参与了七轴版 SO101 的标定，在 Piper 上采集示教数据、训练和测试策略。我还做过 starVLA 的基准任务适配，以及 OpenArm 与 Jetson Orin 的集成调试。</p><p>另一项工作关注双臂示教数据中的虚假耦合。我调研了常用的双臂数据集，逐项核对了调度覆盖度指标的来源。相关论文 Learn the Task, Not the Schedule 已投稿至 ICLR 2027。</p></div>
 
-            <div class="references"><a href="#/work/openarm">相关项目 · OpenArm VR 遥操作<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references"><a href="#/work/evo-rl">相关项目 · Evo-RL · 机械臂如何从纠错中学习？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/exp/pairs"><span>← 上一篇</span>香港科技大学<span class="org-name">（广州）</span>· PAIRS 实验室</a>
@@ -461,14 +891,14 @@
         </main><main id="/exp/rokid" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-rokid">← 经历</a></div>
           <article>
-            <div class="byline"><span class="date">2025.09 — 2026.07</span>校园大使</div>
+            <div class="byline"><span class="date">2025.09 — 至今</span>校园大使</div>
             <h1>Rokid（杭州灵伴科技有限公司）</h1>
-            <div class="copy"><p>担任 Rokid 校园大使期间，我和校园社团一起组织 AR 技术分享，也参与了 XR 项目的对接。在 S 创、Google 开发者大会和 AdventureX 上，我和开发者及使用者聊起他们会在什么场合戴上智能眼镜、用起来还有哪些不方便。</p><figure><a href="assets/rokid-ambassador.webp" target="_blank" rel="noopener"><img src="assets/rokid-ambassador.webp" alt="Rokid 校园大使聘书，聘期为 2025 年 9 月至 2026 年 7 月。" loading="lazy" width="1000" height="1334" decoding="async"></a><figcaption>Rokid 校园大使聘书，聘期为 2025 年 9 月至 2026 年 7 月。 </figcaption></figure></div>
+            <div class="copy"><p>从 2025 年 9 月起，我担任 Rokid 校园大使，和高校社团一起组织 AR 技术分享，帮学生团队对接 XR 项目。在 S 创、Google 开发者大会和 AdventureX 上，我和开发者及使用者聊起他们会在什么场合戴上智能眼镜、用起来还有哪些不方便。</p><figure><a href="assets/rokid-ambassador.webp" target="_blank" rel="noopener"><img src="assets/rokid-ambassador.webp" alt="Rokid 校园大使聘书（2025 年 9 月起聘）。" loading="lazy" width="1000" height="1334" decoding="async"></a><figcaption>Rokid 校园大使聘书（2025 年 9 月起聘）。 </figcaption></figure></div>
 
             <div class="references">AR · XR · 校园交流</div>
           </article>
           <nav class="turn">
-            <a href="#/exp/evomind"><span>← 上一篇</span>上海交通大学 · MINT 实验室</a>
+            <a href="#/exp/evomind"><span>← 上一篇</span>上海交通大学 · MinT 实验室</a>
             <a href="#/exp/fluxverse"><span>下一篇 →</span>南客松 S2 · Fluxverse</a>
           </nav>
         </main><main id="/exp/fluxverse" class="detail wrap" tabindex="-1">
@@ -486,5 +916,261 @@
           </nav>
         </main>
   <footer class="wrap"><span>© 2026 &nbsp; 张杰栋</span><a href="#top">回到页首 ↑</a></footer>
+  <script>const root = document.documentElement;
+root.classList.add('js');
+const language = document.querySelector('.language');
+const theme = document.querySelector('.theme');
+const menu = document.querySelector('.menu');
+const nav = document.getElementById('contents');
+const homeTitle = document.title;
+const motion = document.querySelector('.motion');
+const orbit = document.querySelector('.orbit');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// A lightly ruled field, displaced by two moving wave packets and the pointer.
+// Draw the grid at a low frame rate. The reading column stays almost unmarked.
+function paperField(canvas) {
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, mask, running = false, timer = 0, time = 0, last = 0;
+  let ink, accent;
+  const mouse = { x: -500, y: -500, strength: 0, target: 0 };
+  function resize() {
+    w = canvas.clientWidth;
+    h = canvas.clientHeight;
+    const ratio = Math.min(devicePixelRatio, 1.5);
+    canvas.width = Math.ceil(w * ratio);
+    canvas.height = Math.ceil(h * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const margin = Math.max(.1, (w - 1160) / (2*w));
+    mask = ctx.createLinearGradient(0,0,w,0);
+    for (const [pos,alpha] of [[0,1],[margin*.7,.78],[margin+.1,.11],[.5,.055],[.9-margin,.11],[1-margin*.7,.78],[1,1]])
+      mask.addColorStop(pos, 'rgba(0,0,0,' + alpha + ')');
+    const css = getComputedStyle(root);
+    ink = css.getPropertyValue('--engraving');
+    accent = css.getPropertyValue('--accent');
+    paint();
+  }
+  function paint() {
+    const {sin,cos,exp,PI}=Math;
+    const unit = w < 650 ? 33 : 44;
+    const t = time + scrollY * .00053;
+    const edge = Math.min(184,w*.105);
+    const cx=w-edge*.55+edge*.32*cos(t*.68), cy=h*(.46+.22*sin(t*.47));
+    const bx=edge*.38+edge*.31*sin(t*.64), by=h*(.67+.19*cos(.63*t));
+    const radius=Math.min(300,.3*h,w*.24);
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle=ink;
+    ctx.globalAlpha=.14;
+    ctx.lineWidth=.66;
+    ctx.beginPath();
+    for (const vertical of [true,false]){
+      const length = vertical ? h : w;
+      for(let i=-unit;i<(vertical?w:h)+unit;i+=unit){
+        for(let j=-unit;j<=length+unit;j+=12){
+          const x=vertical?i:j,y=vertical?j:i;
+          const u=x-cx,v=y-cy, a=x-bx,b=y-by;
+          const g=.34*exp(-(u*u+v*v)/(radius*radius));
+          const l=.27*exp(-(a*a+b*b)/(radius*radius));
+          const m=mouse.strength*.24*exp(-((x-mouse.x)**2+(y-mouse.y)**2)/19000);
+          const px=x+u*g-a*l+(x-mouse.x)*m;
+          const py=y+v*g-b*l+(y-mouse.y)*m;
+          if(j===-unit) ctx.moveTo(px,py);
+          else ctx.lineTo(px,py);
+        }
+      }
+    }
+    ctx.stroke();
+    for(const side of [1,-1]){
+      const x=side===1?cx:bx, y=side===1?cy:by;
+      for(let n=0;n<14;n++){
+        ctx.beginPath();
+        const phase=.3*n+side*t;
+        for(let i=0;i<=100;i++){
+          const theta=i*PI/50;
+          const r=radius*(.21+n*.052)*(1+.105*cos(3*theta+phase)+.064*sin(5*theta-.8*phase));
+          const px=x+r*cos(theta),py=y+r*sin(theta)*.87;
+          if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+        }
+        ctx.strokeStyle=n===6?accent:ink;
+        ctx.globalAlpha=n===6?.29:.19;
+        ctx.lineWidth=n===6?1:.8;
+        ctx.closePath();
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha=1;
+    ctx.globalCompositeOperation='destination-in';
+    ctx.fillStyle=mask;
+    ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation='source-over';
+  }
+  function tick(now) {
+    if (!running) return;
+    if (now - last > 48) {
+      time+=Math.min(100,now-last)*.00052;
+      last=now;
+      mouse.strength+=(mouse.target-mouse.strength)*.15;
+      paint();
+    }
+    timer=requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize',resize,{passive:true});
+  document.addEventListener('pointermove',e=>{
+    if(e.pointerType==='mouse'&&running) Object.assign(mouse,{x:e.clientX,y:e.clientY,target:1});
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{mouse.target=0;});
+  new MutationObserver(resize).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  resize();
+  return enabled=>{
+    if(enabled===running)return;
+    running=enabled;
+    cancelAnimationFrame(timer);
+    if(enabled) timer=requestAnimationFrame(tick);
+  };
+}
+const animatePaper = paperField(document.querySelector('.field'));
+let motionChoice;
+try { motionChoice = localStorage.getItem('folio-motion'); } catch {}
+function syncMotion() {
+  const enabled = motionChoice ? motionChoice === 'on' : !reduce.matches;
+  const playing = enabled && !document.hidden;
+  animatePaper(playing);
+  const label = enabled ? motion.dataset.pause : motion.dataset.resume;
+  motion.title = label;
+  motion.setAttribute('aria-label', label);
+  root.classList.toggle('moving', playing);
+  root.classList.toggle('paused', !enabled);
+  if (playing && !document.querySelector('.detail:target')) orbit.unpauseAnimations();
+  else orbit.pauseAnimations();
+}
+motion.addEventListener('click', () => {
+  motionChoice = root.classList.contains('paused') ? 'on' : 'off';
+  try { localStorage.setItem('folio-motion', motionChoice); } catch {}
+  syncMotion();
+});
+reduce.addEventListener('change', syncMotion);
+document.addEventListener('visibilitychange', syncMotion);
+for(const story of document.querySelectorAll('.story')){
+  const buttons=story.querySelectorAll('button');
+  const frames=story.querySelectorAll('.frame');
+  function select(index) {
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    frames.forEach((frame,i)=>frame.classList.toggle('current',i===index));
+  }
+  buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
+  select(0);
+}
+// Hidden articles share the homepage DOM. Fetch only covers near the reader.
+const covers = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    covers.unobserve(target);
+    target.poster = target.dataset.poster;
+  }
+}, {rootMargin: '600px 0px'});
+for (const video of document.querySelectorAll('video[data-poster]')) covers.observe(video);
+
+for (const player of document.querySelectorAll('.player')) {
+  const video = player.querySelector('video');
+  const play = player.querySelector('.play');
+  video.controls = false;
+  player.classList.add('ready');
+  function start(at,focus){
+    player.classList.remove('ready');
+    video.controls = true;
+    if(focus)video.focus({preventScroll:true});
+    if(at!==undefined) video.currentTime=at;
+    video.play().catch(e=>{
+      if(e.name!=='AbortError') player.closest('figure').classList.add('fallback');
+    });
+  }
+  play.addEventListener('click', () => start(undefined,true));
+  video.addEventListener('play',()=>{
+    document.querySelectorAll('video').forEach(other=>{if(other!==video&&!other.paused)other.pause()});
+  });
+  const chapters=Array.from(player.closest('figure').querySelectorAll('[data-time]'));
+  if(chapters.length){
+    const peak = player.closest('figure').querySelector('output');
+    chapters.forEach(b=>b.addEventListener('click',()=>start(Number(b.dataset.time),false)));
+    video.addEventListener('timeupdate',()=>{
+      const active=chapters.filter(b=>video.currentTime>=Number(b.dataset.time)).pop();
+      if(!active || active.getAttribute('aria-pressed')==='true')return;
+      if (peak) peak.value=active.dataset.result;
+      chapters.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
+    });
+  }
+}
+const hashTarget = () => document.getElementById(location.hash.slice(1));
+
+function applyTheme() {
+  theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+}
+applyTheme();
+theme.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('jz-theme', root.dataset.theme); } catch {}
+  applyTheme();
+});
+
+function expand(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => expand(!nav.classList.contains('open')));
+document.addEventListener('click', e => {
+  if (!menu.contains(e.target)) expand(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    expand(false);
+    menu.focus();
+  }
+});
+document.querySelector('.masthead').addEventListener('focusout', e => {
+  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) expand(false);
+});
+
+// Keep the same article or section when switching language, even if text wraps differently.
+const anchors = Array.from(document.querySelectorAll('#home section[id], [id^="entry-"]'));
+language.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+  const article = document.querySelector('.detail:target');
+  const visible = article || anchors.filter(el => el.getBoundingClientRect().top <= 115).pop();
+  const id = visible?.id || 'home';
+  const offset = (visible || document.getElementById(id)).getBoundingClientRect().top;
+  try {
+    sessionStorage.setItem('folio-position', JSON.stringify({ id, offset, to: language.href }));
+  } catch {}
+});
+function route() {
+  syncMotion();
+  const article = document.querySelector('.detail:target');
+  document.title = article ? article.querySelector('h1').textContent + ' · ' + homeTitle : homeTitle;
+  language.hash = location.hash;
+  document.querySelectorAll('video').forEach(video => {
+    if (!video.paused && !video.closest('main').getClientRects().length) video.pause();
+  });
+  const entry=article ? document.getElementById('entry-'+article.id.split('/').pop()) : hashTarget();
+  const active = entry?.closest('section')?.id;
+  nav.querySelectorAll('a').forEach(link => {
+    if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  const target = hashTarget();
+  if (target) target.scrollIntoView({block: 'start'});
+}
+route();
+window.addEventListener('hashchange', route);
+try {
+  const position = JSON.parse(sessionStorage.getItem('folio-position'));
+  sessionStorage.removeItem('folio-position');
+  if (position?.to === location.href) {
+    const el = document.getElementById(position.id);
+    window.addEventListener('load', async () => {
+      await document.fonts.ready;
+      requestAnimationFrame(() => window.scrollBy(0, el.getBoundingClientRect().top - position.offset));
+    }, {once:true});
+  }
+} catch {}
+</script>
 </body>
 </html>

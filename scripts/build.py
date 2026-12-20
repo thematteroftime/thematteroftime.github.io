@@ -7,6 +7,7 @@ import json
 import re
 import struct
 import sys
+from functools import lru_cache
 
 sys.dont_write_bytecode = True
 from plates import margin, plate
@@ -20,12 +21,25 @@ assert languages['en']['research'] == languages['zh']['research']
 for key in ('projects','experience'):
     assert [p['id'] for p in languages['en'][key]] == [p['id'] for p in languages['zh'][key]], key
 
+@lru_cache(None)
 def fingerprint(path):
     return hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
 
 sources = [p for folder in ['src','scripts','assets','content'] for p in (ROOT/folder).rglob('*')
            if p.suffix in ('.html','.css','.js','.py','.svg','.json','.woff2')]
 version = hashlib.sha256(''.join(fingerprint(p) for p in sorted(sources)).encode()).hexdigest()[:10]
+
+def asset(path):
+    return f'{path}?v={fingerprint(path)}'
+
+# Keep the two small, render-critical files in the HTML on GitHub Pages.
+styles = re.sub(r'url\(([^)]+)\)', lambda m: 'url('+asset('assets/'+m[1])+')',
+                (ROOT/'assets/folio.css').read_text())
+controls = (ROOT/'assets/folio.js').read_text()
+
+def preview(path):
+    small = 'assets/preview/' + Path(path).name
+    return small if (ROOT/small).is_file() else path
 
 def icon(d, cls=''):
     return f'<svg class="icon {cls}" aria-hidden="true" viewBox="0 0 24 24"><path d="{d}"/></svg>'
@@ -34,9 +48,10 @@ arrow = icon('M5 19 19 5M6 5H19V18','arrow')
 mail = icon('M2 5h20v14H2ZM2 6l10 8L22 6')
 github = '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M9 21.7v-3a3 3 0 0 1 .9-2.1c-4-.5-6.6-2-6.6-6.2 0-1.4.5-2.9 1.7-4.1a5 5 0 0 1 .2-4.1c1.8 0 3.7 1.4 4.3 1.7a14 14 0 0 1 5 0c.7-.4 2.5-1.7 4.3-1.7.5 1.1.7 2.6.2 4.1a6 6 0 0 1 1.7 4.1c0 4.2-2.7 5.7-6.6 6.2.7.5.9 1.3.9 2.1v3M9 20c-4 1-4.6-2.6-6.3-2.8"/></svg>'
 
-def img(path, alt, lazy=True):
+def img(path, alt, *, full=False):
     assert (ROOT/path).is_file(), path
-    loading = 'loading="lazy"' if lazy else ''
+    if not full:
+        path = preview(path)
     # Reserve space for the WebP plates so late loads do not displace a bookmark.
     with (ROOT/path).open('rb') as stream:
         header=stream.read(30)
@@ -44,7 +59,7 @@ def img(path, alt, lazy=True):
     if header[12:16]==b'VP8 ':
         w,height=struct.unpack('<HH',header[26:30])
         dims=f'width="{w & 16383}" height="{height & 16383}"'
-    return f'<img src="{h(path)}" alt="{h(alt)}" {loading} {dims} decoding="async">'
+    return f'<img src="{h(path)}" alt="{h(alt)}" loading="lazy" {dims} decoding="async">'
 
 def external(url, text, symbol=''):
     return f'<a href="{h(url)}" target="_blank" rel="noopener">{symbol}{h(text)}{arrow}</a>'
@@ -97,7 +112,17 @@ def build(code, dest):
               <span>{count} / {n}<small>max {largest:.2f}°</small></span></div>"""
         return f'<figure class="angles"><div class="scale"><b>{h(u["angleAxis"])}</b><span>{h(u["nodeCount"])}</span></div>{rows}<figcaption>{caption}</figcaption></figure>'
 
+    def insertion_plot(item, in_article):
+        # Ye et al., arXiv:2610.13345v4, Fig. 6a, first training round.
+        values = [('RECAP',57.78), ('SFT + Int.',78.72), ('Evo-RL',88.24)]
+        rows = ''.join(f'<div><span>{label}</span><i style="--asr:{rate}%" aria-hidden="true"></i><b>{rate}%</b></div>'
+                       for label,rate in values)
+        caption = f'<figcaption>{h(item["caption"])}</figcaption>' if in_article else ''
+        return f'<figure class="insertion"><div class="rates"><span>{h(item["plotLabel"])}</span>{rows}</div>{caption}</figure>'
+
     def media(item, *, in_article=False):
+        if item.get('plot')=='insertion':
+            return insertion_plot(item, in_article)
         if 'steps' in item:
             return storyboard(item)
         caption = h(item['caption'])
@@ -108,12 +133,18 @@ def build(code, dest):
             return pose_plot(caption)
         extra = ''
         if 'video' in item:
-            path = h(item['video'])
-            poster = h(item['poster'])
+            path = h(asset(item['video']))
+            poster = h(item['poster'] if in_article else preview(item['poster']))
             assert all((ROOT/item[k]).is_file() for k in ('poster','video'))
-            element = f'''<div class="player"><video controls playsinline preload="none" data-poster="{poster}" src="{path}" aria-label="{caption}"></video>
+            compact = 'assets/video/compact/' + Path(item['video']).name
+            src = f' src="{path}"'
+            sources = ''
+            if (ROOT/compact).is_file():
+                src = ''
+                sources = f'<source media="(max-width: 900px)" src="{asset(compact)}" type="video/mp4"><source src="{path}" type="video/mp4">'
+            element = f'''<div class="player"><video controls playsinline preload="none" data-poster="{poster}" aria-label="{caption}"{src}>{sources}</video>
             <button type="button" class="play" aria-label="{h(u['play'])} {caption}"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>'''
-            extra = external(item['video'], u['openVideo'])
+            extra = external(asset(item['video']), u['openVideo'])
             if item.get('jumps') and (in_article or item['id'] in data['research']):
                 buttons=''.join(f'<button type="button" data-time="{at}" aria-pressed="{str(at==0).lower()}"><i>0:{at:04.1f}</i> {h(label)}</button>' for at,label in item['jumps'])
                 element=f'<div class="stops jumps" role="group" aria-label="{h(u["stageLabel"])}">{buttons}</div>'+element
@@ -123,13 +154,13 @@ def build(code, dest):
                   <div class="sample travel"><span>{h(item['depthLabel'])}</span><output>{h(item['chapters'][0][2])}</output></div>
                   <div class="decision">{h(item['observation'])}</div>'''
         else:
-            element = f'<a href="{h(item["image"])}" target="_blank" rel="noopener">{img(item["image"],item["caption"])}</a>'
+            element = f'<a href="{h(item["image"])}" target="_blank" rel="noopener">{img(item["image"],item["caption"],full=in_article)}</a>'
         return f'<figure>{element}<figcaption>{caption} {extra}</figcaption></figure>'
 
     def entry(item):
         ident = item['id']
         target = f'#/work/{ident}'
-        if item.get('video'):
+        if item.get('video') or item.get('plot'):
             preview = media(item)
         elif 'image' in item:
             preview = f'<a class="still" href="{target}" tabindex="-1" aria-hidden="true">{img(item["image"],"")}</a>'
@@ -196,7 +227,7 @@ def build(code, dest):
         if ident=='piano':
             paragraphs.insert(2, f'<h2>{h(item["secondTitle"])}</h2>')
             paragraphs.insert(4, media(item['extraStudy'])+strokes()+f'<h2>{h(item["thirdTitle"])}</h2>')
-        if 'video' in item or 'image' in item or 'steps' in item:
+        if 'video' in item or 'image' in item or 'steps' in item or 'plot' in item:
             paragraphs.insert(1,media(item, in_article=True))
         for section in item.get('sections',[]):
             if section.get('heading'):
@@ -207,8 +238,10 @@ def build(code, dest):
         body=''.join(paragraphs)
         annotations=' · '.join(h(tag) for tag in item.get('tags',[]))
         link=''
+        if item.get('paper'):
+            link=external('https://'+item['paper'],u['paper'])
         if item.get('link'):
-            link=external('https://'+item['link'],u['platform' if ident=='openarm' else 'code'])
+            link+=external('https://'+item['link'],u['code'])
         if item.get('related'):
             related=next(p for p in data['projects'] if p['id']==item['related'])
             link=f'<a href="#/work/{related["id"]}">{u["videoLink"]} · {title(related)}{arrow}</a>'
@@ -236,7 +269,8 @@ def build(code, dest):
     endLinks=external('https://github.com/thematteroftime','GitHub',github)
     fields={k:h(v) for k,v in u.items() if isinstance(v,str)}
     fields.update(version=version,orbit=orbit,arrow=arrow,endLinks=endLinks,
-        preload='<link rel="preload" href="assets/fonts/serif-sc.woff2" as="font" crossorigin>' if cn else '',
+        styles=styles,controls=controls,garamond=asset('assets/fonts/garamond.woff2'),
+        preload=f'<link rel="preload" href="{asset("assets/fonts/serif-sc.woff2")}" as="font" crossorigin>' if cn else '',
         links=f'<a href="mailto:2107991398@qq.com">{mail}{h(u["email"])}{arrow}</a>'+endLinks,
         researchHeading=heading(1,'researchDirections'),workHeading=heading(2,'selectedWork'),
         pathHeading=heading(3,'experience'),honorsHeading=heading(4,'honors'),

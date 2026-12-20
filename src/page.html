@@ -8,11 +8,10 @@
   <link rel="icon" href="assets/icon-jd.svg?v=@@version@@" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
-  <link rel="preload" href="assets/fonts/garamond.woff2" as="font" crossorigin>
+  <link rel="preload" href="@@garamond@@" as="font" crossorigin>
   @@preload@@
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('jz-theme') || 'light' } catch {}</script>
-  <link rel="stylesheet" href="assets/folio.css?v=@@version@@">
-  <script src="assets/folio.js?v=@@version@@" defer></script>
+  <style>@@styles@@</style>
 </head>
 <body id="top">
   <canvas class="field" aria-hidden="true"></canvas>
@@ -53,7 +52,7 @@
         </div>
         <div class="portrait">
           @@orbit@@
-          <img src="assets/portrait-piano.jpg" alt="@@portraitAlt@@" fetchpriority="high" width="1440" height="960">
+          <img src="assets/portrait-piano.webp" srcset="assets/preview/portrait-piano.webp 540w, assets/portrait-piano.webp 1080w" sizes="(max-width: 820px) 34vw, min(36vw, 465px)" alt="@@portraitAlt@@" fetchpriority="high" width="1080" height="720">
         </div>
       </div>
     </div>
@@ -97,5 +96,6 @@
   </main>
   @@details@@
   <footer class="wrap"><span>© 2026 &nbsp; @@heroName@@</span><a href="#top">@@backTop@@ ↑</a></footer>
+  <script>@@controls@@</script>
 </body>
 </html>
