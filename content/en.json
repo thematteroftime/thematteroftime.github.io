@@ -258,20 +258,20 @@
       "id": "active-vision",
       "year": "2026",
       "role": "PAIRS · Phase complete",
-      "name": "Active vision · Where should the arm look?",
+      "name": "Active vision · Visual compression for robots",
       "tags": [
         "Dual-camera demonstrations",
-        "Object detection",
-        "Region selection"
+        "Region selection",
+        "Visual token compression"
       ],
-      "summary": "As the gripper brings a nut to a stud, the wrist camera shows the hole in the nut while an external camera keeps the stud in view. I synchronized the recordings frame by frame to check whether the gap between the parts stayed visible after compression.",
+      "summary": "To fit a nut onto a stud, a robot needs a clear view of the gap between them. We keep the relevant areas sharp as the task progresses, pixelate the periphery and condense the visual features into a small set of tokens for action prediction.",
       "sections": [
         {
-          "text": "To fit a nut onto a stud, the arm first has to locate both parts and then align the hole with the stud. Shrinking the entire image blurs the rim and the threads. I kept both camera views intact and reduced resolution only outside selected regions.",
+          "text": "To find the nut, the arm needs a broad view of the parts on the table. Once the gripper holds it over the stud, alignment depends on a narrow gap that occupies only a fraction of the image. How can we preserve that detail while sending fewer visual tokens to the action model?",
           "figure": {
             "video": "assets/video/nut-focus.mp4",
-            "caption": "Offline processing of recorded hardware footage. External view on the left, wrist view on the right. Detections above, selected detail below.",
-            "brief": "Two camera views with regions selected offline.",
+            "caption": "Offline region selection on recorded footage. The left column shows the external camera and the right shows the wrist camera. Detections appear above the processed views. Pause at 12.3 seconds to compare how clearly each camera shows the nut opening.",
+            "brief": "Offline replay. Detections above, selected detail below.",
             "steps": [
               [
                 0,
@@ -289,56 +289,48 @@
           }
         },
         {
-          "heading": "Choosing what stays sharp",
-          "text": "Every half second, I used Qwen to infer the task stage and GroundingDINO to locate the gripper, nut and bolt in both views. I added a margin to each box and kept the space between interacting parts sharp. That let me check whether the gap needed for alignment had survived."
+          "heading": "Keeping the right details in focus",
+          "text": "I synchronized the external and wrist recordings. Every half second, I used Qwen to identify the current stage and GroundingDINO to locate the gripper, nut and stud. During alignment, we kept the space between the two parts sharp as well. Progressively larger pixel blocks preserved the rough layout of the surrounding scene."
         },
         {
-          "text": "At 12.3 seconds the wrist view clearly shows the opening. At 22.5 seconds, as the gripper withdraws, the predicted stage falls back from 3 to 2. The annotations give withdrawal its own label, stage 4, but the model’s options end at stage 3. I used this replay to evaluate region selection without running an action policy."
+          "text": "Pixelation controls what detail remains in each image. To reduce the token count, we resample the features after visual encoding. A set of learned queries pools information from both camera views and, when needed, a close-up of the interaction. The action model receives the resulting compact set of visual tokens.",
+          "heading": "From two camera views to fewer visual tokens"
         },
         {
-          "heading": "Where should a robot look to deposit a coin?",
-          "text": "In the coin task, the external camera can see both the coin and the piggy bank. As the gripper closes, the arm blocks part of that view. The wrist camera shows whether the coin sits between the fingers. Above the piggy bank, the gap between the coin and the slot matters most.",
+          "heading": "Following the coin to the slot",
+          "text": "In a coin deposit task, the region of interest moves with the coin. The external camera first shows the coin and the piggy bank together. Once the gripper closes, the wrist camera gives a clearer view of the coin between the fingers. Above the slot, the key detail is the position of the coin’s edge relative to the opening.",
           "figure": {
             "image": "assets/coin-views.webp",
-            "caption": "The insets show the tabletop, the grasp and the slot in sequence. The boxes illustrate what to look for at each stage."
+            "caption": "Three moments from a demonstration. Hand-drawn boxes mark the objects on the table, the coin in the gripper and the slot."
           }
         },
         {
-          "text": "I pause the two recordings at the same instant to decide when to switch views. Above the piggy bank, the external view shows where the arm has stopped. The wrist view makes it easier to judge alignment.",
           "figure": {
             "video": "assets/video/coin-alignment.mp4",
-            "caption": "Synchronized footage from one coin demonstration. The external camera is on the left and the wrist camera on the right."
+            "caption": "Synchronized raw footage. The external view on the left shows where the gripper moves. The wrist view on the right shows how the coin lines up with the slot."
           }
         },
         {
-          "text": "I collected and cleaned the demonstrations, fine-tuned the model and helped test it in simulation and on hardware. This phase of the project is complete."
+          "text": "I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests."
         }
       ]
     },
     {
       "id": "evo-rl",
       "year": "2026",
-      "role": "MinT · Real-world RL",
-      "name": "Evo-RL · Learning from corrections in assembly",
-      "summary": "A finished assembly tells you little about how many tries it took to insert the bolt. I drew this chart for our paper to compare how often individual attempts succeeded under three training methods.",
+      "role": "MinT · Figures and writing",
+      "name": "Evo-RL · Real-world reinforcement learning",
+      "summary": "When fitting a bolt into a sleeve, the robot sometimes aligns it on its own and sometimes needs an operator’s help. Evo-RL uses selected segments of autonomous runs and human corrections to update the policy, then tests it again on the robot.",
       "tags": [
-        "PiperX",
-        "SO-101",
-        "arXiv:2610.13345"
+        "Robot manipulation",
+        "Human intervention",
+        "Policy updates"
       ],
       "paper": "arxiv.org/abs/2610.13345",
       "link": "github.com/MINT-SJTU/Evo-RL",
       "sections": [
         {
-          "text": "At MinT Lab at Shanghai Jiao Tong University, our team selected useful actions from human corrections and autonomous trials for the robot to practice again. We tested the method on a two-arm PiperX robot. After the first training round, Evo-RL succeeded on 88.24% of bolt insertion attempts.",
-          "figure": {
-            "plot": "insertion",
-            "plotLabel": "Team results · Success per insertion attempt",
-            "caption": "Successful insertions divided by all attempts. SFT + Int. adds human corrections to supervised fine-tuning. The comparison uses the first round of Evo-RL, as reported in Fig. 6a."
-          }
-        },
-        {
-          "text": "One arm holds the sleeve while the other picks up the bolt, aligns it and pushes it in. Even a successful run can include several misses. Which parts should the robot practice again?",
+          "text": "One arm holds the sleeve while the other picks up the bolt, turns it and guides it into the opening. If the bolt misses, an operator can take over and guide it back into place. At MinT, we studied how to learn from these real-world trials so the robot could align the parts on its first attempt more often.",
           "figure": {
             "image": "assets/piperx-bolt-insertion.webp",
             "caption": "The two arms pick up the bolt and sleeve, align them, seat the bolt and place the assembly in a box.",
@@ -346,12 +338,11 @@
               "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
               "label": "Ye et al., Evo-RL · Fig. 4A, cropped and converted · CC BY-NC-SA 4.0"
             }
-          },
-          "heading": "What does an attempt look like?"
+          }
         },
         {
-          "heading": "Which actions are worth rehearsing?",
-          "text": "Evo-RL keeps the original demonstrations. When a person takes over and helps the robot finish a task, we keep the segment they controlled. A value model also identifies actions in demonstrations and successful autonomous runs that did better than the policy would typically do from the same state. We sample these segments more often in the next round of training.",
+          "heading": "Selecting experience for the next policy update",
+          "text": "For successful trials with human intervention, Evo-RL extracts only the segments the operator controlled. For demonstrations and successful autonomous runs, a value model estimates which actions outperformed the current policy’s expected behavior in a given state. Training retains the original demonstrations, samples these high-advantage segments more often and incorporates the human corrections.",
           "figure": {
             "image": "assets/evo-method.webp",
             "caption": "Pink marks human interventions. Orange marks segments selected by estimated advantage. Both feed into the next policy update.",
@@ -362,6 +353,16 @@
           }
         },
         {
+          "text": "A completed assembly can hide several missed attempts. The team therefore counted each insertion attempt separately. After the first update, Evo-RL succeeded on 88.24% of attempts in the PiperX bimanual assembly experiment.",
+          "figure": {
+            "plot": "insertion",
+            "plotLabel": "Team results · Success per insertion attempt",
+            "caption": "The rate is the number of successful insertions divided by all attempts. SFT + Int. denotes supervised fine-tuning with human corrections. Data from Fig. 6a, using the first round for Evo-RL."
+          },
+          "heading": "Success per insertion attempt",
+          "preview": true
+        },
+        {
           "text": "I prepared all the figures for the paper and helped write and review the final drafts."
         }
       ]
@@ -370,20 +371,20 @@
       "id": "atec",
       "year": "2026",
       "role": "Team ATEpi lead · Reinforcement learning",
-      "name": "ATEC 2026 · Using a box as a step",
+      "name": "ATEC 2026 · Quadruped obstacle traversal",
       "tags": [
-        "Quadrupeds",
-        "Reinforcement learning",
-        "Perception distillation"
+        "HIMLoco",
+        "Teacher–student distillation",
+        "Observation history"
       ],
-      "summary": "The quadruped had to push an 8 kg box against a wall, then use it as a step. Pushing works best in a low stance, but climbing calls for lifting the front legs. I trained separate policies and switched between them once the box was in place.",
+      "summary": "I adapted reinforcement learning methods from HIMLoco and other open-source projects to box pushing and climbing. A student policy learned from a teacher through distillation. At evaluation time, the robot used recent observations to estimate terrain height.",
       "sections": [
         {
-          "text": "I led ATEpi in Track 2 of ATEC 2026 and designed our reinforcement learning experiments and training pipeline. This simulation tests the climbing policy on its own. Watch the front legs take the load on landing and the hind legs catch up.",
+          "text": "I led Team ATEpi in Track 2 of ATEC 2026 and designed and ran our reinforcement learning experiments for the online round. One task required the quadruped to push an 8 kg box against a wall and use it to cross a platform up to 1.2 m high.",
           "figure": {
             "video": "assets/video/atec-crossing.mp4",
-            "brief": "Climbing test in simulation. The box is already in place. Watch the first few steps after landing.",
-            "caption": "This simulation tests the climb with the box already in place. The competition scores below come from the online round.",
+            "brief": "Climbing test in simulation, with the box already in place.",
+            "caption": "A separate simulation test of the climbing policy starts with the box in place. As the robot clears the edge, the front feet land first, the hind feet follow and the robot resumes walking.",
             "steps": [
               [
                 0,
@@ -401,12 +402,12 @@
           }
         },
         {
-          "text": "In Task D, the robot had to use an 8 kg box to climb a platform up to 1.2 m high. Pushing called for a low stance, while climbing required the robot to rise and lift its legs. We trained separate policies and switched to climbing once the box was against the wall.",
-          "heading": "Why train pushing and climbing separately?"
+          "text": "The robot needs a low stance to push the box and a high step to climb onto it. Drawing on my reproductions of HIMLoco and Extreme Parkour, I trained separate policies for the two skills and switched to climbing once the box was in place.",
+          "heading": "Separate policies for pushing and climbing"
         },
         {
-          "heading": "How high should the robot lift its feet?",
-          "text": "I reproduced HIMLoco and Extreme Parkour. During training the simulator supplied terrain heights directly. For the online evaluation, we trained a GRU to estimate a local height map from lidar and the robot’s own motion, then passed it to the climbing policy."
+          "heading": "Policy distillation and terrain estimation",
+          "text": "The simulator provides ground heights around the robot during training. Those measurements are unavailable in the online evaluation. We used policy distillation to train a student to imitate the teacher’s actions. At evaluation time, a recurrent network (GRU) estimated local terrain heights from a sequence of lidar readings and body motion observations for the climbing policy."
         },
         {
           "heading": "Online competition results",
@@ -417,22 +418,22 @@
     {
       "id": "agentic-md",
       "year": "2025.01 – 2026.06",
-      "role": "Project Lead · Simulation Engine",
+      "role": "Undergraduate thesis · Project lead",
       "name": "Anisotropy in complex plasmas",
       "tags": [
-        "Taichi",
-        "Molecular Dynamics",
-        "AI4S"
+        "Molecular dynamics",
+        "Replication",
+        "Taichi"
       ],
       "link": "github.com/thematteroftime/agentic-md-for-dummies",
-      "summary": "Seen from above, the particles look scattered. From the front, the same particles line up in vertical chains. I built a molecular dynamics engine to study how the flow of ions shapes this arrangement.",
+      "summary": "I built a molecular dynamics engine to reproduce findings from two papers by Ivlev and colleagues. One simulation shows how particles form chains along an ion flow. The other tracks two interacting particle species as they heat up at different rates.",
       "sections": [
         {
-          "text": "Watch the view on the right. Within seconds, the regular grid gives way to vertical chains. From above, on the left, the same 1,000 particles look scattered. They tend to line up along the ion flow. This difference between directions is called anisotropy.",
+          "text": "As part of my undergraduate thesis, I led a national student research project and built a molecular dynamics engine in Taichi and PyTorch. My first simulation reproduced the chains reported by Ivlev and colleagues in 2008. The front view on the right shows particles lining up along the ion flow. From above, the same particles look scattered.",
           "figure": {
             "video": "assets/video/plasma-order.mp4",
-            "caption": "Molecular dynamics simulation from my thesis defense. The overhead view on the left and the front view on the right show the same particles at the same instant.",
-            "brief": "Same instant · Top view at left, front view at right",
+            "caption": "From my thesis defense. The overhead view on the left and the front view on the right show the same 1,000 particles at the same instant.",
+            "brief": "The same particles from above (left) and from the front (right).",
             "steps": [
               [
                 0,
@@ -450,8 +451,8 @@
           }
         },
         {
-          "heading": "How can we measure the difference?",
-          "text": "I built a molecular dynamics engine in Taichi and PyTorch for my undergraduate thesis and a national undergraduate research project. To reproduce a 2008 study by Ivlev and colleagues, I counted neighbors along and across the ion flow. Comparing the two directions at the same distance tells us where a neighbor is more likely to appear.",
+          "heading": "Particle distributions along and across the flow",
+          "text": "I calculated pair correlation functions along and across the ion flow to quantify this directional difference, or anisotropy. Comparing the curves shows which direction is more likely to contain a neighboring particle at a given distance.",
           "figure": {
             "image": "assets/preview/plasma-chains.webp",
             "original": "assets/plasma-chains.webp",
@@ -459,11 +460,11 @@
           }
         },
         {
-          "heading": "Do the two species reach the same temperature?",
-          "text": "I used a separate simulation to check the engine against another prediction. When two particle species exerted unequal forces on each other, both heated up. Dividing one temperature by the other revealed that their ratio settled near 2.86.",
+          "heading": "Two temperatures under nonreciprocal interactions",
+          "text": "In a second simulation, I reproduced the two-temperature behavior studied by Ivlev and colleagues in 2015. In this model, the two particle species exert forces of unequal magnitude on each other. Both species heat up, but at different rates. In my simulation, the ratio of their temperatures settled near 2.86.",
           "figure": {
             "image": "assets/plasma-simulation.webp",
-            "caption": "A reproduction of the two-temperature dynamics reported by Ivlev et al. (2015). The panels show the temperatures, their logarithmic slopes approaching 2/3, and the temperature ratio."
+            "caption": "From left to right, the two temperatures, their logarithmic slopes approaching 2/3 and the ratio of the temperatures."
           }
         }
       ]
@@ -471,24 +472,36 @@
     {
       "id": "agentcraft",
       "year": "2025.07 – 2026.01",
-      "role": "Team Lead · Design & Implementation",
-      "name": "Agentcraft · Arranging 3D models by voice",
+      "role": "Team lead · Design and implementation",
+      "name": "AgentCraft · From real objects to a virtual scene",
       "tags": [
-        "3DGS",
-        "AR",
-        "Product Prototyping"
+        "Smart glasses",
+        "Image-to-3D",
+        "Voice interaction"
       ],
-      "summary": "“Arrange the six models in a hexagon.” The glasses pick up the request and the objects move into place. You can rotate the scene to inspect the result.",
+      "summary": "I wanted to bring objects I could see through smart glasses into a virtual scene. I could then move their 3D copies by voice and try out different layouts while everything on my desk stayed in place.",
       "related": [
         "rokid-review"
       ],
       "sections": [
         {
-          "text": "My teammates and I built two smart glasses prototypes to explore how one spoken instruction could move several objects. In the demo, naming a shape gives each of the six models a new position. Rotating the view lets us check the spacing.",
+          "text": "My teammates and I built two prototypes to explore how smart glasses could turn real objects into editable parts of a virtual scene. We started with a photograph and experimented with generating a 3D object that the viewer could inspect from different angles.",
+          "figure": {
+            "plot": "views",
+            "labels": [
+              "Photograph",
+              "3D model",
+              "AR view"
+            ],
+            "caption": "Concept sketch of the path from a photograph to a 3D model."
+          }
+        },
+        {
+          "text": "Once the models are in the scene, the user can describe a layout aloud. In our competition demo, we asked the glasses to arrange six existing models in a hexagon. The viewer then let us rotate the scene to check the spacing.",
           "figure": {
             "video": "assets/video/agentcraft-scene.mp4",
-            "caption": "Excerpt from our Rokid Spatial Joy 2025 entry. The glasses display the transcribed command, then the 3D viewer shows the arrangement. The wait between the two views is omitted.",
-            "brief": "Competition demo · A voice command and its result",
+            "caption": "Excerpt from our Rokid Spatial Joy 2025 entry. The edit cuts from the command transcribed by the glasses to the resulting 3D layout, omitting the wait.",
+            "brief": "Demo excerpt · Moving existing models by voice.",
             "steps": [
               [
                 0,
@@ -499,27 +512,17 @@
                 "Rotate the view"
               ]
             ]
-          }
+          },
+          "heading": "Editing the scene by voice",
+          "preview": true
         },
         {
-          "heading": "Where did the models come from?",
-          "text": "I led the design and implementation. We also explored generating 3D content from flat images using Tripo3D and 3D Gaussian Splatting, and integrated the WorldGen and World Labs APIs.",
-          "figure": {
-            "plot": "views",
-            "labels": [
-              "2D image",
-              "3D model",
-              "AR view"
-            ],
-            "caption": "Concept diagram of the prototype. A single image becomes a 3D scene the viewer can inspect from different angles."
-          }
-        },
-        {
-          "text": "The project won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
+          "text": "I led the design and development of two prototypes. We experimented with Tripo3D and 3D Gaussian Splatting and integrated the WorldGen and World Labs APIs. AgentCraft won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
           "figure": {
             "image": "assets/rokid-award.webp",
             "caption": "The team’s Technical Innovation Award trophy and certificate, received in January 2026."
-          }
+          },
+          "heading": "Prototypes and competition"
         }
       ]
     }
@@ -597,7 +600,7 @@
         {
           "project": "active-vision",
           "label": "Active vision",
-          "text": "I compared two camera views during coin insertion and nut placement to identify which details to keep."
+          "text": "I studied visual compression in two-camera demonstrations, checking whether the gap between the nut and stud stayed visible."
         },
         {
           "project": null,
@@ -607,7 +610,7 @@
       ],
       "sections": [
         {
-          "text": "At PAIRS, I work remotely as a part-time research intern. For our active vision project, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target."
+          "text": "At PAIRS, I worked remotely on reducing the number of visual tokens needed for action prediction while preserving detail at each stage. I synchronized external and wrist footage of coin and nut tasks to check what one camera could still see when the gripper blocked the other."
         },
         {
           "text": "I collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded."
@@ -626,7 +629,7 @@
         {
           "project": "evo-rl",
           "label": "Evo-RL",
-          "text": "I prepared all the figures, compared policy performance across rounds and helped revise the paper."
+          "text": "I visualized policy performance on real robots and helped write and revise the paper."
         },
         {
           "project": null,
@@ -641,7 +644,7 @@
       ],
       "sections": [
         {
-          "text": "My main project at MinT is Evo-RL. We study how human corrections and the robot’s own experience can improve manipulation policies. I prepared all the figures and helped write and review the manuscript, which we submitted to ICRA 2027."
+          "text": "My main project at MinT is Evo-RL, a study of real-world reinforcement learning from autonomous robot trials and human corrections. I prepared all the figures and helped write and review the manuscript, which we submitted to ICRA 2027."
         },
         {
           "text": "I helped calibrate a seven-axis SO101, collected demonstrations on Piper, and trained and tested policies on the robot. I also adapted starVLA to several benchmarks and helped integrate OpenArm with a Jetson Orin."
@@ -777,9 +780,9 @@
     },
     {
       "image": "assets/agentcraft-booth.webp",
-      "alt": "Three team members at the Agentcraft booth beside a display of 3D models at Rokid Spatial Joy",
-      "title": "Agentcraft at Rokid",
-      "caption": "I led the design and implementation of Agentcraft. A spoken instruction rearranges six 3D objects in the smart glasses.",
+      "alt": "Three team members at the AgentCraft booth beside a display of 3D models at Rokid Spatial Joy",
+      "title": "AgentCraft at Rokid",
+      "caption": "At Rokid Spatial Joy, we presented AgentCraft and showed visitors how to rearrange virtual objects by voice.",
       "target": "#/work/agentcraft",
       "credit": {
         "label": "Photo · Rokid via Lotto",
