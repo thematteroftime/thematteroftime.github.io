@@ -141,41 +141,48 @@
     {
       "id": "svsdf",
       "year": "2026.08 – Present",
-      "role": "SVSDF · Motion planning in simulation",
-      "name": "How much room does a quadruped need to turn?",
+      "role": "SVSDF · 3D trajectory planning",
+      "name": "Why roll on a nearly straight path?",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "summary": "A quadruped can follow a planned path around a post and still catch a shoulder on it. To find the tightest point in a turn, I trace the space the body sweeps through in simulation and measure its clearance from nearby obstacles.",
+      "summary": "I compared two points about 45 metres apart in a twisting passage on the Neon course. The directions of travel differ by just 4.6°, yet the green arrows marking the top of the body are 162.5° apart.",
       "sections": [
         {
-          "text": "As the front of the robot clears a corner, the rear can still swing out. The blue region shows the space the body occupies along the way. I’m reproducing a method from Zhejiang University’s FAST Lab that uses a swept volume signed distance field (SVSDF) to check clearance along a trajectory.",
+          "text": "The centreline runs almost straight through this section of the Neon course, but the surrounding frames twist along its length. To leave room for the side panels, the planner has to decide where to start rolling the body and how far to turn it.",
+          "figure": {
+            "photos": [
+              {
+                "image": "assets/svsdf-neon-100.webp",
+                "label": "164.7 s · Upright",
+                "alt": "A rigid body in the Neon passage. The green arrow points up. The blue and orange arrows point forward and to the right."
+              },
+              {
+                "image": "assets/svsdf-neon-145.webp",
+                "label": "225.5 s · Inverted",
+                "alt": "Farther along the same passage the body still travels to the right, but the green arrow now points down."
+              }
+            ],
+            "brief": "Blue shows the direction of travel, orange marks the nose and green points out from the top of the body.",
+            "caption": "Two frames from the same simulated trajectory, about 45 metres apart. Blue marks the direction of travel, orange the nose and green the top of the body. The blue arrows differ by 4.6° and the green arrows by 162.5°."
+          }
+        },
+        {
+          "heading": "Connecting poses into a continuous motion",
+          "text": "I tested trajectory fitting on three simulated courses. On Neon, the search produced 180 poses, each with a position and orientation. I used MINCO to fit the position curve and connected the orientations in the rotation space SO(3). The resulting 179 timed segments let me replay the motion and look for turns that are too abrupt."
+        },
+        {
+          "text": "This fitting pass did not impose collision constraints. I still need to check clearance along the full curve and verify that angular speed and angular acceleration stay within the motion limits."
+        },
+        {
+          "heading": "What might the edge of the body hit?",
+          "text": "I first encountered a similar problem while simulating a GO2 quadruped. As the centre of the body cleared a corner, the rear swung out. I’m reproducing the swept volume signed distance field (SVSDF) method from Zhejiang University’s FAST Lab to measure clearance over the space the body occupies throughout a motion.",
           "figure": {
             "video": "assets/video/swept-turn.mp4",
-            "caption": "Two slow-motion excerpts from a simulated turn. The blue volume shows the space swept by the body, especially on the outside of the bend.",
-            "brief": "Blue marks the space swept by the body. Watch the outside of the turn."
+            "caption": "Two slow-motion excerpts from an earlier GO2 simulation. Blue shows the space swept by the body, especially on the outside of the turn."
           }
-        },
-        {
-          "text": "In this earlier GO2 replay, the purple outlines show the body at selected times. Two consecutive outlines might clear a post even if a corner grazes it in between. After implementing planar planning in simulation, I began adding height, pitch and roll so the robot could duck under a beam and straighten up after a turn.",
-          "figure": {
-            "video": "assets/video/quadruped-turn.mp4",
-            "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds."
-          },
-          "heading": "What can a few snapshots miss?"
-        },
-        {
-          "heading": "How much can body orientation change along the same path?",
-          "text": "I recently compared the initial search with the first refinement in three separate test scenes. In Neon all 180 positions stayed fixed. The orientation changed at 25 of them, by almost 90° in the largest case. A plot of the centreline alone would show identical paths.",
-          "figure": {
-            "plot": "poses",
-            "caption": "Each row follows one route in order. Taller marks indicate a larger rotation between the initial and refined poses at the same point."
-          }
-        },
-        {
-          "text": "I can replay saved trajectories to inspect individual adjustments. I’m tracing why a fresh search sometimes returns a different route. These checks cover body clearance. Foot contact, gait stability and tracking on hardware still need separate tests."
         }
       ]
     },

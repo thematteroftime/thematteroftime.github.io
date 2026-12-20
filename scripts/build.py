@@ -157,8 +157,13 @@ def build(code, dest):
             labels = ''.join(f'<span>{h(t)}</span>' for t in item['labels'])
             return f'<figure class="views"><div>{sketch}<div>{labels}</div></div><figcaption>{caption}</figcaption></figure>'
         if 'photos' in item:
-            pictures=''.join(f'<a href="{h(x["image"])}" target="_blank" rel="noopener">{img(x["image"],x["alt"], full=in_article)}</a>' for x in item['photos'])
-            element=f'<div class="setup">{pictures}</div>'
+            pictures = []
+            for photo in item['photos']:
+                picture = img(photo['image'], photo['alt'], full=in_article)
+                label = f'<span>{h(photo["label"])}</span>' if photo.get('label') else ''
+                pictures.append(f'<a href="{h(photo["image"])}" target="_blank" rel="noopener">{picture}{label}</a>')
+            layout = 'comparison' if all(p.get('label') for p in item['photos']) else 'setup'
+            element = f'<div class="{layout}">{"".join(pictures)}</div>'
         elif 'video' in item:
             path = h(asset(item['video']))
             poster = item.get('poster', 'assets/'+Path(item['video']).stem+'.webp')
