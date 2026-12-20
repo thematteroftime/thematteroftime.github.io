@@ -27,11 +27,11 @@
     "backTop": "Back to top",
     "portraitAlt": "Jiedong Zhang playing the piano",
     "fieldnotes": "Outside the lab",
-    "fieldnotesIntro": "I play classical piano and enjoy teaming up with people from different fields at hackathons. I also help organize events and connect teams with sponsors.",
+    "fieldnotesIntro": "I play classical piano and often team up with friends from different fields at hackathons. Sometimes I join the organizers behind the scenes.",
     "openVideo": "Open video",
     "otherName": "张杰栋",
-    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand can play one piano key without hitting its neighbors. In simulation, I compare different ways to press a key and explore how to train the hand using touch. I also study how much room a quadruped needs to turn.",
-    "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
+    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand can play the piano. In simulation, I track how force shifts across the finger as it touches a key. I want to know whether the hand can use that feedback to adjust its position before it presses a neighboring key.",
+    "contactText": "If you work on robotics or have a startup idea you’d like to explore together, I’d love to hear from you. I’m open to research collaborations, visiting student positions and internships.",
     "menu": "Menu",
     "skip": "Skip to content",
     "code": "Repository",
@@ -65,8 +65,8 @@
       "id": "piano",
       "year": "2026.12 – Present",
       "role": "Piano · Contact simulation",
-      "name": "How can a robotic hand play just one key?",
-      "summary": "I asked a simulated hand to press the middle key. The key on the left stayed still when the finger pad pressed down. With the fingertip, it sank 3.44 mm.",
+      "name": "Two ways to press the same piano key",
+      "summary": "I set up three keys in simulation and had the index finger press the middle one. With the pad of the finger, only the middle key moved. With the tip, the key on the left also sank 3.44 mm.",
       "tags": [
         "Piano",
         "Tactile feedback",
@@ -77,11 +77,11 @@
       ],
       "sections": [
         {
-          "text": "I set up three piano keys in simulation and had the index finger press the middle one, first with the pad and then with the fingertip curled under. Both presses moved the middle key 10 mm. Only the second moved the key on the left.",
+          "text": "In both trials the index finger pressed the middle key down 10 mm. What changed was the finger’s posture. With the pad on the key, the key to the left stayed still. When I curled the finger to press with the tip, the left key moved down 3.44 mm as well.",
           "figure": {
             "video": "assets/video/piano-three-keys.mp4",
             "caption": "The heat map shows simulated contact force. Brighter areas carry more load.",
-            "brief": "The heat map shows simulated contact force. Compare where the bright patch falls in each press.",
+            "brief": "The brightest spot on the right shows where contact force is highest. Watch how it shifts between presses.",
             "steps": [
               [
                 0,
@@ -123,8 +123,8 @@
       "id": "tactile",
       "year": "2026.12 – Present",
       "role": "Tactile feedback · Simulation",
-      "name": "Can a hand stay upright when two fingers lose support?",
-      "summary": "I dropped the supports under two fingers of a simulated hand. When I added feedback from the fingertips, the hand regained its balance and peak palm tilt fell from 10.8° to 2.8°.",
+      "name": "How does the hand recover when two fingers lose support?",
+      "summary": "When I lowered the supports under two of the five fingers, the simulated hand tipped to one side. Letting the hand adjust its joints in response to the load on each finger reduced peak palm tilt from 10.8° to 2.8°.",
       "tags": [
         "Tactile feedback",
         "Balance control",
@@ -183,7 +183,7 @@
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "summary": "A quadruped can follow a path around a post and still clip it with a shoulder. I map the space its body occupies throughout the turn to check where clearance gets tight.",
+      "summary": "A quadruped can follow a planned path around a post and still catch a shoulder on it. To find the tightest point in a turn, I trace the space the body sweeps through in simulation and measure its clearance from nearby obstacles.",
       "sections": [
         {
           "text": "As the front of the robot clears a corner, the rear can still swing out. The blue region shows the space the body occupies along the way. I’m reproducing a method from Zhejiang University’s FAST Lab that uses a swept volume signed distance field (SVSDF) to check clearance along a trajectory.",
@@ -218,8 +218,8 @@
       "id": "rokid-review",
       "role": "Garment inspection · Competition prototype",
       "year": "Dec 2026 – present",
-      "name": "Rokid · Comparing garment measurements",
-      "summary": "I designed a workflow in which glasses show where to measure, a ring switches records and a monitor compares the readings. The revised pocket sat 128 mm above the hem, down from 132 mm but still 3 mm over the limit.",
+      "name": "Rokid · Inspecting garment samples with smart glasses",
+      "summary": "With both hands on a tape measure, checking an earlier measurement means stopping mid-task. In my prototype, the inspector switches records with a ring, sees where to measure through smart glasses and compares the readings on a monitor.",
       "tags": [
         "Garment inspection",
         "Multi-device interaction"
@@ -233,7 +233,7 @@
           "figure": {
             "video": "assets/video/rokid-review.mp4",
             "caption": "AIUI preview with simulated ring gestures, synthetic garment images, replayed recognition results and a manually entered measurement.",
-            "brief": "AIUI preview with simulated ring input and manual measurements. The limit is 125 mm.",
+            "brief": "In the demo, the pocket-to-hem distance falls from 132 to 128 mm, still 3 mm over the limit. Ring input is simulated and measurements are entered by hand.",
             "steps": [
               [
                 0,
@@ -269,7 +269,7 @@
         "Object detection",
         "Region selection"
       ],
-      "summary": "To fit a nut onto a stud, the arm needs a clear view of the gap between them. I synchronized footage from two cameras and checked whether the gap stayed visible as the model reduced detail elsewhere.",
+      "summary": "As the gripper brings a nut to a stud, the wrist camera shows the hole in the nut while an external camera keeps the stud in view. I synchronized the recordings frame by frame to check whether the gap between the parts stayed visible after compression.",
       "sections": [
         {
           "text": "To fit a nut onto a stud, the arm first has to locate both parts and then align the hole with the stud. Shrinking the entire image blurs the rim and the threads. I kept both camera views intact and reduced resolution only outside selected regions.",
@@ -325,7 +325,7 @@
       "year": "2026",
       "role": "MinT · Real-world RL",
       "name": "Evo-RL · Learning from corrections in assembly",
-      "summary": "A finished assembly hides the number of retries. Our team selected useful actions from human corrections and autonomous attempts for further training. I drew the paper’s figures, comparing three methods by the fraction of insertion attempts that succeeded.",
+      "summary": "A finished assembly tells you little about how many tries it took to insert the bolt. I drew this chart for our paper to compare how often individual attempts succeeded under three training methods.",
       "tags": [
         "PiperX",
         "SO-101",
@@ -335,7 +335,7 @@
       "link": "github.com/MINT-SJTU/Evo-RL",
       "sections": [
         {
-          "text": "At MinT Lab at Shanghai Jiao Tong University, our team studied bolt insertion on a two-arm PiperX robot. Counting completed assemblies alone hides the retries. I plotted the share of individual attempts that succeeded. For Evo-RL, that figure was 88.24% after the first training round.",
+          "text": "At MinT Lab at Shanghai Jiao Tong University, our team selected useful actions from human corrections and autonomous trials for the robot to practice again. We tested the method on a two-arm PiperX robot. After the first training round, Evo-RL succeeded on 88.24% of bolt insertion attempts.",
           "figure": {
             "plot": "insertion",
             "plotLabel": "Team results · Success per insertion attempt",
@@ -381,7 +381,7 @@
         "Reinforcement learning",
         "Perception distillation"
       ],
-      "summary": "I led the online reinforcement learning experiments. To help the robot climb a platform using an 8 kg box, I trained pushing and climbing separately, then switched policies once the box was in place.",
+      "summary": "The robot had to push an 8 kg box into place and use it as a step. Pushing called for a low stance, while climbing required lifting the front legs. I led the online reinforcement learning experiments and trained separate policies for the two movements.",
       "sections": [
         {
           "text": "I led team ATEpi in Track 2 of ATEC 2026 and designed our reinforcement learning experiments and training pipeline. We scored 52 points, placing 16th overall in the L1 online round, with full marks in obstacle traversal.",
@@ -412,7 +412,7 @@
         "AI4S"
       ],
       "link": "github.com/thematteroftime/agentic-md-for-dummies",
-      "summary": "The same particles look scattered from above and line up in columns from the front. I used molecular dynamics to study how chains form along the ion flow.",
+      "summary": "Seen from above, the particles look scattered. From the front, the same particles line up in vertical chains. I built a molecular dynamics engine to study how the flow of ions shapes this arrangement.",
       "sections": [
         {
           "text": "Watch the view on the right. Within seconds, the regular grid gives way to vertical chains. From above, on the left, the same 1,000 particles look scattered. They tend to line up along the ion flow. This difference between directions is called anisotropy.",
@@ -778,7 +778,7 @@
       "image": "assets/flux-s2.webp",
       "alt": "Group photo at the opening of Flux Hackathon S2 in Nanjing",
       "title": "Organizing Flux S2",
-      "caption": "I helped organize Flux Hackathon S2 in May 2026. Before the event, I worked with sponsors to match what they could offer with what the teams needed.",
+      "caption": "Flux Hackathon S2 opened in Nanjing in May 2026. I gathered the teams’ requests and worked with partners to confirm what they could provide.",
       "target": "#/exp/fluxverse",
       "credit": {
         "label": "Opening photo · NJU Alumni",
