@@ -257,6 +257,11 @@ footer{border-top:1px solid var(--line);justify-content:space-between;gap:12px;f
 .comparison span{display:block;text-align:center;color:var(--engraving);font-size:clamp(12px,1vw,14px);font-variant-numeric:tabular-nums;padding:8px 0;border-bottom:1px solid var(--line)}
 .comparison a:hover span{color:var(--accent);border-color:currentColor}
 .detail .setup img,.detail .comparison img{width:100%;height:auto;max-height:none}
+.preview .comparison span{line-height:1.4;padding:6px 0;border:0}
+.comparison .framed{overflow:hidden}
+/* Use the same framing for both panels. Links open the full frames. */
+.comparison .framed img{transform:scale(var(--zoom));transform-origin:var(--origin)}
+#note-agentcraft-0 figure{max-width:464px;margin-inline:auto}
 
 .angles{font-variant-numeric:tabular-nums}
 .scale{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.45;color:var(--muted)}

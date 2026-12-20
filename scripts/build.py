@@ -160,10 +160,18 @@ def build(code, dest):
             pictures = []
             for photo in item['photos']:
                 picture = img(photo['image'], photo['alt'], full=in_article)
+                if item.get('framing'):
+                    zoom, x, y = item['framing']
+                    picture = f'<div class="framed" style="--zoom:{zoom};--origin:{x}% {y}%">{picture}</div>'
                 label = f'<span>{h(photo["label"])}</span>' if photo.get('label') else ''
-                pictures.append(f'<a href="{h(photo["image"])}" target="_blank" rel="noopener">{picture}{label}</a>')
+                if thumbnail:
+                    pictures.append(f'<div>{picture}{label}</div>')
+                else:
+                    pictures.append(f'<a href="{h(photo["image"])}" target="_blank" rel="noopener">{picture}{label}</a>')
             layout = 'comparison' if all(p.get('label') for p in item['photos']) else 'setup'
             element = f'<div class="{layout}">{"".join(pictures)}</div>'
+            if thumbnail:
+                return f'<figure>{element}</figure>'
         elif 'video' in item:
             path = h(asset(item['video']))
             poster = item.get('poster', 'assets/'+Path(item['video']).stem+'.webp')
@@ -276,6 +284,8 @@ def build(code, dest):
             link=external('https://'+item['paper'],u['paper'])
         if item.get('link'):
             link+=external('https://'+item['link'],u['code'])
+        if item.get('award'):
+            link+=external(item['award']['url'],item['award']['label'])
         for target in item.get('related', []):
             related=next(p for p in data['projects'] if p['id']==target)
             link+=f'<a href="#/work/{target}">{u["videoLink"]} · {title(related)}{arrow}</a>'

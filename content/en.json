@@ -264,54 +264,73 @@
         "Region selection",
         "Visual token compression"
       ],
-      "summary": "To fit a nut onto a stud, a robot needs a clear view of the gap between them. We keep the relevant areas sharp as the task progresses, pixelate the periphery and condense the visual features into a small set of tokens for action prediction.",
+      "summary": "To pick up a coin, a robot needs to see its edge. To deposit it, the robot also needs to see the slot. We shift the area of sharp focus as the task progresses, pixelate the periphery and compress the visual features into a small set of tokens for action prediction.",
       "sections": [
         {
-          "text": "To find the nut, the arm needs a broad view of the parts on the table. Once the gripper holds it over the stud, alignment depends on a narrow gap that occupies only a fraction of the image. How can we preserve that detail while sending fewer visual tokens to the action model?",
+          "text": "A robot has to put a coin into a piggy bank. Shrinking the entire image can blur both the coin’s edge and the narrow slot. We explored how to preserve different levels of detail across the scene, starting with the coin on the table.",
           "figure": {
-            "video": "assets/video/nut-focus.mp4",
-            "caption": "Offline region selection on recorded footage. The left column shows the external camera and the right shows the wrist camera. Detections appear above the processed views. Pause at 12.3 seconds to compare how clearly each camera shows the nut opening.",
-            "brief": "Offline replay. Detections above, selected detail below.",
-            "steps": [
-              [
-                0,
-                "Locate"
-              ],
-              [
-                12.3,
-                "Align"
-              ],
-              [
-                22.5,
-                "Withdraw"
-              ]
+            "photos": [
+              {
+                "image": "assets/coin-source.webp",
+                "label": "Camera view",
+                "alt": "A pink piggy bank on the table with a coin to its right."
+              },
+              {
+                "image": "assets/coin-periphery.webp",
+                "label": "Focus on the coin",
+                "alt": "The same frame with a sharp coin and a pixelated piggy bank and background."
+              }
+            ],
+            "caption": "Two crops of the same frame. We supplied the coin location for this example. The piggy bank turns into blocks of color while the coin’s edge stays sharp. Open either image to see the full frame.",
+            "framing": [
+              1.6,
+              83,
+              92
             ]
           }
         },
         {
-          "heading": "Keeping the right details in focus",
-          "text": "I synchronized the external and wrist recordings. Every half second, I used Qwen to identify the current stage and GroundingDINO to locate the gripper, nut and stud. During alignment, we kept the space between the two parts sharp as well. Progressively larger pixel blocks preserved the rough layout of the surrounding scene."
-        },
-        {
-          "text": "Pixelation controls what detail remains in each image. To reduce the token count, we resample the features after visual encoding. A set of learned queries pools information from both camera views and, when needed, a close-up of the interaction. The action model receives the resulting compact set of visual tokens.",
-          "heading": "From two camera views to fewer visual tokens"
-        },
-        {
-          "heading": "Following the coin to the slot",
-          "text": "In a coin deposit task, the region of interest moves with the coin. The external camera first shows the coin and the piggy bank together. Once the gripper closes, the wrist camera gives a clearer view of the coin between the fingers. Above the slot, the key detail is the position of the coin’s edge relative to the opening.",
+          "heading": "From locating the coin to lining it up",
+          "text": "As the gripper approaches the coin, it can block the external camera. The wrist camera shows the coin between the fingers. After the grasp, the external view helps locate the piggy bank. The wrist view then reveals whether the coin’s edge lines up with the red slot.",
           "figure": {
-            "image": "assets/coin-views.webp",
-            "caption": "Three moments from a demonstration. Hand-drawn boxes mark the objects on the table, the coin in the gripper and the slot."
+            "video": "assets/video/coin-focus-replay.mp4",
+            "caption": "Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage.",
+            "steps": [
+              [
+                0,
+                "Locate",
+                "External camera · Find the coin"
+              ],
+              [
+                1.5,
+                "Grasp",
+                "Wrist camera · Watch the grip"
+              ],
+              [
+                8.6,
+                "Move",
+                "External camera · Find the piggy bank"
+              ],
+              [
+                9.6,
+                "Align",
+                "Wrist camera · Line up the coin"
+              ],
+              [
+                15.7,
+                "Exit",
+                "External camera · Withdraw the gripper"
+              ]
+            ],
+            "readout": "View"
           }
         },
         {
-          "figure": {
-            "video": "assets/video/coin-alignment.mp4",
-            "caption": "Synchronized raw footage. The external view on the left shows where the gripper moves. The wrist view on the right shows how the coin lines up with the slot."
-          }
+          "heading": "How do we reduce the token count?",
+          "text": "Region selection and pixelation determine which details stay visible. To reduce the number of tokens the action model receives, we resample the encoded features. A set of learned queries pools information from both cameras and any close-ups needed for the task into a compact set of visual tokens for action prediction."
         },
         {
-          "text": "I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests."
+          "text": "I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. For nut assembly, I also used Qwen to identify the task stage and GroundingDINO to locate the gripper and parts. I checked whether the selected regions preserved the gap between the nut and stud during alignment."
         }
       ]
     },
@@ -320,7 +339,7 @@
       "year": "2026",
       "role": "MinT · Figures and writing",
       "name": "Evo-RL · Real-world reinforcement learning",
-      "summary": "When fitting a bolt into a sleeve, the robot sometimes aligns it on its own and sometimes needs an operator’s help. Evo-RL uses selected segments of autonomous runs and human corrections to update the policy, then tests it again on the robot.",
+      "summary": "An operator can intervene when the robot misaligns a bolt. Evo-RL updates the policy using these corrections and selected actions from the robot’s own trials. After one update, the PiperX arms succeeded on 88.24% of insertion attempts.",
       "tags": [
         "Robot manipulation",
         "Human intervention",
@@ -383,7 +402,7 @@
           "text": "I led Team ATEpi in Track 2 of ATEC 2026 and designed and ran our reinforcement learning experiments for the online round. One task required the quadruped to push an 8 kg box against a wall and use it to cross a platform up to 1.2 m high.",
           "figure": {
             "video": "assets/video/atec-crossing.mp4",
-            "brief": "Climbing test in simulation, with the box already in place.",
+            "brief": "Climbing simulation · Watch the landing after the robot clears the edge.",
             "caption": "A separate simulation test of the climbing policy starts with the box in place. As the robot clears the edge, the front feet land first, the hind feet follow and the robot resumes walking.",
             "steps": [
               [
@@ -398,7 +417,8 @@
                 9,
                 "Recovery"
               ]
-            ]
+            ],
+            "poster": "assets/atec-landing.webp"
           }
         },
         {
@@ -479,25 +499,31 @@
         "Image-to-3D",
         "Voice interaction"
       ],
-      "summary": "I wanted to bring objects I could see through smart glasses into a virtual scene. I could then move their 3D copies by voice and try out different layouts while everything on my desk stayed in place.",
+      "summary": "I wanted to bring objects around me into a virtual scene and manipulate them by voice. We started with a flat image, captured it through smart glasses, generated a 3D model of the character and used a spoken command to rearrange the scene.",
       "related": [
         "rokid-review"
       ],
       "sections": [
         {
-          "text": "My teammates and I built two prototypes to explore how smart glasses could turn real objects into editable parts of a virtual scene. We started with a photograph and experimented with generating a 3D object that the viewer could inspect from different angles.",
+          "text": "I wanted to try out desk layouts by voice in a virtual space before moving anything on the desk. For our competition prototype, we started with a flat image. We pointed the smart glasses at the picture and asked the system to turn the character into a 3D model and load it into the scene.",
           "figure": {
-            "plot": "views",
-            "labels": [
-              "Photograph",
-              "3D model",
-              "AR view"
+            "photos": [
+              {
+                "image": "assets/agentcraft-reference.webp",
+                "label": "Image in the glasses",
+                "alt": "A teal character with red spines in the image seen through the glasses."
+              },
+              {
+                "image": "assets/agentcraft-model.webp",
+                "label": "3D model in the scene",
+                "alt": "An angled view of the modeled character in the 3D viewer showing its back and spines."
+              }
             ],
-            "caption": "Concept sketch of the path from a photograph to a 3D model."
+            "caption": "Crops from two moments in our competition recording. The left shows the camera input. The right shows the model from a different angle after it loaded in the viewer."
           }
         },
         {
-          "text": "Once the models are in the scene, the user can describe a layout aloud. In our competition demo, we asked the glasses to arrange six existing models in a hexagon. The viewer then let us rotate the scene to check the spacing.",
+          "text": "“Arrange these six models in a hexagon.” The glasses transcribed our request, and the system moved the models into place. We then rotated the view to check their spacing from different angles.",
           "figure": {
             "video": "assets/video/agentcraft-scene.mp4",
             "caption": "Excerpt from our Rokid Spatial Joy 2025 entry. The edit cuts from the command transcribed by the glasses to the resulting 3D layout, omitting the wait.",
@@ -513,18 +539,17 @@
               ]
             ]
           },
-          "heading": "Editing the scene by voice",
-          "preview": true
+          "heading": "Editing the scene by voice"
         },
         {
           "text": "I led the design and development of two prototypes. We experimented with Tripo3D and 3D Gaussian Splatting and integrated the WorldGen and World Labs APIs. AgentCraft won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
-          "figure": {
-            "image": "assets/rokid-award.webp",
-            "caption": "The team’s Technical Innovation Award trophy and certificate, received in January 2026."
-          },
           "heading": "Prototypes and competition"
         }
-      ]
+      ],
+      "award": {
+        "url": "assets/rokid-award.webp",
+        "label": "Award certificate"
+      }
     }
   ],
   "experience": [
