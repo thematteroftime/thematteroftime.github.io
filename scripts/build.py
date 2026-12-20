@@ -27,7 +27,11 @@ def structure(item):
     outline = []
     for section in sections:
         figure = section.get('figure', {})
-        if figure:
+        if figure.get('plot') == 'matched-frame':
+            # A single observation shown before and after the same-frame transform.
+            assert len(figure['photos']) == 2 and figure['framing']
+            count += 1
+        elif figure:
             count += len(figure.get('photos', [figure]))
         outline.append((bool(section.get('heading')), bool(section.get('preview')),
                         [figure.get(k) for k in ('video','image','plot')],
@@ -130,6 +134,27 @@ def build(code, dest):
         caption = f'<figcaption>{h(item["caption"])}</figcaption>' if in_article else ''
         return f'<figure class="insertion"><div class="rates"><span>{h(item["plotLabel"])}</span>{rows}</div>{caption}</figure>'
 
+    def token_flow(item):
+        # One synchronized observation. The wrist crop is a second scale, not a third camera.
+        streams = [('environment', 8), ('wrist', 8), ('detail', 16)]
+        tiles = []
+        for (key, rows), label in zip(streams, item['labels']):
+            picture = img(f'assets/coin-patches-{key}.webp', '', full=True)
+            tiles.append(f"""<div class="stream"><div class="patches" style="--rows:{rows}">{picture}</div>
+                <span>{h(label)}</span> <b>{rows} × 16</b> = {rows * 16}</div>""")
+        return f"""<figure class="tokens">
+          <div class="token-plate">
+            <div class="token-title">{h(item['title'])}</div>
+            <div class="streams">{''.join(tiles)}</div>
+            <div class="encoder">{h(item['encoder'])}</div>
+            <div class="resampling">
+              <div><i class="features" aria-hidden="true"></i><strong>512</strong> {h(item['input'])}</div>
+              <span>{h(item['operation'])}<svg viewBox="0 0 90 12" aria-hidden="true"><path d="M1 6H88L81 1M88 6L81 11"/></svg></span>
+              <div><i class="vectors" aria-hidden="true"></i><strong>16</strong> {h(item['output'])}</div>
+            </div>
+          </div><figcaption>{h(item['caption'])}</figcaption>
+        </figure>"""
+
     def stops(item):
         buttons = []
         for at, label, *result in item['steps']:
@@ -146,6 +171,8 @@ def build(code, dest):
         plot = item.get('plot')
         if plot == 'keystrokes':
             return strokes()
+        if plot == 'token-flow':
+            return token_flow(item)
         if plot == 'insertion':
             return insertion_plot(item, in_article)
         caption = h(item['caption'] if in_article else item.get('brief', item['caption']))

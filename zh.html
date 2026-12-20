@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=ca18fd1f3b" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=2706866b81" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -327,6 +327,35 @@ body:has(.detail:target) #home{display:none}
 .copy figcaption a{margin-inline-start:.2em}
 .copy .passage{scroll-margin-top:8px}
 .copy figure,.measurements{margin:clamp(22px,2.5vw,32px) auto}
+/* Visual tokens. The two grids below show counts, not measured attention maps. */
+.token-plate{border-block:1px solid var(--line);padding:18px 0 16px;text-align:center;color:var(--engraving);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.token-title{font-weight:500;color:var(--ink);font-size:16px;margin-bottom:14px}
+.streams{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px;align-items:center}
+.stream{font-size:13px;color:var(--muted);white-space:nowrap}
+.stream span{display:block;color:var(--type);font-size:14px;margin:6px 0 1px}
+.stream b{font-weight:400}
+.patches{position:relative;aspect-ratio:16/var(--rows)}
+.detail .patches img{position:absolute;inset:0;height:100%;max-height:none}
+.patches::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#fff4 1px,transparent 1px),linear-gradient(to bottom,#fff4 1px,transparent 1px);background-size:6.25% calc(100% / var(--rows));box-shadow:inset 0 0 0 1px #0001}
+.encoder{display:flex;align-items:center;gap:14px;margin:17px 0;font-size:14px}
+.encoder::before,.encoder::after{content:"";height:1px;flex:1;background:var(--line)}
+.resampling{display:grid;grid-template-columns:1fr auto 1fr;max-width:530px;align-items:center;margin:auto}
+.resampling i{display:block;margin:0 auto 6px;width:min(100%,154px);aspect-ratio:2;background:radial-gradient(circle closest-side,currentColor 59%,transparent 76%) 0 0 / 3.125% 6.25%}
+.resampling .vectors{color:var(--accent);background-size:12.5% 50%}
+.resampling strong{font:500 32px/1 var(--serif);vertical-align:-.07em;color:var(--ink);margin-right:3px}
+.resampling span{margin-bottom:36px;color:var(--muted)}
+.resampling svg{display:block;width:clamp(64px,12vw,106px);fill:none;stroke:currentColor;stroke-width:1.25;margin:2px auto}
+@media(max-width:580px){
+  .token-title{font-size:14px;text-wrap:balance}
+  .streams{grid-template-columns:1fr 1fr;gap:12px 16px}
+  .stream:last-child{grid-area:1/2/3/3}
+  .stream span{margin:3px 0 0;font-size:13px}
+  .stream,.resampling{font-size:12px}
+  .resampling i{width:100%;max-width:130px}
+  .resampling strong{display:block;font-size:28px;margin:0}
+  .resampling span{font-size:12px;margin:0 6px 50px}
+  .resampling svg{width:100%;max-width:67px}
+}
 .measurements{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
 .measurements caption{font:500 19px/1.5 var(--serif);margin-bottom:12px;text-align:left}
 .measurements th,.measurements td{padding:10px 4px;border-bottom:1px solid var(--line)}
@@ -483,7 +512,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=ca18fd1f3b" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=2706866b81" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -491,7 +520,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">研究与实践</a><a href="#fieldnotes">实验室之外</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=ca18fd1f3b" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=2706866b81" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -655,7 +684,8 @@ body:has(.detail:target) #home{display:none}
           <div class="project-meta"><span class="date">2025.07 — 2026.01</span><span>团队负责人 · 设计与实现</span></div>
           <div class="project-text"><h3><a href="#/work/agentcraft">AgentCraft · 从实物到虚拟场景<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>我想把眼前的物体带进虚拟空间，再用语音操作它们。我们先让智能眼镜拍下一张图片，把图中的角色转成三维模型，然后用一句话重新布置场景。</p></div>
-          <div class="preview"><figure><div class="comparison"><div><img src="assets/agentcraft-reference.webp" alt="眼镜取景画面中带有红色侧刺的蓝绿色角色。" loading="lazy" width="266" height="200" decoding="async"><span>眼镜拍到的平面图</span></div><div><img src="assets/agentcraft-model.webp" alt="同一角色在三维查看器中的斜侧视图，能看到背部和侧刺。" loading="lazy" width="184" height="138" decoding="async"><span>场景中的三维模型</span></div></div></figure></div>
+          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/agentcraft-scene.webp" width="1056" height="704" aria-label="参赛演示节选 · 用语音调整已有模型的位置。" src="assets/video/compact/agentcraft-scene.mp4?v=93516b69c839"></video>
+            <button type="button" class="play" aria-label="播放 参赛演示节选 · 用语音调整已有模型的位置。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>参赛演示节选 · 用语音调整已有模型的位置。 <a href="assets/video/agentcraft-scene.mp4?v=7fdac25d27c4" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
         </article></div>
       </section>
       <section id="path" class="chapter">
@@ -780,7 +810,21 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2026 年</span>PAIRS · 阶段工作已完成</div>
             <h1>主动视觉<span class="divider"> · </span><span class="topic">机器人操作中的信息压缩</span></h1>
             <div class="copy"><div class="passage" id="note-active-vision-0"><p>机械臂夹取硬币时，需要看清硬币的边缘。等它移到存钱罐上方，狭窄的投币口就成了关键。如果把整幅画面一起缩小，这些细节很容易丢失。因此，我们会随着动作的变化调整画面中保持清晰的区域。</p><figure><div class="comparison"><a href="assets/coin-source.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-source.webp" alt="桌上的粉色存钱罐和右边的硬币。" loading="lazy" width="1280" height="720" decoding="async"></div><span>相机原图</span></a><a href="assets/coin-periphery.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-periphery.webp" alt="同一帧中，硬币边缘依然清楚，存钱罐和周围环境呈现为色块。" loading="lazy" width="448" height="252" decoding="async"></div><span>保留硬币细节</span></a></div><figcaption>两张图取自同一帧。预先指定硬币的位置后，存钱罐变成了色块，硬币的边缘依然清楚。点图可查看完整画面。 </figcaption></figure></div><div class="passage" id="note-active-vision-1"><h2>从桌面找到硬币，再对准投币口</h2><p>夹爪靠近硬币时，容易挡住外部相机。换到腕部视角，就能看清硬币是否落在两指之间。夹起后，先用外部相机找到存钱罐，再切回腕部相机，观察硬币和红色槽口是否对齐。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-focus-replay.webp" width="1208" height="432" aria-label="实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><source media="(max-width: 900px)" src="assets/video/compact/coin-focus-replay.mp4?v=8439521f8808" type="video/mp4"><source src="assets/video/coin-focus-replay.mp4?v=adf072bc9427" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="外部相机 · 找到桌上的硬币" aria-pressed="true"><i>0:00</i> 定位</button><button type="button" data-time="1.5" data-result="腕部相机 · 看清两指间的硬币" aria-pressed="false"><i>0:01.5</i> 夹取</button><button type="button" data-time="8.6" data-result="外部相机 · 找到存钱罐" aria-pressed="false"><i>0:08.6</i> 转移</button><button type="button" data-time="9.6" data-result="腕部相机 · 对齐硬币和槽口" aria-pressed="false"><i>0:09.6</i> 对准</button><button type="button" data-time="15.7" data-result="外部相机 · 夹爪离开存钱罐" aria-pressed="false"><i>0:15.7</i> 撤离</button></div><div class="sample travel"><span>当前视角</span><output>外部相机 · 找到桌上的硬币</output></div><figcaption>实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。 <a href="assets/video/coin-focus-replay.mp4?v=adf072bc9427" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-active-vision-2"><h2>怎样减少视觉 token？</h2><p>回放展示的是图像处理这一步。要让动作模型处理更少的视觉 token，还得在图像编码后做一次重采样。我们用一组可学习的查询，从两路相机画面和按需提取的局部特写中汇总信息，得到一小组用于预测动作的视觉 token。</p></div><div class="passage" id="note-active-vision-3"><p>我负责采集和清洗示教数据、微调模型，并参与仿真和真机测试。在螺母装配任务中，我还用 Qwen 判断动作阶段，用 GroundingDINO 定位夹爪和零件，检查对准时能否保留螺母与螺柱之间的间隙。</p></div></div>
+            <button type="button" class="play" aria-label="播放 实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="外部相机 · 找到桌上的硬币" aria-pressed="true"><i>0:00</i> 定位</button><button type="button" data-time="1.5" data-result="腕部相机 · 看清两指间的硬币" aria-pressed="false"><i>0:01.5</i> 夹取</button><button type="button" data-time="8.6" data-result="外部相机 · 找到存钱罐" aria-pressed="false"><i>0:08.6</i> 转移</button><button type="button" data-time="9.6" data-result="腕部相机 · 对齐硬币和槽口" aria-pressed="false"><i>0:09.6</i> 对准</button><button type="button" data-time="15.7" data-result="外部相机 · 夹爪离开存钱罐" aria-pressed="false"><i>0:15.7</i> 撤离</button></div><div class="sample travel"><span>当前视角</span><output>外部相机 · 找到桌上的硬币</output></div><figcaption>实拍示教的离线回放。左侧黄框标出取景范围，右侧同步显示处理后的 224 × 224 画面。点击时间点可跳到相应阶段。 <a href="assets/video/coin-focus-replay.mp4?v=adf072bc9427" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-active-vision-2"><h2>怎样减少视觉 token？</h2><p>像素化决定了画面中哪些细节能保留下来。要减少传给动作模型的视觉 token，还需要在编码后做一次重采样。以对准投币口为例，我们保留两路全景，再从腕部原图截取硬币和槽口的特写。三幅图一共分成 512 个图块，每个图块都由同一个视觉编码器提取特征。</p><figure class="tokens">
+          <div class="token-plate">
+            <div class="token-title">对准投币口 · 两台相机，三路输入</div>
+            <div class="streams"><div class="stream"><div class="patches" style="--rows:8"><img src="assets/coin-patches-environment.webp" alt="" loading="lazy" width="256" height="128" decoding="async"></div>
+                <span>外部全景</span> <b>8 × 16</b> = 128</div><div class="stream"><div class="patches" style="--rows:8"><img src="assets/coin-patches-wrist.webp" alt="" loading="lazy" width="256" height="128" decoding="async"></div>
+                <span>腕部全景</span> <b>8 × 16</b> = 128</div><div class="stream"><div class="patches" style="--rows:16"><img src="assets/coin-patches-detail.webp" alt="" loading="lazy" width="256" height="256" decoding="async"></div>
+                <span>腕部特写</span> <b>16 × 16</b> = 256</div></div>
+            <div class="encoder">共享视觉编码器（ViT）</div>
+            <div class="resampling">
+              <div><i class="features" aria-hidden="true"></i><strong>512</strong> 图块特征</div>
+              <span>重采样<svg viewBox="0 0 90 12" aria-hidden="true"><path d="M1 6H88L81 1M88 6L81 11"/></svg></span>
+              <div><i class="vectors" aria-hidden="true"></i><strong>16</strong> 视觉 token</div>
+            </div>
+          </div><figcaption>每个点代表一个特征向量。模型用 16 个可学习的查询，通过交叉注意力汇总不同位置的信息，得到 16 个视觉 token。动作模型再结合机器人当前的状态，预测接下来的一连串动作。</figcaption>
+        </figure></div><div class="passage" id="note-active-vision-3"><p>我负责采集和清洗示教数据、微调模型，并参与仿真和真机测试。在螺母装配任务中，我还用 Qwen 判断动作阶段，用 GroundingDINO 定位夹爪和零件，检查对准时能否保留螺母与螺柱之间的间隙。</p></div></div>
             <div class="references">双相机示教 · 区域选择 · 视觉 token 压缩</div>
           </article>
           <nav class="turn">

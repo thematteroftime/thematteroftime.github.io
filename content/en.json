@@ -286,7 +286,8 @@
               1.6,
               83,
               92
-            ]
+            ],
+            "plot": "matched-frame"
           }
         },
         {
@@ -327,7 +328,21 @@
         },
         {
           "heading": "How do we reduce the token count?",
-          "text": "Region selection and pixelation determine which details stay visible. To reduce the number of tokens the action model receives, we resample the encoded features. A set of learned queries pools information from both cameras and any close-ups needed for the task into a compact set of visual tokens for action prediction."
+          "text": "Pixelation determines which details stay visible. To reduce the number of visual tokens passed to the action model, we resample the features after encoding. As the gripper aligns the coin with the slot, we keep both camera views and take a close-up of the coin and slot from the original wrist image. A shared vision encoder extracts features from 512 patches across these three images.",
+          "figure": {
+            "plot": "token-flow",
+            "title": "Coin alignment · Two cameras, three inputs",
+            "labels": [
+              "External view",
+              "Wrist view",
+              "Wrist crop"
+            ],
+            "encoder": "Shared vision encoder (ViT)",
+            "input": "patch features",
+            "operation": "Resampling",
+            "output": "visual tokens",
+            "caption": "Each dot represents a feature vector. Through cross-attention, each of 16 learned queries combines information from different parts of the scene into one visual token. The action model uses these 16 tokens and the current robot state to predict a sequence of actions."
+          }
         },
         {
           "text": "I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. For nut assembly, I also used Qwen to identify the task stage and GroundingDINO to locate the gripper and parts. I checked whether the selected regions preserved the gap between the nut and stud during alignment."
@@ -539,7 +554,8 @@
               ]
             ]
           },
-          "heading": "Editing the scene by voice"
+          "heading": "Editing the scene by voice",
+          "preview": true
         },
         {
           "text": "I led the design and development of two prototypes. We experimented with Tripo3D and 3D Gaussian Splatting and integrated the WorldGen and World Labs APIs. AgentCraft won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiedong Zhang · Robotics &amp; Embodied AI</title>
   <meta name="description" content="Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and smart glasses.">
-  <link rel="icon" href="assets/icon-jd.svg?v=ca18fd1f3b" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=2706866b81" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -327,6 +327,35 @@ body:has(.detail:target) #home{display:none}
 .copy figcaption a{margin-inline-start:.2em}
 .copy .passage{scroll-margin-top:8px}
 .copy figure,.measurements{margin:clamp(22px,2.5vw,32px) auto}
+/* Visual tokens. The two grids below show counts, not measured attention maps. */
+.token-plate{border-block:1px solid var(--line);padding:18px 0 16px;text-align:center;color:var(--engraving);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
+.token-title{font-weight:500;color:var(--ink);font-size:16px;margin-bottom:14px}
+.streams{display:grid;grid-template-columns:2fr 2fr 1fr;gap:12px;align-items:center}
+.stream{font-size:13px;color:var(--muted);white-space:nowrap}
+.stream span{display:block;color:var(--type);font-size:14px;margin:6px 0 1px}
+.stream b{font-weight:400}
+.patches{position:relative;aspect-ratio:16/var(--rows)}
+.detail .patches img{position:absolute;inset:0;height:100%;max-height:none}
+.patches::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#fff4 1px,transparent 1px),linear-gradient(to bottom,#fff4 1px,transparent 1px);background-size:6.25% calc(100% / var(--rows));box-shadow:inset 0 0 0 1px #0001}
+.encoder{display:flex;align-items:center;gap:14px;margin:17px 0;font-size:14px}
+.encoder::before,.encoder::after{content:"";height:1px;flex:1;background:var(--line)}
+.resampling{display:grid;grid-template-columns:1fr auto 1fr;max-width:530px;align-items:center;margin:auto}
+.resampling i{display:block;margin:0 auto 6px;width:min(100%,154px);aspect-ratio:2;background:radial-gradient(circle closest-side,currentColor 59%,transparent 76%) 0 0 / 3.125% 6.25%}
+.resampling .vectors{color:var(--accent);background-size:12.5% 50%}
+.resampling strong{font:500 32px/1 var(--serif);vertical-align:-.07em;color:var(--ink);margin-right:3px}
+.resampling span{margin-bottom:36px;color:var(--muted)}
+.resampling svg{display:block;width:clamp(64px,12vw,106px);fill:none;stroke:currentColor;stroke-width:1.25;margin:2px auto}
+@media(max-width:580px){
+  .token-title{font-size:14px;text-wrap:balance}
+  .streams{grid-template-columns:1fr 1fr;gap:12px 16px}
+  .stream:last-child{grid-area:1/2/3/3}
+  .stream span{margin:3px 0 0;font-size:13px}
+  .stream,.resampling{font-size:12px}
+  .resampling i{width:100%;max-width:130px}
+  .resampling strong{display:block;font-size:28px;margin:0}
+  .resampling span{font-size:12px;margin:0 6px 50px}
+  .resampling svg{width:100%;max-width:67px}
+}
 .measurements{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
 .measurements caption{font:500 19px/1.5 var(--serif);margin-bottom:12px;text-align:left}
 .measurements th,.measurements td{padding:10px 4px;border-bottom:1px solid var(--line)}
@@ -483,7 +512,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="Home">
-        <img src="assets/icon-jd.svg?v=ca18fd1f3b" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=2706866b81" width="38" height="38" alt="JD">
         <span>张杰栋</span>
       </a>
       <nav id="contents" aria-label="Menu">
@@ -491,7 +520,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">Experience</a><a href="#fieldnotes">Outside the lab</a><a href="#contact">Contact</a>
       </nav>
       <div class="tools">
-        <a class="language" href="zh.html?v=ca18fd1f3b" aria-label="Switch to Chinese">中文</a>
+        <a class="language" href="zh.html?v=2706866b81" aria-label="Switch to Chinese">中文</a>
         <button class="motion" type="button" data-pause="Pause background motion" data-resume="Play background motion" aria-label="Pause background motion" title="Pause background motion">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -655,7 +684,8 @@ body:has(.detail:target) #home{display:none}
           <div class="project-meta"><span class="date">2025.07 – 2026.01</span><span>Team lead · Design and implementation</span></div>
           <div class="project-text"><h3><a href="#/work/agentcraft">AgentCraft · From real objects to a virtual scene<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>I wanted to bring objects around me into a virtual scene and manipulate them by voice. We started with a flat image, captured it through smart glasses, generated a 3D model of the character and used a spoken command to rearrange the scene.</p></div>
-          <div class="preview"><figure><div class="comparison"><div><img src="assets/agentcraft-reference.webp" alt="A teal character with red spines in the image seen through the glasses." loading="lazy" width="266" height="200" decoding="async"><span>Image in the glasses</span></div><div><img src="assets/agentcraft-model.webp" alt="An angled view of the modeled character in the 3D viewer showing its back and spines." loading="lazy" width="184" height="138" decoding="async"><span>3D model in the scene</span></div></div></figure></div>
+          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/agentcraft-scene.webp" width="1056" height="704" aria-label="Demo excerpt · Moving existing models by voice." src="assets/video/compact/agentcraft-scene.mp4?v=93516b69c839"></video>
+            <button type="button" class="play" aria-label="Play Demo excerpt · Moving existing models by voice."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>Demo excerpt · Moving existing models by voice. <a href="assets/video/agentcraft-scene.mp4?v=7fdac25d27c4" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
         </article></div>
       </section>
       <section id="path" class="chapter">
@@ -780,7 +810,21 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2026</span>PAIRS · Phase complete</div>
             <h1>Active vision · Visual compression for robots</h1>
             <div class="copy"><div class="passage" id="note-active-vision-0"><p>A robot has to put a coin into a piggy bank. Shrinking the entire image can blur both the coin’s edge and the narrow slot. We explored how to preserve different levels of detail across the scene, starting with the coin on the table.</p><figure><div class="comparison"><a href="assets/coin-source.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-source.webp" alt="A pink piggy bank on the table with a coin to its right." loading="lazy" width="1280" height="720" decoding="async"></div><span>Camera view</span></a><a href="assets/coin-periphery.webp" target="_blank" rel="noopener"><div class="framed" style="--zoom:1.6;--origin:83% 92%"><img src="assets/coin-periphery.webp" alt="The same frame with a sharp coin and a pixelated piggy bank and background." loading="lazy" width="448" height="252" decoding="async"></div><span>Focus on the coin</span></a></div><figcaption>Two crops of the same frame. We supplied the coin location for this example. The piggy bank turns into blocks of color while the coin’s edge stays sharp. Open either image to see the full frame. </figcaption></figure></div><div class="passage" id="note-active-vision-1"><h2>From locating the coin to lining it up</h2><p>As the gripper approaches the coin, it can block the external camera. The wrist camera shows the coin between the fingers. After the grasp, the external view helps locate the piggy bank. The wrist view then reveals whether the coin’s edge lines up with the red slot.</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-focus-replay.webp" width="1208" height="432" aria-label="Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage."><source media="(max-width: 900px)" src="assets/video/compact/coin-focus-replay.mp4?v=8439521f8808" type="video/mp4"><source src="assets/video/coin-focus-replay.mp4?v=adf072bc9427" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="Play Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="Jump to a scene"><button type="button" data-time="0" data-result="External camera · Find the coin" aria-pressed="true"><i>0:00</i> Locate</button><button type="button" data-time="1.5" data-result="Wrist camera · Watch the grip" aria-pressed="false"><i>0:01.5</i> Grasp</button><button type="button" data-time="8.6" data-result="External camera · Find the piggy bank" aria-pressed="false"><i>0:08.6</i> Move</button><button type="button" data-time="9.6" data-result="Wrist camera · Line up the coin" aria-pressed="false"><i>0:09.6</i> Align</button><button type="button" data-time="15.7" data-result="External camera · Withdraw the gripper" aria-pressed="false"><i>0:15.7</i> Exit</button></div><div class="sample travel"><span>View</span><output>External camera · Find the coin</output></div><figcaption>Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage. <a href="assets/video/coin-focus-replay.mp4?v=adf072bc9427" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-active-vision-2"><h2>How do we reduce the token count?</h2><p>Region selection and pixelation determine which details stay visible. To reduce the number of tokens the action model receives, we resample the encoded features. A set of learned queries pools information from both cameras and any close-ups needed for the task into a compact set of visual tokens for action prediction.</p></div><div class="passage" id="note-active-vision-3"><p>I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. For nut assembly, I also used Qwen to identify the task stage and GroundingDINO to locate the gripper and parts. I checked whether the selected regions preserved the gap between the nut and stud during alignment.</p></div></div>
+            <button type="button" class="play" aria-label="Play Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="Jump to a scene"><button type="button" data-time="0" data-result="External camera · Find the coin" aria-pressed="true"><i>0:00</i> Locate</button><button type="button" data-time="1.5" data-result="Wrist camera · Watch the grip" aria-pressed="false"><i>0:01.5</i> Grasp</button><button type="button" data-time="8.6" data-result="External camera · Find the piggy bank" aria-pressed="false"><i>0:08.6</i> Move</button><button type="button" data-time="9.6" data-result="Wrist camera · Line up the coin" aria-pressed="false"><i>0:09.6</i> Align</button><button type="button" data-time="15.7" data-result="External camera · Withdraw the gripper" aria-pressed="false"><i>0:15.7</i> Exit</button></div><div class="sample travel"><span>View</span><output>External camera · Find the coin</output></div><figcaption>Offline replay of a recorded demonstration. The yellow box on the left marks the recorded crop. The right side shows the corresponding 224 × 224 output. Select a timestamp to jump to a stage. <a href="assets/video/coin-focus-replay.mp4?v=adf072bc9427" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-active-vision-2"><h2>How do we reduce the token count?</h2><p>Pixelation determines which details stay visible. To reduce the number of visual tokens passed to the action model, we resample the features after encoding. As the gripper aligns the coin with the slot, we keep both camera views and take a close-up of the coin and slot from the original wrist image. A shared vision encoder extracts features from 512 patches across these three images.</p><figure class="tokens">
+          <div class="token-plate">
+            <div class="token-title">Coin alignment · Two cameras, three inputs</div>
+            <div class="streams"><div class="stream"><div class="patches" style="--rows:8"><img src="assets/coin-patches-environment.webp" alt="" loading="lazy" width="256" height="128" decoding="async"></div>
+                <span>External view</span> <b>8 × 16</b> = 128</div><div class="stream"><div class="patches" style="--rows:8"><img src="assets/coin-patches-wrist.webp" alt="" loading="lazy" width="256" height="128" decoding="async"></div>
+                <span>Wrist view</span> <b>8 × 16</b> = 128</div><div class="stream"><div class="patches" style="--rows:16"><img src="assets/coin-patches-detail.webp" alt="" loading="lazy" width="256" height="256" decoding="async"></div>
+                <span>Wrist crop</span> <b>16 × 16</b> = 256</div></div>
+            <div class="encoder">Shared vision encoder (ViT)</div>
+            <div class="resampling">
+              <div><i class="features" aria-hidden="true"></i><strong>512</strong> patch features</div>
+              <span>Resampling<svg viewBox="0 0 90 12" aria-hidden="true"><path d="M1 6H88L81 1M88 6L81 11"/></svg></span>
+              <div><i class="vectors" aria-hidden="true"></i><strong>16</strong> visual tokens</div>
+            </div>
+          </div><figcaption>Each dot represents a feature vector. Through cross-attention, each of 16 learned queries combines information from different parts of the scene into one visual token. The action model uses these 16 tokens and the current robot state to predict a sequence of actions.</figcaption>
+        </figure></div><div class="passage" id="note-active-vision-3"><p>I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. For nut assembly, I also used Qwen to identify the task stage and GroundingDINO to locate the gripper and parts. I checked whether the selected regions preserved the gap between the nut and stud during alignment.</p></div></div>
             <div class="references">Dual-camera demonstrations · Region selection · Visual token compression</div>
           </article>
           <nav class="turn">
