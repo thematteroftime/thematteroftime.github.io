@@ -141,6 +141,16 @@ for(const story of document.querySelectorAll('.story')){
   buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
   select(0);
 }
+// Hidden articles share the homepage DOM. Fetch only covers near the reader.
+const covers = new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting) continue;
+    covers.unobserve(target);
+    target.poster = target.dataset.poster;
+  }
+}, {rootMargin: '600px 0px'});
+for (const video of document.querySelectorAll('video[data-poster]')) covers.observe(video);
+
 for (const player of document.querySelectorAll('.player')) {
   const video = player.querySelector('video');
   const play = player.querySelector('.play');

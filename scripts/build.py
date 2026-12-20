@@ -111,7 +111,7 @@ def build(code, dest):
             path = h(item['video'])
             poster = h(item['poster'])
             assert all((ROOT/item[k]).is_file() for k in ('poster','video'))
-            element = f'''<div class="player"><video controls playsinline preload="none" poster="{poster}" src="{path}" aria-label="{caption}"></video>
+            element = f'''<div class="player"><video controls playsinline preload="none" data-poster="{poster}" src="{path}" aria-label="{caption}"></video>
             <button type="button" class="play" aria-label="{h(u['play'])} {caption}"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>'''
             extra = external(item['video'], u['openVideo'])
             if item.get('jumps') and (in_article or item['id'] in data['research']):
