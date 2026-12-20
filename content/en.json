@@ -2,7 +2,7 @@
   "ui": {
     "lang": "en",
     "title": "Jiedong Zhang · Robotics & Embodied AI",
-    "description": "Jiedong Zhang’s projects in dexterous manipulation, active vision, motion planning and computational physics, with videos and simulation results.",
+    "description": "Jiedong Zhang’s research on coding agents for robot control and on touch and reinforcement learning for robotic piano playing.",
     "otherPage": "zh.html",
     "languageLabel": "中文",
     "languageAria": "Switch to Chinese",
@@ -13,11 +13,10 @@
     "contact": "Contact",
     "theme": "Toggle dark mode",
     "heroName": "Jiedong Zhang",
-    "heroLead": "Dexterous manipulation, active vision and motion planning",
+    "heroLead": "Robot agents and dexterous manipulation",
     "email": "Email",
-    "cv": "CV",
-    "researchDirections": "Research interests",
-    "selectedWork": "Selected projects",
+    "researchDirections": "Current research",
+    "selectedWork": "More projects",
     "experience": "Experience",
     "education": "Education",
     "getInTouch": "Get in touch",
@@ -29,11 +28,10 @@
     "portraitAlt": "Jiedong Zhang playing the piano",
     "fieldnotes": "Outside the lab",
     "fieldnotesIntro": "Outside the lab, I play classical piano and team up with friends from other fields at hackathons. These photos are from the AI Hackathon Tour at Shanghai Jiao Tong University.",
-    "resumePath": "assets/Resume-English.pdf",
     "openVideo": "Open video",
     "moreVideos": "More footage",
     "otherName": "张杰栋",
-    "heroText": "At Shanghai Innovation Institute, I study how to make a robotic hand play the piano. In simulation, I measure how force and key travel change when the same finger plays with its tip or its pad. I also work on visual guidance for robot arms and motion planning for quadrupeds.",
+    "heroText": "I study how an agent can write code to move a robot arm and use camera feedback to correct its next move. At Shanghai Innovation Institute, I’m also exploring how touch and reinforcement learning can help a robotic hand time each press and release on a piano.",
     "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -44,118 +42,182 @@
     "pause": "Pause background motion",
     "resume": "Play background motion",
     "videoLink": "Related project",
-    "motionNote": "Press duration",
+    "motionNote": "Duration",
     "force": "Peak force",
     "travel": "Key travel",
     "tip": "Tip",
     "pad": "Pad",
-    "comparison": "Six simulated presses on the same key, one per condition"
+    "comparison": "Six simulated presses on the same key, one per condition",
+    "stepsLabel": "Select a step",
+    "stageLabel": "Jump to a scene",
+    "illustration": "Frames from an earlier demonstration. The pseudocode illustrates my proposed approach.",
+    "ideaLabel": "Pseudocode",
+    "detailsLabel": "Read the notes"
   },
   "research": [
-    {
-      "id": "piano",
-      "title": "Dexterous hands",
-      "body": "When a robotic finger presses a key faster, does the key travel farther?"
-    },
-    {
-      "id": "svsdf",
-      "title": "Motion planning",
-      "body": "Where should a quadruped turn so that an awkwardly shaped load clears both sides of a narrow passage?"
-    },
-    {
-      "id": "active-vision",
-      "title": "Active vision",
-      "body": "If the arm blocks the overhead view, at what point should the robot switch to its wrist camera to align the gripper?"
-    },
-    {
-      "id": "agentic-md",
-      "title": "Computational physics",
-      "body": "How do particles in a complex plasma move and arrange themselves when the forces between them depend on direction?"
-    }
+    "code-agent",
+    "piano"
   ],
   "projects": [
     {
+      "id": "code-agent",
+      "year": "Current",
+      "role": "Code agent · Early work",
+      "name": "Code agents for robot control",
+      "summary": "A robot arm can reach its target coordinates and still miss the slot. How could an agent spot the error and adjust the next command?",
+      "body": "I picked three moments from an earlier coin-insertion demonstration. The gripper holds the coin, approaches the slot and releases it. Watching the replay, I can tell when the coin is slightly off. When should an agent controlling the arm through code stop for another look?\n\nI want the agent to write one short movement at a time. It could position the coin above the slot, request a fresh wrist-camera frame and compare the coin’s edge with the slot. It could then correct the angle or shift sideways. If the gripper blocks the slot, it could check the view from a second camera.\n\nI plan to align frames, commands and outcomes on one timeline and compare a fixed program with an agent that can revise its code between movements. I’m interested in two decisions in particular. Can it catch a mismatch before release? And after release, what would count as evidence that the coin went in?",
+      "steps": [
+        {
+          "image": "assets/agent-hold.webp",
+          "label": "Approach",
+          "alt": "External camera view of the gripper approaching a pink coin bank.",
+          "note": "Locate the bank in the external view and move the coin above the slot.",
+          "snippet": "if visible(slot): approach(slot)"
+        },
+        {
+          "image": "assets/agent-align.webp",
+          "label": "Align",
+          "alt": "Gold coin close to the red slot of the pink coin bank",
+          "note": "Switch to the wrist camera. The coin is left of the slot, so shift it right before lowering it.",
+          "snippet": "if left_of(coin, slot): shift_right()"
+        },
+        {
+          "image": "assets/agent-check.webp",
+          "label": "Verify",
+          "alt": "Open gripper above the slot with no coin in view",
+          "note": "An empty gripper could mean a dropped coin. Check the table from the external camera.",
+          "snippet": "if uncertain(): check_other_view()"
+        }
+      ],
+      "tags": [
+        "Code agents",
+        "Visual feedback",
+        "Manipulation"
+      ],
+      "related": "active-vision"
+    },
+    {
       "id": "piano",
       "year": "2026.12 – Present",
-      "role": "Dexterity · Simulation",
-      "name": "How a robotic finger plays a piano key",
-      "summary": "I compared six simulated keystrokes. With both the fingertip and the finger pad, a faster press produced a larger peak force but less key travel.",
-      "body": "I fixed the wrist and had the index finger press the same key in two ways. On the left the finger curls to play with the tip. On the right it flattens to play with the pad. Both presses follow a 120 ms command.\n\nI repeated the comparison with 200 ms and 80 ms commands. Shortening the fingertip press from 200 ms to 80 ms raised the peak force from 0.83 N to 1.27 N, yet the key traveled only 4.20 mm, down from 5.30 mm. The pad showed the same pattern.\n\nI now look at key travel alongside contact force when tuning a press. My next step is to measure both on a physical keyboard and compare the traces with these simulations.",
-      "video": "assets/video/piano-contact.mp4",
-      "poster": "assets/piano-contact.webp",
-      "caption": "Slow-motion simulation. The tip is on the left and the pad on the right. Orange marks contact. Blue tracks the key.",
+      "role": "Touch and RL · Shanghai Innovation Institute",
+      "name": "How can a robotic hand play just one key?",
+      "summary": "Both presses took the middle key all the way down. In one trial the key next to it also moved 3.44 mm. Could touch help the hand catch that slip early?",
+      "body": "In simulation I placed three piano keys side by side and asked the hand to press the middle one. I tried a flat finger pad, then a curled fingertip. The middle key traveled 10 mm in both trials. In the second, the left key also moved 3.44 mm.\n\nThe heat map shows where the simulated index finger pad bears load. The contact patch shifts as the finger curls. I want to check whether measurements from a physical tactile sensor could reveal a change like this before a neighboring key moves.\n\nIn a separate experiment I fixed the wrist and shortened the press command from 200 ms to 80 ms. The fingertip produced a larger peak force, yet the key traveled less. I saw the same pattern with the pad.\n\nI’m studying how to train a piano policy with reinforcement learning. I want to reward pressing and releasing on time while limiting force on neighboring keys. Starting from identical hand poses, I plan to compare policies with and without touch by counting unintended presses and measuring timing errors.",
+      "video": "assets/video/piano-three-keys.mp4",
+      "poster": "assets/piano-three-keys.webp",
+      "caption": "The heat map shows simulated contact force. Brighter areas carry more load.",
       "tags": [
-        "Dexterous hands",
         "Piano",
-        "Contact simulation"
-      ]
+        "Tactile feedback",
+        "Reinforcement learning"
+      ],
+      "chapters": [
+        [
+          0,
+          "Finger pad",
+          "Middle 10.00 mm   ·   Left 0.00 mm"
+        ],
+        [
+          7,
+          "Fingertip",
+          "Middle 10.00 mm   ·   Left 3.44 mm"
+        ]
+      ],
+      "secondTitle": "Does a faster press move the key farther?",
+      "thirdTitle": "Learning to control a keystroke",
+      "extraStudy": {
+        "video": "assets/video/piano-contact.mp4",
+        "poster": "assets/piano-contact.webp",
+        "caption": "Fixed wrist and a 120 ms command. The tip is on the left and the pad on the right. Blue marks key travel."
+      },
+      "related": "tactile",
+      "depthLabel": "Peak travel",
+      "observation": "Compare the two presses. Watch where the bright patch moves as the finger curls."
     },
     {
       "id": "tactile",
       "year": "2026.12 – Present",
       "role": "Touch · Simulation",
-      "name": "When the ground gives way under a finger",
-      "summary": "I let a simulated hand walk on its fingers, then drop a section of the floor to see whether the other fingers can take the weight and keep walking.",
-      "body": "A hand walking on its fingers offers a simple way to study touch. If the ground drops away, which finger loses support first? Can the others take the load in time? I simulated the loss of one or two contact points and compared two ways to reposition the fingers.\n\nOn the left, a fixed rule chooses new footholds. On the right, a learned controller briefly adjusts the joint commands on top of that rule. Watch the back of the hand in the lower row. When two fingers lose support together in this example, the hand topples in both runs.\n\nA finger can regain contact even as the hand falls. I track tilt, whether the casing hits the ground and whether alternating steps resume. To isolate the role of continued feedback, I also compared holding the first force readings constant with updating them throughout the response, keeping the initial motion the same.",
-      "poster": "assets/tactile-support.webp",
-      "video": "assets/video/tactile-support.mp4",
-      "caption": "Simulation. One finger loses support in the top row, two in the bottom row. The right column adds learned adjustments to the rule shown on the left.",
+      "name": "Can a hand keep walking when a finger loses support?",
+      "summary": "I dropped a section of the floor and compared a single touch reading with continuous force feedback as the hand tried to recover.",
+      "body": "I had a hand walk on its fingers and dropped a section of the floor underneath it. One finger loses support in the upper clip and two in the lower one. Watch the angle of the back of the hand as the same controller responds to each disturbance.\n\nA rule first chooses new contact points, then a learned policy briefly adjusts the joint commands. To isolate the effect of touch, I kept the first response and the policy weights fixed. One condition held the initial force readings constant. The other kept updating them.\n\nAcross 96 simulation cases in this comparison, the hand resumed stepping 23 times with the readings held constant and 22 times with updates. Both conditions saw 60 severe losses of balance. I found no clear advantage from continuous updates in this round. I now track load recovery, casing contact and resumed walking separately.",
+      "poster": "assets/support-loss.webp",
+      "video": "assets/video/support-loss.mp4",
+      "caption": "Same controller in two simulations. The hand steadies after losing one contact above and topples after losing two below.",
       "tags": [
         "Tactile feedback",
         "Balance",
         "Reinforcement learning"
-      ]
-    },
-    {
-      "id": "active-vision",
-      "year": "2026.08 – Present",
-      "role": "Active vision · Hierarchical VLA",
-      "name": "Where should a robot look when inserting a coin?",
-      "body": "An external camera shows the whole table, while a wrist camera captures details near the gripper. I’m testing a two-level vision-language-action (VLA) model. The high-level model chooses where to look at each stage and passes that view to the policy that controls the arm.\n\nI collected and cleaned the data, fine-tuned Qwen and trained and tested policies on a Piper arm. To study the effect of visual compression, I align both camera streams with predicted actions and robot feedback, then compare the inputs used in training with those seen during deployment.",
-      "tags": [
-        "Gaze",
-        "VLA",
-        "Real-Robot Evaluation"
       ],
-      "caption": "Two synchronized views from data collection. The external camera shows the table and the wrist camera shows the gripper up close.",
-      "poster": "assets/active-vision-dual-view.webp",
-      "video": "assets/video/active-vision-dual-view.mp4",
       "moreVideos": [
         {
-          "video": "assets/video/active-vision-offline-focus.mp4",
-          "poster": "assets/active-vision-offline-focus.webp",
-          "caption": "Offline processing replay (19 s) showing the selected regions of interest."
+          "video": "assets/video/tactile-support.mp4",
+          "poster": "assets/tactile-support.webp",
+          "caption": "Full comparison. A fixed rule chooses contact points on the left. Learned corrections are added on the right."
         }
-      ],
-      "summary": "I compare synchronized camera views as the arm locates a coin and lines it up with the slot."
+      ]
     },
     {
       "id": "svsdf",
       "year": "2026.08 – Present",
       "role": "Research · Reproduction",
-      "name": "Planning a path through tight spaces",
-      "body": "A path can leave room for a robot’s center while still clipping a post as the body turns. Using the SVSDF code from Zhejiang University’s FAST Lab, I reproduced planar motion planning (SE(2)) for a simulated quadruped and visualized the volume swept by its body.\n\nI’m now working on SE(3) trajectories, studying how orientation, clearance and smoothness interact. I’m also exploring whether a planner can guide a reinforcement learning policy across tasks and help it handle new terrain. These simulations show body geometry only. Foot contacts and hardware execution require separate tests.",
+      "name": "Fitting a quadruped through a narrow passage",
+      "body": "I replayed a planned body trajectory in a simulated obstacle course. Green outlines the body now. Purple marks five poses over the next four seconds. As the robot turns under the beam, watch how far the front corner swings away from the centerline.\n\nThe purple outlines show individual instants. To inspect the space between them, I used the swept-volume approach behind SVSDF to visualize the full path of the body envelope. The blue volumes below cover the beam, pillars and ramp sections.\n\nI started by reproducing planar SE(2) planning from Zhejiang University’s FAST Lab and extended the work to three-dimensional poses in SE(3). These replays show body geometry. Testing foot contacts and controller tracking is a separate step.",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "caption": "Pillars in simulation (11.5 s). Blue shows the volume swept by the robot’s body envelope.",
-      "poster": "assets/svsdf-swept-pillars.webp",
-      "video": "assets/video/svsdf-swept-pillars.mp4",
+      "caption": "Simulated body trajectory. Green shows the current envelope. Purple previews poses over the next four seconds.",
+      "poster": "assets/quadruped-turn.webp",
+      "video": "assets/video/quadruped-turn.mp4",
       "moreVideos": [
         {
           "video": "assets/video/svsdf-swept-beams.mp4",
           "poster": "assets/svsdf-swept-beams.webp",
-          "caption": "Overhead beams in simulation (11.5 s). The swept volume covers the body envelope."
+          "caption": "Swept envelope beneath the beams."
+        },
+        {
+          "video": "assets/video/svsdf-swept-pillars.mp4",
+          "poster": "assets/svsdf-swept-pillars.webp",
+          "caption": "Swept envelope around the posts."
         },
         {
           "video": "assets/video/svsdf-swept-ramps.mp4",
           "poster": "assets/svsdf-swept-ramps.webp",
-          "caption": "Ramp in simulation (11.5 s). The swept volume covers the body envelope."
+          "caption": "Swept envelope on the ramp."
         }
       ],
-      "summary": "I use SVSDF to check the space a robot’s body sweeps through as it turns. I’m extending the planar simulation to 3D."
+      "summary": "A corner of the body can clip a post during a turn. I overlay the pose now and several poses over the next four seconds to inspect clearance."
+    },
+    {
+      "id": "active-vision",
+      "year": "From Aug 2026",
+      "role": "Active vision · Phase complete",
+      "name": "Where should a robot look when inserting a coin?",
+      "body": "The external camera shows the coin bank and the whole arm. As the gripper approaches the slot, the arm can block the very detail that matters. The wrist camera makes the gap between the coin and the slot much easier to see.\n\nI collected and cleaned demonstrations, fine-tuned models and tested policies in simulation and on a Piper arm. We explored having a high-level model select a region of interest for the action policy. I aligned images, commands and feedback to check which details might disappear when the visual input is compressed.\n\nI’ve wrapped up this phase of the project. Revisiting the footage left me with a question for my work on code agents. If a camera can reveal an alignment error, can an agent use that observation to revise the code it runs next?",
+      "tags": [
+        "Gaze",
+        "VLA",
+        "Real-Robot Evaluation"
+      ],
+      "caption": "Recorded demonstration. The left view shows the approach and the right shows the coin lining up with the red slot.",
+      "poster": "assets/coin-alignment.webp",
+      "video": "assets/video/coin-alignment.mp4",
+      "moreVideos": [
+        {
+          "video": "assets/video/active-vision-dual-view.mp4",
+          "poster": "assets/active-vision-dual-view.webp",
+          "caption": "Full coin demonstration with synchronized camera views."
+        },
+        {
+          "video": "assets/video/active-vision-offline-focus.mp4",
+          "poster": "assets/active-vision-offline-focus.webp",
+          "caption": "A separate offline example showing regions of interest during a banana grasp."
+        }
+      ],
+      "summary": "I synchronized two camera views to see when the arm needed a view of the table and when it needed a close-up of the slot.",
+      "related": "code-agent"
     },
     {
       "id": "openarm",
@@ -220,22 +282,6 @@
       "image": "assets/rokid-award.webp",
       "caption": "The team’s Technical Innovation Award trophy and certificate, received in January 2026.",
       "summary": "My team and I built two prototypes that turned 2D content into 3D for AI glasses."
-    },
-    {
-      "id": "lazy-paper",
-      "year": "Open source",
-      "role": "Research Software · Knowledge Tools",
-      "name": "lazy-paper research notebook",
-      "body": "By the time I run an experiment, I sometimes have to hunt for the paper that prompted it. I built lazy-paper to keep the question, the source and my experiment notes together.\n\nIt can produce analyses in Chinese and English with figures and citations. The knowledge garden lets me trace how papers link to questions and experiments. The public repository includes code, a guide, and examples.",
-      "tags": [
-        "Research Tools",
-        "Knowledge Base",
-        "Open Source"
-      ],
-      "image": "assets/lazy-paper-garden.webp",
-      "caption": "The knowledge garden links papers, questions, and experiments. Screenshot from the public repository.",
-      "link": "github.com/thematteroftime/lazy-paper",
-      "summary": "I built an open-source tool to link questions from my reading to the experiments they lead to."
     }
   ],
   "experience": [
@@ -243,18 +289,18 @@
       "id": "sii",
       "year": "2026.12 – Present",
       "org": "Shanghai Innovation Institute",
-      "role": "Dexterous hands and piano performance",
-      "summary": "I use a glove to control a robotic hand, check how closely the joints follow commands and simulate different ways of pressing piano keys.",
-      "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.\n\nI used a MANUS glove to teleoperate a robotic hand. I aligned the commanded and measured positions of all 22 joints in time, then checked how closely each joint followed as the fingers curled and extended.\n\nFor the keystrokes, I’m working in simulation. I fix the wrist and vary the posture of the index finger and the duration of the press to study how the key responds.",
+      "role": "Robotic piano playing · Touch and RL",
+      "summary": "I test joint tracking with a glove and study contact, unintended key presses and reinforcement learning in simulation.",
+      "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.\n\nI used a MANUS glove to teleoperate a robotic hand. I aligned the commanded and measured positions of all 22 joints in time, then checked how closely each joint followed as the fingers curled and extended.\n\nFor the keystrokes, I’m working in simulation. I fix the wrist and vary the posture of the index finger and the duration of the press to study how the key responds.\n\nMy current focus is how a policy trained with reinforcement learning can use tactile feedback to adjust position and force once a finger touches the key.",
       "related": "piano"
     },
     {
       "id": "pairs",
-      "year": "2026.08 – Present",
+      "year": "From Aug 2026",
       "org": "HKUST (Guangzhou) · PAIRS Lab",
-      "role": "Research Intern · Remote / Part-time",
-      "body": "I collected and cleaned data, fine-tuned Qwen-4B and used it to generate data, then trained and tested π₀ and π₀.₅ on Piper hardware. I’m studying whether visual compression and combining camera views help VLA policies handle environmental disturbances.\n\nWe’re preparing a submission to RSS 2027. I contribute to the writing, hardware validation, and figures.",
-      "summary": "I use a Piper arm to study how camera viewpoints affect precise manipulation.",
+      "role": "Research intern · Active vision study concluded",
+      "body": "During my remote part-time internship at PAIRS, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target.\n\nI collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded.",
+      "summary": "I prepared manipulation data, fine-tuned vision models and ran tests in simulation and on hardware.",
       "related": "active-vision"
     },
     {

@@ -67,7 +67,7 @@ def field():
     return ''.join(strokes)+f'<path class="rust" d="{d}"/><text x="153" y="24">φ(x, y)</text>'
 
 def plate(name):
-    art={'piano':piano,'svsdf':planning,'active-vision':vision,'agentic-md':field}[name]()
+    art={'code-agent':vision,'piano':piano,'svsdf':planning,'active-vision':vision,'agentic-md':field}[name]()
     return f'<svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">{art}</svg>'
 
 def margin():
