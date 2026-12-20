@@ -150,7 +150,16 @@ for (const player of document.querySelectorAll('.player')) {
     player.classList.remove('ready');
     video.controls = true;
     if(focus)video.focus({preventScroll:true});
-    if(at!==undefined) video.currentTime=at;
+    // WebKit may have chosen the desktop source before the viewport settled.
+    if (!video.readyState) {
+      const selected = [...video.querySelectorAll('source')].find(s=>!s.media || matchMedia(s.media).matches);
+      if (selected && selected.src !== video.currentSrc) video.src = selected.src;
+    }
+    if (at !== undefined) {
+      const seek = () => {video.currentTime = at};
+      if (video.readyState) seek();
+      else video.addEventListener('loadedmetadata', seek, {once:true});
+    }
     video.play().catch(e=>{
       if(e.name!=='AbortError') player.closest('figure').classList.add('fallback');
     });
@@ -206,7 +215,8 @@ const anchors = Array.from(document.querySelectorAll('#home section[id], [id^="e
 language.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
   const article = document.querySelector('.detail:target');
-  const visible = article || anchors.filter(el => el.getBoundingClientRect().top <= 115).pop();
+  const candidates = article ? [...article.querySelectorAll('.passage')] : anchors;
+  const visible = candidates.filter(el => el.getBoundingClientRect().top <= 115).pop() || article;
   const id = visible?.id || 'home';
   const offset = (visible || document.getElementById(id)).getBoundingClientRect().top;
   try {
@@ -227,6 +237,7 @@ function route() {
     if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
+  document.querySelector('.skip').href = article ? '#' + article.id : '#home';
   const target = hashTarget();
   if (target) target.scrollIntoView({block: 'start'});
 }

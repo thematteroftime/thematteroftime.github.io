@@ -16,16 +16,38 @@ The template is in `src/page.html`. The orbital drawing and line illustrations l
 
 The locally hosted fonts are subsets of [EB Garamond](https://github.com/google/fonts/tree/main/ofl/ebgaramond) and [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc). The license files are in `assets/fonts`. New Chinese characters outside the subset fall back to a system font.
 
-## Figure notes
+## Updating a project or experience
 
-Choose at most three illustrative items per project, including plots and tables. Reuse a section figure on the homepage by giving its section `"preview": true`. A poster and its video are a single item.
+Use the same ordered `sections` in each language. Start with what happens in the demonstration. Use the next section to explain the method or the measurement. Close with the result, the work still in progress, or the limit of what the reader just saw. Each section can have a heading, text, a figure, or any combination.
+
+```json
+{
+  "heading": "How do the chains form?",
+  "text": "The two views show the same particles at the same instant.",
+  "figure": {
+    "video": "assets/video/plasma-order.mp4",
+    "caption": "Top view at left, front view at right.",
+    "brief": "Two synchronized views",
+    "steps": [[0, "Initial grid"], [2.4, "Rearrangement"], [6, "Chains form"]]
+  }
+}
+```
+
+- The first figure appears on the project index by default. Mark a different section with `"preview": true` to use that figure instead. The optional `brief` is a shorter caption for the index.
+- Store a poster with the same stem in `assets/`, e.g. `assets/plasma-order.webp`. Still images use `image` instead of `video`. Set `original` to link a cropped figure to a full plate. Use `credit` for external attribution.
+- Video steps use seconds measured from the beginning of the published clip. Add a third value to each step and a `readout` label to display per-step measurements, as in the piano study.
+- Use `related` for links to other project IDs. The build compares the section order, media, preview selection and chapter times across languages and limits each note to three illustrations. Side-by-side photos count individually. A poster and its video count as one.
+
+## Figure notes
 
 - Sharpa Wave. The institute entry pairs a real test rig with a synthetic glove mapping in simulation. The MANUS response curves come from one recorded motion, analyzed on a 13 ms grid.
 - Piano. The first clip compares two simulated three-key presses with a synchronized contact map. The second clip and `content/keystrokes.json` come from a separate fixed-wrist sweep, one press per condition.
 - Tactile support. The delay clip shows five separate simulated presses. The paired video excerpts are scenes 02 and 03 of W01 Load Reflex v61, frames 224 through 670 at 25 fps. The reflex is rule-based. These are individual trials, including one failure despite reduced tilt.
 - SVSDF. The boxes show discrete GO2 poses. The blue sweep uses two slow-motion excerpts of a simulated turn. The orientation chart compares initial and first-pass discrete poses for three separate test scenes. None of these measures leg contact or tracking performance.
-- Rokid. The competition clip is a three-device garment review in the AIUI preview with simulated gestures, replayed recognition and manual measurements. The separate Agentcraft sketch in `src/views.svg` illustrates the idea, not implementation footage.
+- Rokid. The competition clip is a three-device garment review in the AIUI preview with simulated gestures, replayed recognition and manual measurements.
+- Agentcraft. The team’s 2025 Rokid entry shows a spoken request to arrange six models in a hexagon and the resulting 3D view. The silent edit cuts from 321–325 seconds to 349–354.5 seconds of the original. It omits processing time. The separate diagram illustrates the image-to-3D workflow.
+- ATEC. Team ATEpi’s Task D S4 training replay from June 27, 2026 shows attempts to mount a box. The two-policy method comes from the Track 2 submission. Official scores are separate from this training run.
 - Active vision. The nut sequence shows offline Qwen and GroundingDINO analysis at 2 Hz. The annotated coin setup and the two-camera demonstration illustrate the task independently of the model output.
 - Evo-RL. [Ye et al., Evo-RL, arXiv:2610.13345v4](https://arxiv.org/html/2610.13345v4), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Figure 4A was cropped to the bolt insertion row, Figure 1 was resized and both were converted to WebP. The chart uses first-round attempt success rates from Figure 6a.
-- Plasma. [Directional correlations and temperature dynamics](https://github.com/thematteroftime/agentic-md-for-dummies/tree/fb1d02c2bf17a3fef322b2c1f2c2480e633ac029/docs/images) are independent simulations. The index shows a detail of panel ER4L from Figure 15.
+- Plasma. [Directional correlations and temperature dynamics](https://github.com/thematteroftime/agentic-md-for-dummies/tree/fb1d02c2bf17a3fef322b2c1f2c2480e633ac029/docs/images) are independent simulations. The thesis defense recording on slide 12 shows two simultaneous OVITO views of 1,000 particles. The excerpt covers 7.7–17.5 seconds at original speed. The ER4L crop links to the full six-panel Figure 15. The clip and the plot illustrate the phenomenon without assuming an identical run.
 - Flux Hackathon S2. The opening photo is credited to the [Nanjing University alumni report](https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm) and illustrates the event. The AI Hackathon Tour photos are from a separate event at Shanghai Jiao Tong University.

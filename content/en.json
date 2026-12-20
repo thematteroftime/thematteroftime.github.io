@@ -7,8 +7,8 @@
     "languageLabel": "中文",
     "languageAria": "Switch to Chinese",
     "home": "Home",
-    "research": "Research",
-    "work": "Projects",
+    "research": "Current work",
+    "work": "More projects",
     "path": "Experience",
     "contact": "Contact",
     "theme": "Toggle dark mode",
@@ -30,7 +30,7 @@
     "fieldnotesIntro": "I play classical piano and team up with friends from different fields at hackathons.",
     "openVideo": "Open video",
     "otherName": "张杰栋",
-    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand plays the piano. Most of my work is in simulation, comparing keystrokes and exploring how reinforcement learning can use touch. I’m also reproducing the SVSDF motion planner and building an inspection tool for a Rokid competition.",
+    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand plays the piano. I compare fingertip and finger pad strikes in simulation and explore how touch could help a hand learn to avoid neighboring keys. I’m also reproducing the SVSDF motion planner and developing a garment inspection tool for a Rokid competition.",
     "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -66,55 +66,81 @@
       "year": "2026.12 – Present",
       "role": "Piano · Contact simulation",
       "name": "How can a robotic hand play just one key?",
-      "summary": "I pressed the middle key once with the finger pad and once with the tip in simulation. Both presses bottomed out the key. Using the tip also moved its neighbour by 3.44 mm.",
-      "body": "In simulation I placed three piano keys side by side and asked the hand to press the middle one. I tried a flat finger pad, then a curled fingertip. The middle key traveled 10 mm in both trials. In the second, the left key also moved 3.44 mm.\n\nThe heat map shows where the simulated index finger pad bears load. The contact patch shifts as the finger curls. I want to check whether measurements from a physical tactile sensor could reveal a change like this before a neighboring key moves.\n\nIn a separate experiment I fixed the wrist and shortened the press command from 200 ms to 80 ms. The fingertip produced a larger peak force, yet the key traveled less. I saw the same pattern with the pad.\n\nI’m studying how to train a piano policy with reinforcement learning. I want to reward pressing and releasing on time while limiting force on neighboring keys. Starting from identical hand poses, I plan to compare policies with and without touch by counting unintended presses and measuring timing errors.",
-      "video": "assets/video/piano-three-keys.mp4",
-      "poster": "assets/piano-three-keys.webp",
-      "caption": "The heat map shows simulated contact force. Brighter areas carry more load.",
+      "summary": "I asked a simulated hand to press the middle key. The key on the left stayed still when the finger pad pressed down. With the fingertip, it sank 3.44 mm.",
       "tags": [
         "Piano",
         "Tactile feedback",
         "Reinforcement learning"
       ],
-      "chapters": [
-        [
-          0,
-          "Finger pad",
-          "Middle 10.00 mm   ·   Left 0.00 mm"
-        ],
-        [
-          7,
-          "Fingertip",
-          "Middle 10.00 mm   ·   Left 3.44 mm"
-        ]
+      "related": [
+        "tactile"
       ],
-      "secondTitle": "Does a faster press move the key farther?",
-      "thirdTitle": "Learning to control a keystroke",
-      "extraStudy": {
-        "video": "assets/video/piano-contact.mp4",
-        "poster": "assets/piano-contact.webp",
-        "caption": "Fixed wrist and a 120 ms command. The tip is on the left and the pad on the right. Blue marks key travel."
-      },
-      "related": "tactile",
-      "depthLabel": "Peak travel",
-      "observation": "Compare the two presses. Watch where the bright patch moves as the finger curls."
+      "sections": [
+        {
+          "text": "I set up three piano keys in simulation and had the index finger press the middle one, first with the pad and then with the fingertip curled under. Both presses moved the middle key 10 mm. Only the second moved the key on the left.",
+          "figure": {
+            "video": "assets/video/piano-three-keys.mp4",
+            "caption": "The heat map shows simulated contact force. Brighter areas carry more load.",
+            "brief": "The heat map shows simulated contact force. Compare where the bright patch falls in each press.",
+            "steps": [
+              [
+                0,
+                "Finger pad",
+                "Middle 10.00 mm   ·   Left 0.00 mm"
+              ],
+              [
+                7,
+                "Fingertip",
+                "Middle 10.00 mm   ·   Left 3.44 mm"
+              ]
+            ],
+            "readout": "Peak travel"
+          }
+        },
+        {
+          "text": "As the finger curled, the brightest patch on the heat map shifted. I want to test whether a physical tactile sensor could detect that shift before the neighboring key starts to move."
+        },
+        {
+          "text": "In a separate experiment I fixed the wrist and shortened the press command from 200 ms to 80 ms. The fingertip produced a larger peak force, yet the key traveled less. I saw the same pattern with the pad.",
+          "heading": "Does a faster press move the key farther?",
+          "figure": {
+            "video": "assets/video/piano-contact.mp4",
+            "caption": "Fixed wrist and a 120 ms command. The tip is on the left and the pad on the right. Blue marks key travel."
+          }
+        },
+        {
+          "figure": {
+            "plot": "keystrokes"
+          }
+        },
+        {
+          "text": "I’m studying how to train a piano policy with reinforcement learning. I want to reward pressing and releasing on time while limiting force on neighboring keys. Starting from identical hand poses, I plan to compare policies with and without touch by counting unintended presses and measuring timing errors.",
+          "heading": "Learning to control a keystroke"
+        }
+      ]
     },
     {
       "id": "tactile",
       "year": "2026.12 – Present",
       "role": "Tactile feedback · Simulation",
       "name": "Can touch help a robotic hand regain its balance?",
-      "summary": "I supported a simulated hand on its fingertips and dropped the plates beneath it. Both hands start in the same pose. Only the one on the right adjusts its joints in response to the load on each finger.",
-      "body": "How soon can the controller tell that a finger has lost support? I started by fixing the wrist in simulation and pressing one finger at a time. Each command lasted 40 ms. With a 20 ms delay, at least half of the press had elapsed by the time the first change in force reached the controller.",
-      "poster": "assets/finger-delay.webp",
-      "video": "assets/video/finger-delay.mp4",
-      "caption": "Five independent simulated presses in slow motion. Green shows contact force and gold dots show readings received by the controller.",
+      "summary": "I dropped the supports under the index and middle fingers in two simulations. Only the hand on the right adjusted its joints in response to touch. Its peak tilt was 2.8°, compared with 10.8° on the left.",
       "tags": [
         "Tactile feedback",
         "Balance control",
         "Dynamics simulation"
       ],
+      "related": [
+        "piano"
+      ],
       "sections": [
+        {
+          "text": "How soon can the controller tell that a finger has lost support? I started by fixing the wrist in simulation and pressing one finger at a time. Each command lasted 40 ms. With a 20 ms delay, at least half of the press had elapsed by the time the first change in force reached the controller.",
+          "figure": {
+            "video": "assets/video/finger-delay.mp4",
+            "caption": "Five independent simulated presses in slow motion. Green shows contact force and gold dots show readings received by the controller."
+          }
+        },
         {
           "text": "I sampled touch at 180 Hz and added 20 milliseconds of transmission delay. Plotting the two signals together shows how force can already be falling while the reading available to the controller is still rising."
         },
@@ -122,9 +148,9 @@
           "heading": "Can the other fingers take the load?",
           "text": "I dropped the plates under the index and middle fingers by 8.3 mm. Both simulated hands started in the same pose. The one on the left relied on its initial preload. On the right, the controller also adjusted the joints in response to the load on each finger. Peak palm tilt fell from 10.8° to 2.8°.",
           "figure": {
-            "poster": "assets/reflex-pair.webp",
             "video": "assets/video/reflex-pair.mp4",
-            "jumps": [
+            "caption": "Two paired simulations in slow motion. Each trace shows palm tilt. The red dot marks the first time the housing touches the ground.",
+            "steps": [
               [
                 0,
                 "Index and middle"
@@ -133,8 +159,7 @@
                 9,
                 "Little finger"
               ]
-            ],
-            "caption": "Two paired simulations in slow motion. Each trace shows palm tilt. The red dot marks the first time the housing touches the ground."
+            ]
           },
           "preview": true
         },
@@ -149,23 +174,25 @@
       "year": "2026.08 – Present",
       "role": "Motion planning · SE(3) · In progress",
       "name": "SVSDF · How much room does a turn take?",
-      "body": "I started by reproducing the planar planner from Zhejiang University’s FAST Lab in a quadruped simulation. Moving to SE(3) brought height, pitch and roll into the problem. The body needs to duck under a beam and still have room to straighten up after the turn.",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds.",
-      "poster": "assets/quadruped-turn.webp",
-      "video": "assets/video/quadruped-turn.mp4",
-      "summary": "A path can clear a post while the shoulder clips it. I track the position and orientation of the quadruped’s body to see the space it sweeps out as it turns.",
+      "summary": "A quadruped’s centerline may clear a post while its shoulder clips it. I trace the volume the body sweeps through a turn to see where it needs more room.",
       "sections": [
+        {
+          "text": "I first reproduced planar motion planning for a simulated GO2 using FAST Lab’s SVSDF method. I then added body height, pitch and roll. The robot needs to duck under a low beam and leave room to straighten up after clearing a post.",
+          "figure": {
+            "video": "assets/video/quadruped-turn.mp4",
+            "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds."
+          }
+        },
         {
           "heading": "Between the sampled poses",
           "text": "A corner of the body can graze a wall between two purple boxes. I trace the volume swept by the body along the trajectory and use its signed distance field to check clearance and refine the motion.",
           "figure": {
             "video": "assets/video/swept-turn.mp4",
-            "poster": "assets/swept-turn.webp",
             "caption": "Two slow-motion excerpts from a simulated turn. The blue volume shows the space swept by the body, especially on the outside of the bend."
           },
           "preview": true
@@ -179,7 +206,7 @@
           }
         },
         {
-          "text": "I can replay individual refinements from saved inputs. I’m still tracing why a fresh search from the endpoints does not reproduce the earlier routes end to end. The GO2 footage shows body geometry from an earlier experiment. Foot contact, gait stability and hardware tracking need separate tests."
+          "text": "I can replay saved trajectories to inspect individual adjustments. I’m tracing why a fresh search sometimes returns a different route. These checks cover body clearance. Foot contact, gait stability and tracking on hardware still need separate tests."
         }
       ]
     },
@@ -188,12 +215,37 @@
       "role": "Rokid competition · In progress",
       "year": "Dec 2026 – present",
       "name": "Rokid · A three-device inspection tool",
-      "summary": "An inspector may still be holding a tape measure when it’s time to log a result. I split the task across a ring for input, glasses for prompts and a monitor for comparing measurements.",
-      "body": "Did the alteration put the front pocket in the right place? I placed the original and revised samples side by side. The pocket-to-hem distance went from 132 to 128 mm. That is 4 mm closer to the target but still 3 mm above the 125 mm limit.",
-      "poster": "assets/rokid-review.webp",
-      "video": "assets/video/rokid-review.mp4",
-      "caption": "AIUI preview with simulated ring gestures, synthetic garment images, replayed recognition results and a manually entered measurement.",
+      "summary": "How do you check a previous measurement with both hands on a tape measure? In my prototype, a ring selects the record, glasses show what to measure and a monitor displays both samples.",
+      "tags": [
+        "Garment inspection",
+        "Multi-device interaction"
+      ],
+      "related": [
+        "agentcraft"
+      ],
       "sections": [
+        {
+          "text": "Did the alteration put the front pocket in the right place? I placed the original and revised samples side by side. The pocket-to-hem distance went from 132 to 128 mm. That is 4 mm closer to the target but still 3 mm above the 125 mm limit.",
+          "figure": {
+            "video": "assets/video/rokid-review.mp4",
+            "caption": "AIUI preview with simulated ring gestures, synthetic garment images, replayed recognition results and a manually entered measurement.",
+            "brief": "AIUI prototype with simulated ring gestures and manually entered measurements.",
+            "steps": [
+              [
+                0,
+                "Measure"
+              ],
+              [
+                9.8,
+                "Confirm"
+              ],
+              [
+                13.2,
+                "Archive"
+              ]
+            ]
+          }
+        },
         {
           "heading": "What belongs in the wearer’s view?",
           "text": "I kept just the garment and the pending action on the glasses. The inspector uses the ring to select a record, compares the images and enters the measurement on the monitor, then taps to confirm. The saved record keeps the images, measurement and review together."
@@ -201,42 +253,42 @@
         {
           "text": "The flow runs in the Rokid AIUI preview. I still need to test it with a physical ring and glasses."
         }
-      ],
-      "tags": [
-        "Garment inspection",
-        "Multi-device interaction"
-      ],
-      "jumps": [
-        [
-          0,
-          "Measure"
-        ],
-        [
-          9.8,
-          "Confirm"
-        ],
-        [
-          13.2,
-          "Archive"
-        ]
       ]
     },
     {
       "id": "active-vision",
       "year": "2026",
       "role": "PAIRS · Phase complete",
-      "name": "Active vision · From the workbench to the nut",
-      "body": "Placing a nut over a bolt starts with finding both parts and ends with aligning a small opening. Shrinking the whole image can blur the rim and the threads together. I kept both views, preserving detail in selected regions and reducing it elsewhere.",
+      "name": "Active vision · Where should the arm look?",
       "tags": [
         "Dual-camera demonstrations",
         "Object detection",
         "Region selection"
       ],
-      "caption": "Offline processing of recorded hardware footage. External view on the left, wrist view on the right. Detections above, selected detail below.",
-      "poster": "assets/nut-focus.webp",
-      "video": "assets/video/nut-focus.mp4",
       "summary": "The wrist camera sees the opening of the nut. The external view keeps the bolt in sight. I checked which details the model retained during pickup, alignment and withdrawal.",
       "sections": [
+        {
+          "text": "To fit a nut onto a stud, the arm first has to locate both parts and then align the hole with the stud. Shrinking the entire image blurs the rim and the threads. I kept both camera views intact and reduced resolution only outside selected regions.",
+          "figure": {
+            "video": "assets/video/nut-focus.mp4",
+            "caption": "Offline processing of recorded hardware footage. External view on the left, wrist view on the right. Detections above, selected detail below.",
+            "brief": "Two camera views with regions selected offline.",
+            "steps": [
+              [
+                0,
+                "Locate"
+              ],
+              [
+                12.3,
+                "Align"
+              ],
+              [
+                22.5,
+                "Withdraw"
+              ]
+            ]
+          }
+        },
         {
           "heading": "Choosing what stays sharp",
           "text": "Every half second, I used Qwen to infer the task stage and GroundingDINO to locate the gripper, nut and bolt in both views. I added a margin to each box and kept the space between interacting parts sharp. That let me check whether the gap needed for alignment had survived."
@@ -255,7 +307,6 @@
         {
           "text": "I pause the two recordings at the same instant to decide when to switch views. Above the piggy bank, the external view shows where the arm has stopped. The wrist view makes it easier to judge alignment.",
           "figure": {
-            "poster": "assets/coin-alignment.webp",
             "video": "assets/video/coin-alignment.mp4",
             "caption": "Synchronized footage from one coin demonstration. The external camera is on the left and the wrist camera on the right."
           }
@@ -263,20 +314,6 @@
         {
           "text": "I collected and cleaned the demonstrations, fine-tuned the model and helped test it in simulation and on hardware. This phase of the project is complete."
         }
-      ],
-      "jumps": [
-        [
-          0,
-          "Locate"
-        ],
-        [
-          12.3,
-          "Align"
-        ],
-        [
-          22.5,
-          "Withdraw"
-        ]
       ]
     },
     {
@@ -284,8 +321,7 @@
       "year": "2026",
       "role": "MinT · Real-world RL",
       "name": "Evo-RL · Learning from corrections",
-      "summary": "A robot can fumble several times before it inserts a bolt. We train the next policy on human corrections and on selected parts of successful trials.",
-      "body": "Which parts of a successful trial are worth repeating? At the MinT Lab at Shanghai Jiao Tong University, we studied this question on a two-arm PiperX setup. One arm holds a sleeve while the other picks up a bolt, aligns it and inserts it. A successful run can still include several missed attempts.",
+      "summary": "Even a successful assembly can include several missed attempts. Our team selected useful actions from human corrections and autonomous trials for further training. I illustrated the method and plotted the results.",
       "tags": [
         "PiperX",
         "SO-101",
@@ -293,13 +329,18 @@
       ],
       "paper": "arxiv.org/abs/2610.13345",
       "link": "github.com/MINT-SJTU/Evo-RL",
-      "image": "assets/piperx-bolt-insertion.webp",
-      "caption": "The two arms pick up the bolt and sleeve, align them, seat the bolt and place the assembly in a box.",
-      "credit": {
-        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "label": "Ye et al., Evo-RL · Fig. 4A, cropped and converted · CC BY-NC-SA 4.0"
-      },
       "sections": [
+        {
+          "text": "At the MinT Lab at Shanghai Jiao Tong University, we studied a two-arm assembly task on PiperX. One arm holds a sleeve while the other picks up a bolt and inserts it. Once the bolt is in, which parts of that attempt should the robot practice again?",
+          "figure": {
+            "image": "assets/piperx-bolt-insertion.webp",
+            "caption": "The two arms pick up the bolt and sleeve, align them, seat the bolt and place the assembly in a box.",
+            "credit": {
+              "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+              "label": "Ye et al., Evo-RL · Fig. 4A, cropped and converted · CC BY-NC-SA 4.0"
+            }
+          }
+        },
         {
           "heading": "Which actions are worth rehearsing?",
           "text": "Evo-RL keeps the original demonstrations. When a person takes over and helps the robot finish a task, we keep the segment they controlled. A value model also identifies actions in demonstrations and successful autonomous runs that did better than the policy would typically do from the same state. We sample these segments more often in the next round of training.",
@@ -327,46 +368,98 @@
     {
       "id": "atec",
       "year": "2026",
-      "role": "Team Lead · Reinforcement Learning",
-      "name": "ATEC 2026 · Team ATEpi",
-      "body": "I led ATEpi’s online competition team, reproduced HIMLoco and Extreme Parkour, and built our training pipeline for whole-body control. In our team’s tests, two-stage teacher–student distillation yielded 84% task success, and we recorded no falls in the runs that used observation history to estimate parameters.\n\nOur team scored 36/36 in obstacle traversal and placed 16th overall on the online L1 leaderboard, with 52 points in Track 2.",
+      "role": "Team ATEpi lead · Reinforcement learning",
+      "name": "ATEC 2026 · Using a box as a step",
       "tags": [
-        "Reinforcement Learning",
-        "Whole-Body Control",
-        "Sim2Real"
+        "Quadrupeds",
+        "Reinforcement learning",
+        "Perception distillation"
       ],
-      "summary": "I led training and evaluation for ATEpi. We scored full marks in obstacle traversal and placed 16th overall in the online L1 round.",
-      "score": [
-        "36",
-        "36"
+      "summary": "How can a quadruped scale a platform up to 1.2 m high? We trained it to push an 8 kg box into place and use it as a step. I led reinforcement learning and evaluation for our online entry.",
+      "sections": [
+        {
+          "text": "In Task D of ATEC Track 2, a quadruped has to use a box to cross a high platform. Pushing calls for a low stance, while climbing requires the robot to stand tall and lift its legs. We trained separate policies and switched from pushing to climbing once the box reached the wall.",
+          "figure": {
+            "video": "assets/video/atec-box.mp4",
+            "caption": "S4 training replay. The robot goes around the box at first. After a reset about four seconds in, it gets its front feet onto the box. The clip covers the attempts to mount the box.",
+            "brief": "S4 simulation · Two attempts to mount the box",
+            "steps": [
+              [
+                0,
+                "First approach"
+              ],
+              [
+                4.1,
+                "Reset"
+              ],
+              [
+                5.8,
+                "Front feet on"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "How high should the robot lift its feet?",
+          "text": "The simulator supplied a local height map during training. In the online evaluation, the robot had to infer those heights from its sensors. We trained a GRU to estimate the map from lidar and the robot’s own motion, then fed that estimate to the existing climbing policy."
+        },
+        {
+          "heading": "Online competition results",
+          "text": "I led Team ATEpi and designed the training and evaluation pipeline, including reproductions of HIMLoco and Extreme Parkour. We scored 36/36 in obstacle traversal and 52 points in Track 2, placing 16th overall in the online L1 round."
+        }
       ]
     },
     {
       "id": "agentic-md",
       "year": "2025.01 – 2026.06",
       "role": "Project Lead · Simulation Engine",
-      "name": "Simulating anisotropic complex plasmas",
-      "body": "If particles form chains along the ion flow, a neighbor at a given distance should be easier to find along the flow than across it. I built a simulation engine with Taichi and PyTorch and plotted the pair correlation functions for the two directions on the same axes.",
+      "name": "Anisotropy in complex plasmas",
       "tags": [
         "Taichi",
         "Molecular Dynamics",
         "AI4S"
       ],
-      "image": "assets/plasma-chains.webp",
-      "caption": "Start with ER4L in the lower left. Near 0.2 mm, the peak along the flow (blue) rises well above the transverse curve (orange). Simulation reproducing Ivlev et al. (2008).",
       "link": "github.com/thematteroftime/agentic-md-for-dummies",
-      "summary": "Do particles line up along an ion flow? I built a molecular dynamics engine and compared particle distributions along and across the flow.",
+      "summary": "The same particles look scattered from above and line up in columns from the front. I used molecular dynamics to study how chains form along the ion flow.",
       "sections": [
         {
-          "heading": "Do both particle species reach the same temperature?",
-          "text": "In a separate test of the engine, I simulated two particle species with nonreciprocal interactions. Both heated up, but their temperature ratio settled near 2.86. Plotting the ratio alongside the heating curves shows how far apart the two temperatures remain.",
+          "text": "Watch the view on the right. Within seconds, the regular grid gives way to vertical chains. From above, on the left, the same 1,000 particles look scattered. They tend to line up along the ion flow. This difference between directions is called anisotropy.",
+          "figure": {
+            "video": "assets/video/plasma-order.mp4",
+            "caption": "Molecular dynamics simulation from my thesis defense. The overhead view on the left and the front view on the right show the same particles at the same instant.",
+            "brief": "Same instant · Top view at left, front view at right",
+            "steps": [
+              [
+                0,
+                "Initial grid"
+              ],
+              [
+                2.4,
+                "Rearrangement"
+              ],
+              [
+                6,
+                "Chains form"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "How can we measure the difference?",
+          "text": "I built a molecular dynamics engine in Taichi and PyTorch for my undergraduate thesis and a national undergraduate research project. To reproduce a 2008 study by Ivlev and colleagues, I counted neighbors along and across the ion flow. Comparing the two directions at the same distance tells us where a neighbor is more likely to appear.",
+          "figure": {
+            "image": "assets/preview/plasma-chains.webp",
+            "original": "assets/plasma-chains.webp",
+            "caption": "In the ER4L run, the blue curve along the flow peaks near 0.2 mm. The orange curve across the flow is close to zero there. Open the plot to compare all six runs."
+          }
+        },
+        {
+          "heading": "Do the two species reach the same temperature?",
+          "text": "I used a separate simulation to check the engine against another prediction. When two particle species exerted unequal forces on each other, both heated up. Dividing one temperature by the other revealed that their ratio settled near 2.86.",
           "figure": {
             "image": "assets/plasma-simulation.webp",
             "caption": "A reproduction of the two-temperature dynamics reported by Ivlev et al. (2015). The panels show the temperatures, their logarithmic slopes approaching 2/3, and the temperature ratio."
           }
-        },
-        {
-          "text": "I used this engine for my undergraduate thesis and a national undergraduate innovation project. It also supported data processing related to the International Space Station."
         }
       ]
     },
@@ -374,22 +467,48 @@
       "id": "agentcraft",
       "year": "2025.07 – 2026.01",
       "role": "Team Lead · Design & Implementation",
-      "name": "Agentcraft prototypes for smart glasses",
-      "body": "We built two prototypes so that someone wearing smart glasses could look at an object in a flat image from another angle. I led the design and implementation, combining Tripo3D and 3D Gaussian splatting with tools from WorldGen and World Labs.",
+      "name": "Agentcraft · Arranging 3D models by voice",
       "tags": [
         "3DGS",
         "AR",
         "Product Prototyping"
       ],
-      "summary": "My team and I built two prototypes that turned 2D content into 3D for AI glasses.",
-      "plot": "views",
-      "labels": [
-        "2D image",
-        "3D model",
-        "AR view"
+      "summary": "“Arrange the six models in a hexagon.” The glasses pick up the request and the objects move into place. You can rotate the scene to inspect the result.",
+      "related": [
+        "rokid-review"
       ],
-      "caption": "Concept diagram of the prototype. A single image becomes a 3D scene the viewer can inspect from different angles.",
       "sections": [
+        {
+          "text": "My teammates and I built two smart glasses prototypes. We wanted to see if we could arrange several objects in a 3D scene with one spoken request. In the demo, we name the shape and the system works out a position for each of the six models.",
+          "figure": {
+            "video": "assets/video/agentcraft-scene.mp4",
+            "caption": "Excerpt from our Rokid Spatial Joy 2025 entry. The glasses display the transcribed command, then the 3D viewer shows the arrangement. The wait between the two views is omitted.",
+            "brief": "Competition demo · A voice command and its result",
+            "steps": [
+              [
+                0,
+                "Voice command"
+              ],
+              [
+                4,
+                "Rotate the view"
+              ]
+            ]
+          }
+        },
+        {
+          "heading": "Where did the models come from?",
+          "text": "I led the design and implementation. We also explored generating 3D content from flat images using Tripo3D and 3D Gaussian Splatting, and integrated the WorldGen and World Labs APIs.",
+          "figure": {
+            "plot": "views",
+            "labels": [
+              "2D image",
+              "3D model",
+              "AR view"
+            ],
+            "caption": "Concept diagram of the prototype. A single image becomes a 3D scene the viewer can inspect from different angles."
+          }
+        },
         {
           "text": "The project won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
           "figure": {
@@ -406,8 +525,10 @@
       "year": "2026.12 – Present",
       "org": "Shanghai Innovation Institute",
       "role": "Dexterous manipulation and touch",
-      "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.",
-      "related": "piano",
+      "related": [
+        "piano",
+        "tactile"
+      ],
       "points": [
         {
           "project": "piano",
@@ -426,6 +547,9 @@
         }
       ],
       "sections": [
+        {
+          "text": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time."
+        },
         {
           "heading": "Can I move just the index finger?",
           "text": "I started with a synthetic glove motion to check how 25 hand landmarks map to 22 joint targets on the robotic hand. Extending only the index finger from a fist makes unintended motion in the other fingers easy to spot.",
@@ -462,8 +586,9 @@
       "year": "2026.08 – Present",
       "org": "HKUST (Guangzhou) · PAIRS Lab",
       "role": "Research intern · Part-time, remote",
-      "body": "At PAIRS, I work remotely as a part-time research intern. For our active vision project, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target.\n\nI collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded.",
-      "related": "active-vision",
+      "related": [
+        "active-vision"
+      ],
       "points": [
         {
           "project": "active-vision",
@@ -475,6 +600,14 @@
           "label": "Model training",
           "text": "I fine-tuned Qwen and trained and tested π₀ and π₀.₅ on a Piper arm."
         }
+      ],
+      "sections": [
+        {
+          "text": "At PAIRS, I work remotely as a part-time research intern. For our active vision project, I synchronized the wrist and external camera streams to study what each view revealed when the gripper obscured the target."
+        },
+        {
+          "text": "I collected and cleaned demonstrations, fine-tuned Qwen-4B for data generation, and trained and tested π₀ and π₀.₅ on a Piper arm. I also worked on figures and writing. This phase of the active vision study has concluded."
+        }
       ]
     },
     {
@@ -482,8 +615,9 @@
       "year": "2026.07 – Present",
       "org": "Shanghai Jiao Tong University · MinT Lab",
       "role": "Robotics research intern · Full-time, on site",
-      "body": "My main project at MinT is Evo-RL. We study how human corrections and the robot’s own experience can improve manipulation policies. I prepared all the figures and helped write and review the manuscript, which we submitted to ICRA 2027.\n\nI helped calibrate a seven-axis SO101, collected demonstrations on Piper, and trained and tested policies on the robot. I also adapted starVLA to several benchmarks and helped integrate OpenArm with a Jetson Orin.\n\nFor Learn the Task, Not the Schedule, which studies spurious coupling in bimanual data, I surveyed bimanual demonstration datasets and traced the scheduling coverage figures back to their sources. That paper was submitted to ICLR 2027.",
-      "related": "evo-rl",
+      "related": [
+        "evo-rl"
+      ],
       "points": [
         {
           "project": "evo-rl",
@@ -500,6 +634,48 @@
           "label": "Bimanual demonstrations",
           "text": "I surveyed datasets and checked their coverage of different action schedules."
         }
+      ],
+      "sections": [
+        {
+          "text": "My main project at MinT is Evo-RL. We study how human corrections and the robot’s own experience can improve manipulation policies. I prepared all the figures and helped write and review the manuscript, which we submitted to ICRA 2027."
+        },
+        {
+          "text": "I helped calibrate a seven-axis SO101, collected demonstrations on Piper, and trained and tested policies on the robot. I also adapted starVLA to several benchmarks and helped integrate OpenArm with a Jetson Orin."
+        },
+        {
+          "text": "For Learn the Task, Not the Schedule, which studies spurious coupling in bimanual data, I surveyed bimanual demonstration datasets and traced the scheduling coverage figures back to their sources. That paper was submitted to ICLR 2027."
+        }
+      ]
+    },
+    {
+      "id": "fluxverse",
+      "year": "2025.10 – Present",
+      "org": "Fluxverse · Nanjing Hackathon S2",
+      "role": "Sponsorship Coordination · Community Operations",
+      "points": [
+        {
+          "project": null,
+          "label": "Sponsorship",
+          "text": "I worked with sponsors to secure resources for the hackathon."
+        },
+        {
+          "project": null,
+          "label": "Community",
+          "text": "I helped organise events for a community of over 500 makers."
+        }
+      ],
+      "sections": [
+        {
+          "text": "At Flux Hackathon S2 in Nanjing’s Jianye District, participants had 48 hours to form teams, build prototypes and demonstrate them. I contacted sponsors during the preparations and matched the teams’ needs with the resources our partners could offer. I also help run a community of over 500 makers.",
+          "figure": {
+            "image": "assets/flux-s2.webp",
+            "caption": "Opening of Flux Hackathon S2, May 2026. Photo from the Nanjing University New Technology Alumni Association Maker Club.",
+            "credit": {
+              "url": "https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm",
+              "label": "Nanjing University alumni report"
+            }
+          }
+        }
       ]
     },
     {
@@ -507,9 +683,6 @@
       "year": "2025.09 – Present",
       "org": "Rokid",
       "role": "Campus Ambassador",
-      "body": "As a Rokid campus ambassador, I work with student groups to organize AR sessions and coordinate XR projects. At S-Startup, Google DevFest and AdventureX, I asked developers and users when they wore smart glasses and what they found awkward about using them.",
-      "image": "assets/rokid-ambassador.webp",
-      "caption": "Rokid campus ambassador appointment for the term starting in September 2025.",
       "tags": [
         "AR",
         "XR",
@@ -526,32 +699,20 @@
           "label": "Developer outreach",
           "text": "I connect campus XR projects with developers and gather feedback at events."
         }
-      ]
-    },
-    {
-      "id": "fluxverse",
-      "year": "2025.10 – Present",
-      "org": "Fluxverse · Nanjing Hackathon S2",
-      "role": "Sponsorship Coordination · Community Operations",
-      "body": "At Flux Hackathon S2 in Nanjing’s Jianye District, participants had 48 hours to form teams, build prototypes and demonstrate them. I contacted sponsors during the preparations and matched the teams’ needs with the resources our partners could offer. I also help run a community of over 500 makers.",
-      "points": [
-        {
-          "project": null,
-          "label": "Sponsorship",
-          "text": "I worked with sponsors to secure resources for the hackathon."
-        },
-        {
-          "project": null,
-          "label": "Community",
-          "text": "I helped organise events for a community of over 500 makers."
-        }
       ],
-      "image": "assets/flux-s2.webp",
-      "caption": "Opening of Flux Hackathon S2, May 2026. Photo from the Nanjing University New Technology Alumni Association Maker Club.",
-      "credit": {
-        "url": "https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm",
-        "label": "Nanjing University alumni report"
-      }
+      "related": [
+        "agentcraft",
+        "rokid-review"
+      ],
+      "sections": [
+        {
+          "text": "As a Rokid campus ambassador, I work with student groups to organize AR sessions and coordinate XR projects. At S-Startup, Google DevFest and AdventureX, I asked developers and users when they wore smart glasses and what they found awkward about using them.",
+          "figure": {
+            "image": "assets/rokid-ambassador.webp",
+            "caption": "Rokid campus ambassador appointment for the term starting in September 2025."
+          }
+        }
+      ]
     }
   ],
   "education": [
@@ -580,12 +741,19 @@
       "text": "Selected for the Shenzhen InnoX Academy Seed Program"
     },
     {
+      "date": "2026.07",
+      "text": "ATEC 2026 · 16th overall in online L1, full marks in obstacle traversal",
+      "project": "atec"
+    },
+    {
       "date": "2026.06",
-      "text": "Completed a national undergraduate innovation project as project lead"
+      "text": "Completed a national undergraduate innovation project as project lead",
+      "project": "agentic-md"
     },
     {
       "date": "2026.01",
-      "text": "Technical Innovation Award, Rokid Spatial Joy 2025"
+      "text": "Technical Innovation Award, Rokid Spatial Joy 2025",
+      "project": "agentcraft"
     },
     {
       "date": "2024.12",

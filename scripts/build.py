@@ -18,8 +18,26 @@ orbit = (ROOT / 'src/orbit.svg').read_text()
 (ROOT / 'assets/waves.svg').write_text(margin())
 languages = {code: json.loads((ROOT/f'content/{code}.json').read_text()) for code in ('en','zh')}
 assert languages['en']['research'] == languages['zh']['research']
+
+def structure(item):
+    # Translation should preserve the order, media, poster selection and cut points.
+    sections = item['sections']
+    assert sum(bool(s.get('preview')) for s in sections) <= 1, item['id']
+    count = 0
+    outline = []
+    for section in sections:
+        figure = section.get('figure', {})
+        if figure:
+            count += len(figure.get('photos', [figure]))
+        outline.append((bool(section.get('heading')), bool(section.get('preview')),
+                        [figure.get(k) for k in ('video','image','plot')],
+                        [photo['image'] for photo in figure.get('photos', [])],
+                        [t[0] for t in figure.get('steps', [])]))
+    assert count <= 3, item['id']
+    return item['id'], outline
+
 for key in ('projects','experience'):
-    assert [p['id'] for p in languages['en'][key]] == [p['id'] for p in languages['zh'][key]], key
+    assert list(map(structure,languages['en'][key])) == list(map(structure,languages['zh'][key])), key
 
 @lru_cache(None)
 def fingerprint(path):
@@ -48,18 +66,19 @@ arrow = icon('M5 19 19 5M6 5H19V18','arrow')
 mail = icon('M2 5h20v14H2ZM2 6l10 8L22 6')
 github = '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M9 21.7v-3a3 3 0 0 1 .9-2.1c-4-.5-6.6-2-6.6-6.2 0-1.4.5-2.9 1.7-4.1a5 5 0 0 1 .2-4.1c1.8 0 3.7 1.4 4.3 1.7a14 14 0 0 1 5 0c.7-.4 2.5-1.7 4.3-1.7.5 1.1.7 2.6.2 4.1a6 6 0 0 1 1.7 4.1c0 4.2-2.7 5.7-6.6 6.2.7.5.9 1.3.9 2.1v3M9 20c-4 1-4.6-2.6-6.3-2.8"/></svg>'
 
-def img(path, alt, *, full=False):
-    assert (ROOT/path).is_file(), path
-    if not full:
-        path = preview(path)
-    # Reserve space for the WebP plates so late loads do not displace a bookmark.
+@lru_cache(None)
+def dimensions(path):
+    # All site posters use lossy WebP. The native aspect ratio also reserves video space.
     with (ROOT/path).open('rb') as stream:
         header=stream.read(30)
-    dims=''
     if header[12:16]==b'VP8 ':
         w,height=struct.unpack('<HH',header[26:30])
-        dims=f'width="{w & 16383}" height="{height & 16383}"'
-    return f'<img src="{h(path)}" alt="{h(alt)}" loading="lazy" {dims} decoding="async">'
+        return f'width="{w & 16383}" height="{height & 16383}"'
+    return ''
+
+def img(path, alt, *, full=False):
+    path = path if full else preview(path)
+    return f'<img src="{h(path)}" alt="{h(alt)}" loading="lazy" {dimensions(path)} decoding="async">'
 
 def external(url, text, symbol=''):
     return f'<a href="{h(url)}" target="_blank" rel="noopener">{symbol}{h(text)}{arrow}</a>'
@@ -74,8 +93,8 @@ def build(code, dest):
         return f'<div class="section-title"><span class="num">{num:02d}</span><h2>{h(u[key])}</h2>{gloss}</div>'
 
     def preview_panel(item):
-        # Reuse the most informative figure from the article on the index.
-        return next((s['figure'] for s in item.get('sections', []) if s.get('preview')), item)
+        figures = [s for s in item['sections'] if s.get('figure')]
+        return next((s['figure'] for s in figures if s.get('preview')), figures[0]['figure'])
 
     def research(item):
         ident=item['id']
@@ -109,58 +128,65 @@ def build(code, dest):
         caption = f'<figcaption>{h(item["caption"])}</figcaption>' if in_article else ''
         return f'<figure class="insertion"><div class="rates"><span>{h(item["plotLabel"])}</span>{rows}</div>{caption}</figure>'
 
+    def stops(item):
+        buttons = []
+        for at, label, *result in item['steps']:
+            minutes, seconds = int(at // 60), at % 60
+            stamp = f'{minutes}:{seconds:02d}' if isinstance(at, int) else f'{minutes}:{seconds:04.1f}'
+            reading = f' data-result="{h(result[0])}"' if result else ''
+            buttons.append(f'<button type="button" data-time="{at}"{reading} aria-pressed="{str(at==0).lower()}"><i>{stamp}</i> {h(label)}</button>')
+        bar = f'<div class="stops jumps" role="group" aria-label="{h(u["stageLabel"])}">{"".join(buttons)}</div>'
+        if item.get('readout'):
+            bar += f'<div class="sample travel"><span>{h(item["readout"])}</span><output>{h(item["steps"][0][2])}</output></div>'
+        return bar
+
     def media(item, *, in_article=False, thumbnail=False):
-        if item.get('plot')=='insertion':
+        plot = item.get('plot')
+        if plot == 'keystrokes':
+            return strokes()
+        if plot == 'insertion':
             return insertion_plot(item, in_article)
-        caption = h(item['caption'])
-        if item.get('plot') == 'views':
-            sketch = (ROOT/'src/views.svg').read_text()
-            labels = ''.join(f'<span>{h(t)}</span>' for t in item['labels'])
-            note = f'<figcaption>{caption}</figcaption>' if in_article else ''
-            return f'<figure class="views"><div>{sketch}<div>{labels}</div></div>{note}</figure>'
-        if 'photos' in item:
-            pictures=''.join(f'<a href="{h(x["image"])}" target="_blank" rel="noopener">{img(x["image"],x["alt"], full=in_article)}</a>' for x in item['photos'])
-            return f'<figure><div class="setup">{pictures}</div><figcaption>{caption}</figcaption></figure>'
-        if item.get('plot')=='poses':
+        caption = h(item['caption'] if in_article else item.get('brief', item['caption']))
+        if plot == 'poses':
             return pose_plot(caption)
         extra = ''
-        if 'video' in item:
+        if plot == 'views':
+            sketch = (ROOT/'src/views.svg').read_text()
+            labels = ''.join(f'<span>{h(t)}</span>' for t in item['labels'])
+            return f'<figure class="views"><div>{sketch}<div>{labels}</div></div><figcaption>{caption}</figcaption></figure>'
+        if 'photos' in item:
+            pictures=''.join(f'<a href="{h(x["image"])}" target="_blank" rel="noopener">{img(x["image"],x["alt"], full=in_article)}</a>' for x in item['photos'])
+            element=f'<div class="setup">{pictures}</div>'
+        elif 'video' in item:
             path = h(asset(item['video']))
-            poster = h(item['poster'] if in_article else preview(item['poster']))
-            assert all((ROOT/item[k]).is_file() for k in ('poster','video'))
+            poster = item.get('poster', 'assets/'+Path(item['video']).stem+'.webp')
+            cover = h(poster if in_article else preview(poster))
             compact = 'assets/video/compact/' + Path(item['video']).name
             src = f' src="{path}"'
             sources = ''
             if (ROOT/compact).is_file():
                 src = ''
                 sources = f'<source media="(max-width: 900px)" src="{asset(compact)}" type="video/mp4"><source src="{path}" type="video/mp4">'
-            element = f'''<div class="player"><video controls playsinline preload="none" data-poster="{poster}" aria-label="{caption}"{src}>{sources}</video>
-            <button type="button" class="play" aria-label="{h(u['play'])} {caption}"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>'''
+            element = f"""<div class="player"><video controls playsinline preload="none" data-poster="{cover}" {dimensions(poster)} aria-label="{caption}"{src}>{sources}</video>
+            <button type="button" class="play" aria-label="{h(u['play'])} {caption}"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>"""
+            if item.get('steps') and not thumbnail:
+                element += stops(item)
             extra = external(asset(item['video']), u['openVideo'])
-            if item.get('jumps') and not thumbnail:
-                buttons=''.join(f'<button type="button" data-time="{at}" aria-pressed="{str(at==0).lower()}"><i>0:{str(at).zfill(2) if isinstance(at,int) else format(at,"04.1f")}</i> {h(label)}</button>' for at,label in item['jumps'])
-                element=f'<div class="stops jumps" role="group" aria-label="{h(u["stageLabel"])}">{buttons}</div>'+element
-            if item.get('chapters'):
-                buttons=''.join(f'<button type="button" data-time="{s}" data-result="{h(peak)}" aria-pressed="{str(s==0).lower()}"><i>0:{s:02d}</i> {h(label)}</button>' for s,label,peak in item['chapters'])
-                element=f'''<div class="stops" role="group" aria-label="{u["stageLabel"]}">{buttons}</div>{element}
-                  <div class="sample travel"><span>{h(item['depthLabel'])}</span><output>{h(item['chapters'][0][2])}</output></div>
-                  <div class="decision">{h(item['observation'])}</div>'''
         else:
             if 'credit' in item:
                 extra = external(item['credit']['url'], item['credit']['label'])
-            element = f'<a href="{h(item["image"])}" target="_blank" rel="noopener">{img(item["image"],item["caption"],full=in_article)}</a>'
+            link = item.get('original',item['image'])
+            element = f'<a href="{h(link)}" target="_blank" rel="noopener">{img(item["image"],item["caption"],full=in_article)}</a>'
         return f'<figure>{element}<figcaption>{caption} {extra}</figcaption></figure>'
 
     def entry(item):
         ident = item['id']
         target = f'#/work/{ident}'
         panel = preview_panel(item)
-        if panel.get('video') or panel.get('plot'):
-            preview = media(panel, thumbnail=True)
-        elif 'image' in item:
-            preview = f'<a class="still" href="{target}" tabindex="-1" aria-hidden="true">{img(item["image"],"")}</a>'
+        if 'image' in panel:
+            preview = f'<a class="still" href="{target}" tabindex="-1" aria-hidden="true">{img(panel["image"],"")}</a>'
         else:
-            preview = f'<div class="score" aria-hidden="true">{h(item["score"][0])}<span> / {h(item["score"][1])}</span></div>'
+            preview = media(panel, thumbnail=True)
         return f"""<article class="project {ident}" id="entry-{ident}">
           <div class="project-meta"><span class="date">{h(item['year'])}</span><span>{h(item['role'])}</span></div>
           <div class="project-text"><h3><a href="{target}">{h(item['name'])}{arrow}</a></h3>
@@ -192,6 +218,12 @@ def build(code, dest):
             note=f'<p>{h(item["note"])}</p>'
         return f'<div class="school"><span class="date">{h(item["year"])}</span><h4>{h(item["school"])}</h4><p>{h(item["deg"])}</p>{note}</div>'
 
+    def distinction(item):
+        label = h(item['text'])
+        if item.get('project'):
+            label = f'<a href="#/work/{item["project"]}">{label}{arrow}</a>'
+        return f'<li><span class="date">{h(item["date"])}</span>{label}</li>'
+
     def title(item):
         return h(item.get('name') or item['org']).replace('（广州）','<span class="org-name">（广州）</span>')
 
@@ -218,36 +250,38 @@ def build(code, dest):
         prev,nxt=items[i-1],items[(i+1)%len(items)]
         ident=item['id']
         head=h(u['work' if kind=='work' else 'path'])
-        paragraphs=[f'<p>{h(p)}</p>' for p in item['body'].split('\n\n')]
-        if ident=='piano':
-            paragraphs.insert(2, f'<h2>{h(item["secondTitle"])}</h2>')
-            paragraphs.insert(4, media(item['extraStudy'])+strokes()+f'<h2>{h(item["thirdTitle"])}</h2>')
-        if 'video' in item or 'image' in item or 'plot' in item:
-            paragraphs.insert(1,media(item, in_article=True))
-        for section in item.get('sections',[]):
+        blocks=[]
+        for number, section in enumerate(item['sections']):
+            parts = []
             if section.get('heading'):
-                paragraphs.append(f'<h2>{h(section["heading"])}</h2>')
-            paragraphs.append(f'<p>{h(section["text"])}</p>')
+                parts.append(f'<h2>{h(section["heading"])}</h2>')
+            if section.get('text'):
+                parts.append(f'<p>{h(section["text"])}</p>')
             if section.get('figure'):
-                paragraphs.append(media(section['figure'], in_article=True))
-        body=''.join(paragraphs)
+                parts.append(media(section['figure'], in_article=True))
+            blocks.append(f'<div class="passage" id="note-{ident}-{number}">{"".join(parts)}</div>')
+        body=''.join(blocks)
         annotations=' · '.join(h(tag) for tag in item.get('tags',[]))
         link=''
         if item.get('paper'):
             link=external('https://'+item['paper'],u['paper'])
         if item.get('link'):
             link+=external('https://'+item['link'],u['code'])
-        if item.get('related'):
-            related=next(p for p in data['projects'] if p['id']==item['related'])
-            link=f'<a href="#/work/{related["id"]}">{u["videoLink"]} · {title(related)}{arrow}</a>'
+        for target in item.get('related', []):
+            related=next(p for p in data['projects'] if p['id']==target)
+            link+=f'<a href="#/work/{target}">{u["videoLink"]} · {title(related)}{arrow}</a>'
         if ident in data['research']:
             head=h(u['research'])
+        headline=title(item)
+        if cn and ' · ' in headline:
+            label, topic = headline.split(' · ',1)
+            headline=f'{label}<span class="divider"> · </span><span class="topic">{topic}</span>'
         illustration=plate(ident) if ident in ('svsdf','active-vision','agentic-md','tactile','rokid-review','piano') else ''
         return f"""<main id="/{kind}/{ident}" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-{ident}">← {head}</a>{illustration}</div>
           <article>
             <div class="byline"><span class="date">{h(item['year'])}</span>{h(item['role'])}</div>
-            <h1>{title(item)}</h1>
+            <h1>{headline}</h1>
             <div class="copy">{body}</div>
             {f'<div class="references">{annotations}{link}</div>' if annotations or link else ''}
           </article>
@@ -270,7 +304,7 @@ def build(code, dest):
         projects=''.join(entry(p) for p in data['projects'] if p['id'] not in data['research']),
         experience=''.join(map(experience,data['experience'])),
         schools=''.join(map(school,data['education'])),
-        distinctions=''.join(f'<li><span class="date">{h(d["date"])}</span>{h(d["text"])}</li>' for d in data['honors']),
+        distinctions=''.join(map(distinction,data['honors'])),
         photos=''.join(f'<figure><a href="{h(p["image"])}" target="_blank" rel="noopener">{img(p["image"],p["alt"])}</a><figcaption>{h(p["caption"])}</figcaption></figure>' for p in data['gallery']),
         details=''.join(detail(group,kind,i) for group,kind in [('projects','work'),('experience','exp')] for i in range(len(data[group]))))
     page = re.sub(r'@@(\w+)@@',lambda m:fields[m[1]],template)
