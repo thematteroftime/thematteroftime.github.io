@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=0e4651963a" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=8b08e39843" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -198,6 +198,9 @@ html:not(.js) .theme{display:none}
 .views>div>div{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:clamp(12px,1.4vw,15px)}
 .preview .views>div>div{font-size:12px}
 .copy .views{max-width:560px}
+.result{text-align:center;padding:16px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
+.result strong{font:italic 500 44px/1.1 var(--serif);color:var(--engraving)}
+.result figcaption{margin-top:5px}
 .rates{font:13px/1.45 var(--sans);font-variant-numeric:tabular-nums;padding:14px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
 .rates>span{display:block;margin-bottom:12px;color:var(--muted)}
 .rates div{display:grid;grid-template-columns:5.3em 1fr 4.3em;gap:6px;align-items:center}
@@ -445,7 +448,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=0e4651963a" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=8b08e39843" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -453,7 +456,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">研究与实践</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=0e4651963a" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=8b08e39843" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -612,9 +615,8 @@ body:has(.detail:target) #home{display:none}
         </article><article class="project atec" id="entry-atec">
           <div class="project-meta"><span class="date">2026 年</span><span>ATEpi 队长 · 强化学习</span></div>
           <div class="project-text"><h3><a href="#/work/atec">ATEC 2026 · 机器狗借箱爬台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>怎样让机器狗爬上最高 1.2 米的平台？我们让它先把一个 8 公斤的箱子推到台边，再踩着箱子往上爬。我负责线上赛的强化学习训练和评测。</p></div>
-          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/atec-box.webp" width="1024" height="576" aria-label="S4 仿真训练 · 两次尝试上箱" src="assets/video/compact/atec-box.mp4?v=b6373d691223"></video>
-            <button type="button" class="play" aria-label="播放 S4 仿真训练 · 两次尝试上箱"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>S4 仿真训练 · 两次尝试上箱 <a href="assets/video/atec-box.mp4?v=5193bc8c2df3" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+          <p>比赛要求机器狗借助一个 8 公斤的箱子，翻过最高 1.2 米的平台。我把训练分成两步，先让它压低机身推箱，再让它抬腿爬台。</p></div>
+          <div class="preview"><figure class="result"><strong>36 / 36</strong><figcaption>线上赛 · 障碍穿越得分</figcaption></figure></div>
         </article><article class="project agentic-md" id="entry-agentic-md">
           <div class="project-meta"><span class="date">2025.01 — 2026.06</span><span>项目负责人 · 模拟引擎开发</span></div>
           <div class="project-text"><h3><a href="#/work/agentic-md">各向异性复杂等离子体模拟<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
@@ -797,8 +799,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026 年</span>ATEpi 队长 · 强化学习</div>
             <h1>ATEC 2026<span class="divider"> · </span><span class="topic">机器狗借箱爬台</span></h1>
-            <div class="copy"><div class="passage" id="note-atec-0"><p>ATEC 赛道二的 D 任务要求机器狗借助一个箱子翻过高台。推箱时要压低机身，爬台时又要站起来抬腿。我们把这两个动作分开训练，先把箱子推到墙边，再切换到爬台策略。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/atec-box.webp" width="1024" height="576" aria-label="S4 爬台训练回放。第一次，机器狗从箱子旁边绕了过去。约 4 秒后场景重置，第二次它把前脚搭上了箱子。视频只记录了尝试上箱的过程。"><source media="(max-width: 900px)" src="assets/video/compact/atec-box.mp4?v=b6373d691223" type="video/mp4"><source src="assets/video/atec-box.mp4?v=5193bc8c2df3" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 S4 爬台训练回放。第一次，机器狗从箱子旁边绕了过去。约 4 秒后场景重置，第二次它把前脚搭上了箱子。视频只记录了尝试上箱的过程。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 第一次接近</button><button type="button" data-time="4.1" aria-pressed="false"><i>0:04.1</i> 重新起步</button><button type="button" data-time="5.8" aria-pressed="false"><i>0:05.8</i> 前脚上箱</button></div><figcaption>S4 爬台训练回放。第一次，机器狗从箱子旁边绕了过去。约 4 秒后场景重置，第二次它把前脚搭上了箱子。视频只记录了尝试上箱的过程。 <a href="assets/video/atec-box.mp4?v=5193bc8c2df3" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-atec-1"><h2>机器人怎么知道该抬多高？</h2><p>训练爬台动作时，模拟器能直接给出脚边的地形高度。线上评测时，机器人只能靠传感器判断台阶在哪里。我们训练了一个 GRU 网络，用激光雷达和机器人自身的运动信息估计局部高度图，再把它交给原来的爬台策略。</p></div><div class="passage" id="note-atec-2"><h2>线上赛成绩</h2><p>作为 ATEpi 队长，我负责线上赛的强化学习实验和算法流程设计，包括复现 HIMLoco 和 Extreme Parkour。我们在障碍穿越项目中拿到 36 分满分，赛道二总分 52 分，位列 L1 线上总榜第 16 名。</p></div></div>
+            <div class="copy"><div class="passage" id="note-atec-0"><p>ATEC 赛道二的 D 任务要求机器狗借助一个箱子翻过高台。推箱时要压低机身，爬台时又要站起来抬腿。我们把这两个动作分开训练，先把箱子推到墙边，再切换到爬台策略。</p></div><div class="passage" id="note-atec-1"><h2>机器人怎么知道该抬多高？</h2><p>训练爬台动作时，模拟器能直接给出脚边的地形高度。线上评测时，机器人只能靠传感器判断台阶在哪里。我们训练了一个 GRU 网络，用激光雷达和机器人自身的运动信息估计局部高度图，再把它交给原来的爬台策略。</p></div><div class="passage" id="note-atec-2"><h2>线上赛成绩</h2><p>作为 ATEpi 队长，我负责线上赛的强化学习实验和算法流程设计，包括复现 HIMLoco 和 Extreme Parkour。我们在赛道二拿到 52 分，位列 L1 线上总榜第 16 名。</p><figure class="result"><strong>36 / 36</strong><figcaption>线上赛 · 障碍穿越得分</figcaption></figure></div></div>
             <div class="references">四足机器人 · 强化学习 · 感知蒸馏</div>
           </article>
           <nav class="turn">

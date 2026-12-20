@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiedong Zhang · Robotics &amp; Embodied AI</title>
   <meta name="description" content="Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and smart glasses.">
-  <link rel="icon" href="assets/icon-jd.svg?v=0e4651963a" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=8b08e39843" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -198,6 +198,9 @@ html:not(.js) .theme{display:none}
 .views>div>div{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:clamp(12px,1.4vw,15px)}
 .preview .views>div>div{font-size:12px}
 .copy .views{max-width:560px}
+.result{text-align:center;padding:16px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
+.result strong{font:italic 500 44px/1.1 var(--serif);color:var(--engraving)}
+.result figcaption{margin-top:5px}
 .rates{font:13px/1.45 var(--sans);font-variant-numeric:tabular-nums;padding:14px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
 .rates>span{display:block;margin-bottom:12px;color:var(--muted)}
 .rates div{display:grid;grid-template-columns:5.3em 1fr 4.3em;gap:6px;align-items:center}
@@ -445,7 +448,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="Home">
-        <img src="assets/icon-jd.svg?v=0e4651963a" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=8b08e39843" width="38" height="38" alt="JD">
         <span>张杰栋</span>
       </a>
       <nav id="contents" aria-label="Menu">
@@ -453,7 +456,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">Experience</a><a href="#contact">Contact</a>
       </nav>
       <div class="tools">
-        <a class="language" href="zh.html?v=0e4651963a" aria-label="Switch to Chinese">中文</a>
+        <a class="language" href="zh.html?v=8b08e39843" aria-label="Switch to Chinese">中文</a>
         <button class="motion" type="button" data-pause="Pause background motion" data-resume="Play background motion" aria-label="Pause background motion" title="Pause background motion">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -612,9 +615,8 @@ body:has(.detail:target) #home{display:none}
         </article><article class="project atec" id="entry-atec">
           <div class="project-meta"><span class="date">2026</span><span>Team ATEpi lead · Reinforcement learning</span></div>
           <div class="project-text"><h3><a href="#/work/atec">ATEC 2026 · Using a box as a step<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>How can a quadruped scale a platform up to 1.2 m high? We trained it to push an 8 kg box into place and use it as a step. I led reinforcement learning and evaluation for our online entry.</p></div>
-          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/atec-box.webp" width="1024" height="576" aria-label="S4 simulation · Two attempts to mount the box" src="assets/video/compact/atec-box.mp4?v=b6373d691223"></video>
-            <button type="button" class="play" aria-label="Play S4 simulation · Two attempts to mount the box"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>S4 simulation · Two attempts to mount the box <a href="assets/video/atec-box.mp4?v=5193bc8c2df3" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+          <p>The task was to cross a platform up to 1.2 m high using an 8 kg box. I split training into two skills, pushing the box in a low stance and stepping up onto it.</p></div>
+          <div class="preview"><figure class="result"><strong>36 / 36</strong><figcaption>Online round · Obstacle traversal</figcaption></figure></div>
         </article><article class="project agentic-md" id="entry-agentic-md">
           <div class="project-meta"><span class="date">2025.01 – 2026.06</span><span>Project Lead · Simulation Engine</span></div>
           <div class="project-text"><h3><a href="#/work/agentic-md">Anisotropy in complex plasmas<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
@@ -797,8 +799,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026</span>Team ATEpi lead · Reinforcement learning</div>
             <h1>ATEC 2026 · Using a box as a step</h1>
-            <div class="copy"><div class="passage" id="note-atec-0"><p>In Task D of ATEC Track 2, a quadruped has to use a box to cross a high platform. Pushing calls for a low stance, while climbing requires the robot to stand tall and lift its legs. We trained separate policies and switched from pushing to climbing once the box reached the wall.</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/atec-box.webp" width="1024" height="576" aria-label="S4 training replay. The robot goes around the box at first. After a reset about four seconds in, it gets its front feet onto the box. The clip covers the attempts to mount the box."><source media="(max-width: 900px)" src="assets/video/compact/atec-box.mp4?v=b6373d691223" type="video/mp4"><source src="assets/video/atec-box.mp4?v=5193bc8c2df3" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="Play S4 training replay. The robot goes around the box at first. After a reset about four seconds in, it gets its front feet onto the box. The clip covers the attempts to mount the box."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="Jump to a scene"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> First approach</button><button type="button" data-time="4.1" aria-pressed="false"><i>0:04.1</i> Reset</button><button type="button" data-time="5.8" aria-pressed="false"><i>0:05.8</i> Front feet on</button></div><figcaption>S4 training replay. The robot goes around the box at first. After a reset about four seconds in, it gets its front feet onto the box. The clip covers the attempts to mount the box. <a href="assets/video/atec-box.mp4?v=5193bc8c2df3" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-atec-1"><h2>How high should the robot lift its feet?</h2><p>The simulator supplied a local height map during training. In the online evaluation, the robot had to infer those heights from its sensors. We trained a GRU to estimate the map from lidar and the robot’s own motion, then fed that estimate to the existing climbing policy.</p></div><div class="passage" id="note-atec-2"><h2>Online competition results</h2><p>I led Team ATEpi and designed the training and evaluation pipeline, including reproductions of HIMLoco and Extreme Parkour. We scored 36/36 in obstacle traversal and 52 points in Track 2, placing 16th overall in the online L1 round.</p></div></div>
+            <div class="copy"><div class="passage" id="note-atec-0"><p>In Task D of ATEC Track 2, a quadruped has to use a box to cross a high platform. Pushing calls for a low stance, while climbing requires the robot to stand tall and lift its legs. We trained separate policies and switched from pushing to climbing once the box reached the wall.</p></div><div class="passage" id="note-atec-1"><h2>How high should the robot lift its feet?</h2><p>The simulator supplied a local height map during training. In the online evaluation, the robot had to infer those heights from its sensors. We trained a GRU to estimate the map from lidar and the robot’s own motion, then fed that estimate to the existing climbing policy.</p></div><div class="passage" id="note-atec-2"><h2>Online competition results</h2><p>I led Team ATEpi and designed the training and evaluation pipeline, including reproductions of HIMLoco and Extreme Parkour. We scored 52 points in Track 2, placing 16th overall in the online L1 round.</p><figure class="result"><strong>36 / 36</strong><figcaption>Online round · Obstacle traversal</figcaption></figure></div></div>
             <div class="references">Quadrupeds · Reinforcement learning · Perception distillation</div>
           </article>
           <nav class="turn">

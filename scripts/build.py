@@ -147,6 +147,8 @@ def build(code, dest):
         if plot == 'insertion':
             return insertion_plot(item, in_article)
         caption = h(item['caption'] if in_article else item.get('brief', item['caption']))
+        if plot == 'score':
+            return f'<figure class="result"><strong>{h(item["value"])}</strong><figcaption>{caption}</figcaption></figure>'
         if plot == 'poses':
             return pose_plot(caption)
         extra = ''

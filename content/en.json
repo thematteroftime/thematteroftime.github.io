@@ -375,29 +375,10 @@
         "Reinforcement learning",
         "Perception distillation"
       ],
-      "summary": "How can a quadruped scale a platform up to 1.2 m high? We trained it to push an 8 kg box into place and use it as a step. I led reinforcement learning and evaluation for our online entry.",
+      "summary": "The task was to cross a platform up to 1.2 m high using an 8 kg box. I split training into two skills, pushing the box in a low stance and stepping up onto it.",
       "sections": [
         {
-          "text": "In Task D of ATEC Track 2, a quadruped has to use a box to cross a high platform. Pushing calls for a low stance, while climbing requires the robot to stand tall and lift its legs. We trained separate policies and switched from pushing to climbing once the box reached the wall.",
-          "figure": {
-            "video": "assets/video/atec-box.mp4",
-            "caption": "S4 training replay. The robot goes around the box at first. After a reset about four seconds in, it gets its front feet onto the box. The clip covers the attempts to mount the box.",
-            "brief": "S4 simulation · Two attempts to mount the box",
-            "steps": [
-              [
-                0,
-                "First approach"
-              ],
-              [
-                4.1,
-                "Reset"
-              ],
-              [
-                5.8,
-                "Front feet on"
-              ]
-            ]
-          }
+          "text": "In Task D of ATEC Track 2, a quadruped has to use a box to cross a high platform. Pushing calls for a low stance, while climbing requires the robot to stand tall and lift its legs. We trained separate policies and switched from pushing to climbing once the box reached the wall."
         },
         {
           "heading": "How high should the robot lift its feet?",
@@ -405,7 +386,12 @@
         },
         {
           "heading": "Online competition results",
-          "text": "I led Team ATEpi and designed the training and evaluation pipeline, including reproductions of HIMLoco and Extreme Parkour. We scored 36/36 in obstacle traversal and 52 points in Track 2, placing 16th overall in the online L1 round."
+          "text": "I led Team ATEpi and designed the training and evaluation pipeline, including reproductions of HIMLoco and Extreme Parkour. We scored 52 points in Track 2, placing 16th overall in the online L1 round.",
+          "figure": {
+            "plot": "score",
+            "value": "36 / 36",
+            "caption": "Online round · Obstacle traversal"
+          }
         }
       ]
     },
