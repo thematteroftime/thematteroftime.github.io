@@ -30,7 +30,8 @@
     "fieldnotesIntro": "I play classical piano and often team up with friends from different fields at hackathons. Sometimes I join the organizers behind the scenes.",
     "openVideo": "Open video",
     "otherName": "张杰栋",
-    "heroText": "At Shanghai Innovation Institute, I study how a robotic hand can play the piano. In simulation, I track how force shifts across the finger as it touches a key. I want to know whether the hand can use that feedback to adjust its position before it presses a neighboring key.",
+    "heroText": "My work spans robotic assembly and quadruped locomotion. I’m interested in how robots use what they sense to plan a movement and adjust it as they go.",
+    "heroNow": "At Shanghai Innovation Institute, I’m exploring how a robotic hand can learn to play the piano in simulation using touch and reinforcement learning. I’m also reproducing the SVSDF planner to study how quadrupeds can turn to fit through tight spaces.",
     "contactText": "If you work on robotics or have a startup idea you’d like to explore together, I’d love to hear from you. I’m open to research collaborations, visiting student positions and internships.",
     "menu": "Menu",
     "skip": "Skip to content",
@@ -123,7 +124,7 @@
       "id": "tactile",
       "year": "2026.12 – Present",
       "role": "Tactile feedback · Simulation",
-      "name": "How does the hand recover when two fingers lose support?",
+      "name": "How can fingers use touch to adjust force?",
       "summary": "When I lowered the supports under two of the five fingers, the simulated hand tipped to one side. Letting the hand adjust its joints in response to the load on each finger reduced peak palm tilt from 10.8° to 2.8°.",
       "tags": [
         "Tactile feedback",
@@ -170,6 +171,28 @@
         },
         {
           "text": "I sampled touch at 180 Hz and added 20 milliseconds of transmission delay. Plotting the two signals together shows how force can already be falling while the reading available to the controller is still rising."
+        },
+        {
+          "heading": "From supporting the hand to holding a part",
+          "text": "I then tried a related problem in simulation. Could three fingers hold a part steady after its support dropped away and a push came from the side? On the right, the hand adjusts its grip twice. It first shifts the fingertips based on which one touches the part first. Once the part is suspended, it tightens the grip on the weaker side.",
+          "figure": {
+            "video": "assets/video/wave-grip.mp4",
+            "caption": "In this trial the part dropped up to 24.57 mm with the fixed grip on the left and 0.72 mm with two feedback adjustments on the right. The replay slows to one-third speed around the second push.",
+            "steps": [
+              [
+                0,
+                "Close"
+              ],
+              [
+                4.4,
+                "Tighten"
+              ],
+              [
+                7,
+                "Side push"
+              ]
+            ]
+          }
         }
       ]
     },
@@ -216,46 +239,69 @@
     },
     {
       "id": "rokid-review",
-      "role": "Garment inspection · Competition prototype",
+      "role": "Sample checks and receiving · Prototype",
       "year": "Dec 2026 – present",
-      "name": "Rokid · Inspecting garment samples with smart glasses",
-      "summary": "With both hands on a tape measure, checking an earlier measurement means stopping mid-task. In my prototype, the inspector switches records with a ring, sees where to measure through smart glasses and compares the readings on a monitor.",
+      "name": "Rokid · A shared inspection station",
+      "summary": "How do you check a previous reading with both hands on a tape measure? I built a prototype that lets inspectors switch records with a ring, see prompts in their glasses and compare photos and measurements on a monitor. It now supports delivery checks too.",
       "tags": [
+        "Smart glasses",
         "Garment inspection",
-        "Multi-device interaction"
+        "Receiving"
       ],
       "related": [
         "agentcraft"
       ],
       "sections": [
         {
-          "text": "Did the alteration put the front pocket in the right place? I placed the original and revised samples side by side. The pocket-to-hem distance went from 132 to 128 mm. That is 4 mm closer to the target but still 3 mm above the 125 mm limit.",
+          "text": "A revised garment needs to be checked against its earlier measurements. A delivery needs to be matched to a purchase order. I paired the glasses with the workstation monitor so that when the inspector selects a record with the ring, both displays show the same task.",
           "figure": {
-            "video": "assets/video/rokid-review.mp4",
-            "caption": "AIUI preview with simulated ring gestures, synthetic garment images, replayed recognition results and a manually entered measurement.",
-            "brief": "In the demo, the pocket-to-hem distance falls from 132 to 128 mm, still 3 mm over the limit. Ring input is simulated and measurements are entered by hand.",
+            "video": "assets/video/rokid-inspection.mp4",
+            "brief": "The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check.",
+            "caption": "The web dashboard on the left connects to the Rokid AIX glasses preview and simulated ring controls on the right. Both checks end with a review of the saved record.",
             "steps": [
               [
                 0,
-                "Measure"
+                "Sample",
+                "Limit 125 mm"
               ],
               [
-                9.8,
-                "Confirm"
+                26,
+                "Recheck",
+                "128 mm · 3 mm over"
               ],
               [
-                13.2,
-                "Archive"
+                41,
+                "Order",
+                "24 units ordered"
+              ],
+              [
+                65,
+                "Count",
+                "22 received · 2 short"
               ]
-            ]
+            ],
+            "readout": "Record"
           }
         },
         {
-          "heading": "What belongs in the wearer’s view?",
-          "text": "I kept just the garment and the pending action on the glasses. The inspector uses the ring to select a record, compares the images and enters the measurement on the monitor, then taps to confirm. The saved record keeps the images, measurement and review together."
+          "heading": "Was the pocket moved far enough?",
+          "text": "The pocket opening should sit 120 ± 5 mm above the hem. The first sample measured 132 mm and the revised one 128 mm. The pocket had moved down by 4 mm, but it was still 3 mm too high.",
+          "figure": {
+            "image": "assets/rokid-sample.webp",
+            "caption": "The original and revised samples sit side by side, with the inspector’s measurement and notes on the right."
+          }
         },
         {
-          "text": "The flow runs in the Rokid AIUI preview. I still need to test it with a physical ring and glasses."
+          "heading": "How many items were missing?",
+          "text": "The purchase order listed 24 units and the count came to 22. Once the inspector confirms the shortage, the record links the order line to the delivery photo and notes. Saving the check leaves inventory unchanged.",
+          "figure": {
+            "image": "assets/rokid-receipt.webp",
+            "caption": "Reopening the record shows the count of 22 and the two units still to be accounted for."
+          }
+        },
+        {
+          "heading": "What I’ve tested",
+          "text": "I connected the dashboard to Rokid’s glasses preview through Tencent Cloud and tested station pairing, confirmation, archiving and lookup. A local program simulates ring gestures. The demo uses synthetic images, replayed recognition results and a script that fills in sample readings for the inspector. Testing with the physical glasses and ring is still ahead."
         }
       ]
     },
@@ -381,14 +427,28 @@
         "Reinforcement learning",
         "Perception distillation"
       ],
-      "summary": "The robot had to push an 8 kg box into place and use it as a step. Pushing called for a low stance, while climbing required lifting the front legs. I led the online reinforcement learning experiments and trained separate policies for the two movements.",
+      "summary": "The quadruped had to push an 8 kg box against a wall, then use it as a step. Pushing works best in a low stance, but climbing calls for lifting the front legs. I trained separate policies and switched between them once the box was in place.",
       "sections": [
         {
-          "text": "I led team ATEpi in Track 2 of ATEC 2026 and designed our reinforcement learning experiments and training pipeline. We scored 52 points, placing 16th overall in the L1 online round, with full marks in obstacle traversal.",
+          "text": "I led ATEpi in Track 2 of ATEC 2026 and designed our reinforcement learning experiments and training pipeline. This simulation tests the climbing policy on its own. Watch the front legs take the load on landing and the hind legs catch up.",
           "figure": {
-            "plot": "score",
-            "value": "36 / 36",
-            "caption": "Online round · Obstacle traversal score"
+            "video": "assets/video/atec-crossing.mp4",
+            "brief": "Climbing test in simulation. The box is already in place. Watch the first few steps after landing.",
+            "caption": "This simulation tests the climb with the box already in place. The competition scores below come from the online round.",
+            "steps": [
+              [
+                0,
+                "Approach"
+              ],
+              [
+                5.4,
+                "Cross"
+              ],
+              [
+                9,
+                "Recovery"
+              ]
+            ]
           }
         },
         {
@@ -398,6 +458,10 @@
         {
           "heading": "How high should the robot lift its feet?",
           "text": "I reproduced HIMLoco and Extreme Parkour. During training the simulator supplied terrain heights directly. For the online evaluation, we trained a GRU to estimate a local height map from lidar and the robot’s own motion, then passed it to the climbing policy."
+        },
+        {
+          "heading": "Online competition results",
+          "text": "ATEpi placed 16th overall in the L1 online round with 52 points, including 36 out of 36 for obstacle traversal."
         }
       ]
     },
@@ -529,8 +593,8 @@
         },
         {
           "project": "tactile",
-          "label": "Touch and balance",
-          "text": "I simulated a drop beneath one or two fingers to study how the others took up the load."
+          "label": "Tactile feedback",
+          "text": "I simulate how fingers share a load and adjust their grip when a part is pushed sideways."
         },
         {
           "project": null,

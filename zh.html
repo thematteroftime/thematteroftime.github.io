@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=c1ddb25e35" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=e28d6026e2" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
-  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=3d281a9d0421" as="font" crossorigin>
+  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=fd29ffaac3b5" as="font" crossorigin>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('jz-theme') || 'light' } catch {}</script>
   <style>@font-face{font-family:Garamond;src:url(assets/fonts/garamond.woff2?v=aea50442fea2) format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:Garamond;src:url(assets/fonts/garamond-Italic.woff2?v=72571c459ddf) format('woff2');font-weight:400 800;font-style:italic;font-display:swap}
-@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=3d281a9d0421) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=fd29ffaac3b5) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
 :root{
   --paper:#f8f5ed;--ink:#202e2c;--type:#374641;--muted:#606862;--accent:#9c412b;
   --engraving:#365b59;--line:#c5c5b6;--light:#deddd0;--glass:rgba(248,245,237,.96);
@@ -198,9 +198,6 @@ html:not(.js) .theme{display:none}
 .views>div>div{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:clamp(12px,1.4vw,15px)}
 .preview .views>div>div{font-size:12px}
 .copy .views{max-width:560px}
-.result{text-align:center;padding:16px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
-.result strong{font:italic 500 44px/1.1 var(--serif);color:var(--engraving)}
-.result figcaption{margin-top:5px}
 .rates{font:13px/1.45 var(--sans);font-variant-numeric:tabular-nums;padding:14px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
 .rates>span{display:block;margin-bottom:12px;color:var(--muted)}
 .rates div{display:grid;grid-template-columns:5.3em 1fr 4.3em;gap:6px;align-items:center}
@@ -469,7 +466,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=c1ddb25e35" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=e28d6026e2" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -477,7 +474,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">研究与实践</a><a href="#fieldnotes">实验室之外</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=c1ddb25e35" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=e28d6026e2" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -497,7 +494,8 @@ body:has(.detail:target) #home{display:none}
           <div class="place">中国 · 上海</div>
           <h1>张杰栋</h1>
           <p class="lead">灵巧操作与机器人运动规划</p>
-          <p class="about">我在上海创智学院研究如何让灵巧手弹钢琴。最近，我在仿真里观察手指刚碰到琴键时的受力变化，想知道这些信号能否帮助灵巧手及时调整落点，避免误触旁边的键。</p>
+          <p class="about">从机械臂装配到四足机器人越障，我一直关注机器人如何根据周围环境规划动作，又如何在执行过程中利用反馈修正偏差。</p>
+          <p class="about">目前，我在上海创智学院探索如何把触觉反馈引入强化学习，让灵巧手在仿真中学会弹钢琴。我也在复现 SVSDF 运动规划算法，研究四足机器人怎样调整姿态才能穿过狭窄的通道。</p>
           <div class="links"><a href="#research">近期项目 <span aria-hidden="true">↓</span></a><a href="mailto:2107991398@qq.com"><svg class="icon " aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2ZM2 6l10 8L22 6"/></svg>邮件联系<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="https://github.com/thematteroftime" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M9 21.7v-3a3 3 0 0 1 .9-2.1c-4-.5-6.6-2-6.6-6.2 0-1.4.5-2.9 1.7-4.1a5 5 0 0 1 .2-4.1c1.8 0 3.7 1.4 4.3 1.7a14 14 0 0 1 5 0c.7-.4 2.5-1.7 4.3-1.7.5 1.1.7 2.6.2 4.1a6 6 0 0 1 1.7 4.1c0 4.2-2.7 5.7-6.6 6.2.7.5.9 1.3.9 2.1v3M9 20c-4 1-4.6-2.6-6.3-2.8"/></svg>GitHub<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
         </div>
         <div class="portrait">
@@ -587,7 +585,7 @@ body:has(.detail:target) #home{display:none}
           <a class="read" href="#/work/piano">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-tactile">
           <div class="folio-head"><span>触觉反馈 · 动力学仿真</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><ellipse cx="78" cy="69" rx="15" ry="12.299999999999999" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="20" ry="16.4" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="25" ry="20.5" transform="rotate(-32 78 69)" class="rust"/><ellipse cx="78" cy="69" rx="30" ry="24.599999999999998" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="35" ry="28.7" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="40" ry="32.8" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="45" ry="36.9" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="50" ry="41.0" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="55" ry="45.099999999999994" transform="rotate(-32 78 69)" class="fine"/><circle class="point" cx="78" cy="69" r="3"/><path d="M78 69H261M125 96H261M187 27V104" class="fine" stroke-dasharray="3 3"/><path class="ink" d="M125.0,96.0 126.0,96.0 127.0,96.0 128.0,96.0 129.0,96.0 130.0,96.0 131.0,96.0 132.0,96.0 133.0,96.0 134.0,96.0 135.0,96.0 136.0,96.0 137.0,96.0 138.0,96.0 139.0,96.0 140.0,96.0 141.0,96.0 142.0,96.0 143.0,96.0 144.0,96.0 145.0,96.0 146.0,96.0 147.0,96.0 148.0,96.0 149.0,96.0 150.0,96.0 151.0,96.0 152.0,96.0 153.0,95.9 154.0,95.9 155.0,95.9 156.0,95.8 157.0,95.7 158.0,95.6 159.0,95.5 160.0,95.3 161.0,95.0 162.0,94.6 163.0,94.2 164.0,93.6 165.0,92.9 166.0,92.0 167.0,90.8 168.0,89.5 169.0,87.9 170.0,86.1 171.0,83.9 172.0,81.5 173.0,78.8 174.0,75.8 175.0,72.5 176.0,69.1 177.0,65.6 178.0,61.9 179.0,58.3 180.0,54.8 181.0,51.6 182.0,48.6 183.0,46.0 184.0,43.9 185.0,42.3 186.0,41.3 187.0,41.0 188.0,41.3 189.0,42.3 190.0,43.9 191.0,46.0 192.0,48.6 193.0,51.6 194.0,54.8 195.0,58.3 196.0,61.9 197.0,65.6 198.0,69.1 199.0,72.5 200.0,75.8 201.0,78.8 202.0,81.5 203.0,83.9 204.0,86.1 205.0,87.9 206.0,89.5 207.0,90.8 208.0,91.8 209.0,92.6 210.0,93.0 211.0,92.9 212.0,92.4 213.0,91.2 214.0,89.4 215.0,87.0 216.0,84.5 217.0,82.1 218.0,80.4 219.0,79.9 220.0,80.5 221.0,82.3 222.0,84.8 223.0,87.5 224.0,90.1 225.0,92.2 226.0,93.7 227.0,94.8 228.0,95.4 229.0,95.7 230.0,95.9 231.0,95.9 232.0,96.0 233.0,96.0 234.0,96.0 235.0,96.0 236.0,96.0 237.0,96.0 238.0,96.0 239.0,96.0 240.0,96.0 241.0,96.0 242.0,96.0 243.0,96.0 244.0,96.0 245.0,96.0 246.0,96.0 247.0,96.0 248.0,96.0 249.0,96.0 250.0,96.0 251.0,96.0 252.0,96.0 253.0,96.0 254.0,96.0 255.0,96.0 256.0,96.0 257.0,96.0 258.0,96.0 259.0,96.0"/><text x="192" y="32">F</text></svg></div>
-          <h3><a href="#/work/tactile">手指失去支撑后，如何稳住手掌？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <h3><a href="#/work/tactile">手指如何凭触觉调整用力？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>仿真中，食指和中指下方的平台突然下沉，手掌随之倾斜。我让手指根据各自的受力调整姿势，手掌的最大倾角从 10.8° 降到了 2.8°。</p>
           <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/reflex-pair.webp" width="1240" height="698" aria-label="只有右边的手会根据触觉调整动作。下方两条曲线记录了手掌倾角的变化。"><source media="(max-width: 900px)" src="assets/video/compact/reflex-pair.mp4?v=2dc6bb5e5afd" type="video/mp4"><source src="assets/video/reflex-pair.mp4?v=525647947476" type="video/mp4"></video>
             <button type="button" class="play" aria-label="播放 只有右边的手会根据触觉调整动作。下方两条曲线记录了手掌倾角的变化。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 初始支撑</button><button type="button" data-time="2" aria-pressed="false"><i>0:02</i> 平台下沉</button><button type="button" data-time="5.6" aria-pressed="false"><i>0:05.6</i> 恢复平衡</button></div><figcaption>只有右边的手会根据触觉调整动作。下方两条曲线记录了手掌倾角的变化。 <a href="assets/video/reflex-pair.mp4?v=525647947476" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
@@ -600,7 +598,7 @@ body:has(.detail:target) #home{display:none}
             <button type="button" class="play" aria-label="播放 蓝色是机身转弯时扫过的空间。留意弯道外侧。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>蓝色是机身转弯时扫过的空间。留意弯道外侧。 <a href="assets/video/swept-turn.mp4?v=1dd48dcc53a6" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/svsdf">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-rokid-review">
-          <div class="folio-head"><span>三端协同质检 · 参赛原型</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
+          <div class="folio-head"><span>样衣复核与到货验收 · 参赛原型</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
     <g class="ink">
       <path d="M13 54Q14 47 28 47H68Q76 47 74 58L69 77Q66 83 57 83H34Q20 83 18 74Z M84 58Q82 47 90 47H130Q144 47 145 54L140 74Q138 83 124 83H101Q92 83 89 77Z M73 57Q79 53 85 57"/>
       <path d="M14 55L30 30 55 33M144 55L128 30 103 33M177 32h85v57h-85zM220 89v11m-24 0h48"/>
@@ -610,10 +608,10 @@ body:has(.detail:target) #home{display:none}
       <path class="rust" d="M197 50l11-7q10 11 21 0l12 7-5 9-6-3v22h-22V56l-6 3Z"/>
       <circle cx="161" cy="62" r="2.5" class="point"/>
     </g></svg></div>
-          <h3><a href="#/work/rokid-review">Rokid · 用智能眼镜辅助样衣质检<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>量样衣时，双手拉着卷尺，想翻看上次的记录就得停下来。在我设计的原型里，质检员可以用戒指切换记录，跟着眼镜里的提示测量，再到大屏上核对两次读数。</p>
-          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-review.webp" width="1920" height="1080" aria-label="演示中，袋口到下摆的距离从 132 毫米缩到 128 毫米，仍比上限多 3 毫米。戒指手势由软件模拟，读数手动录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
-            <button type="button" class="play" aria-label="播放 演示中，袋口到下摆的距离从 132 毫米缩到 128 毫米，仍比上限多 3 毫米。戒指手势由软件模拟，读数手动录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><figcaption>演示中，袋口到下摆的距离从 132 毫米缩到 128 毫米，仍比上限多 3 毫米。戒指手势由软件模拟，读数手动录入。 <a href="assets/video/rokid-review.mp4?v=274337e0e2f5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <h3><a href="#/work/rokid-review">Rokid · 三端协同质检台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <p>两手拉着卷尺，怎么查上次的读数？我做了一套原型，质检员可以用戒指切换记录，抬眼看眼镜里的提示，在大屏上比对照片和尺寸。现在也能用它核对到货数量。</p>
+          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-inspection.webp" width="1920" height="1080" aria-label="左边是质检屏，右边是眼镜预览和模拟戒指操作。可直接跳到下半段看采购验收。"><source media="(max-width: 900px)" src="assets/video/compact/rokid-inspection.mp4?v=b7143ef75cb7" type="video/mp4"><source src="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 左边是质检屏，右边是眼镜预览和模拟戒指操作。可直接跳到下半段看采购验收。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="袋口到下摆 · 上限 125 mm" aria-pressed="true"><i>0:00</i> 样衣</button><button type="button" data-time="26" data-result="返样 128 mm · 超出 3 mm" aria-pressed="false"><i>0:26</i> 复测</button><button type="button" data-time="41" data-result="采购单 · 应收 24 件" aria-pressed="false"><i>0:41</i> 订单</button><button type="button" data-time="65" data-result="实收 22 件 · 短收 2 件" aria-pressed="false"><i>1:05</i> 验收</button></div><div class="sample travel"><span>核对记录</span><output>袋口到下摆 · 上限 125 mm</output></div><figcaption>左边是质检屏，右边是眼镜预览和模拟戒指操作。可直接跳到下半段看采购验收。 <a href="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/rokid-review">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article></div>
         <aside class="notebook-todo" id="/work/code-agent">
@@ -636,8 +634,9 @@ body:has(.detail:target) #home{display:none}
         </article><article class="project atec" id="entry-atec">
           <div class="project-meta"><span class="date">2026 年</span><span>ATEpi 队长 · 强化学习</span></div>
           <div class="project-text"><h3><a href="#/work/atec">ATEC 2026 · 机器狗借箱爬台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>机器狗要借助一个 8 公斤的箱子翻上高台。推箱时得压低身子，爬台时又得抬高前腿。为此，我在强化学习实验中把两个动作分开训练，等箱子就位后再切换策略。</p></div>
-          <div class="preview"><figure class="result"><strong>36 / 36</strong><figcaption>线上赛 · 障碍穿越单项得分</figcaption></figure></div>
+          <p>机器狗要先把一个 8 公斤的箱子推到墙边，再踩着它爬上高台。推箱得压低身子，爬台却得抬起前腿。我把这两个动作分开训练，等箱子就位再切换策略。</p></div>
+          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/atec-crossing.webp" width="768" height="576" aria-label="跨台仿真测试。录像从箱子就位后开始，留意机器狗落地后的几步。" src="assets/video/atec-crossing.mp4?v=6264b4c215ce"></video>
+            <button type="button" class="play" aria-label="播放 跨台仿真测试。录像从箱子就位后开始，留意机器狗落地后的几步。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>跨台仿真测试。录像从箱子就位后开始，留意机器狗落地后的几步。 <a href="assets/video/atec-crossing.mp4?v=6264b4c215ce" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
         </article><article class="project agentic-md" id="entry-agentic-md">
           <div class="project-meta"><span class="date">2025.01 — 2026.06</span><span>项目负责人 · 模拟引擎开发</span></div>
           <div class="project-text"><h3><a href="#/work/agentic-md">各向异性复杂等离子体模拟<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
@@ -659,7 +658,7 @@ body:has(.detail:target) #home{display:none}
           <span class="date">2026.12 — 至今</span>
           <h3><a href="#/exp/sii"><span>上海创智学院</span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <div class="role">灵巧操作与触觉感知</div>
-          <ul class="contributions"><li><strong><a href="#/work/piano">钢琴演奏</a></strong> 仿真对比指尖和指腹触键，探索用触觉反馈和强化学习减少误触。</li><li><strong><a href="#/work/tactile">触觉与平衡</a></strong> 在仿真中让指下的平台突然下沉，观察其他手指如何接力承重。</li><li><strong>灵巧手调试</strong> 用 MANUS 数据手套测试 22 个关节的跟随情况。</li></ul></article><article class="post" id="entry-pairs">
+          <ul class="contributions"><li><strong><a href="#/work/piano">钢琴演奏</a></strong> 仿真对比指尖和指腹触键，探索用触觉反馈和强化学习减少误触。</li><li><strong><a href="#/work/tactile">触觉反馈</a></strong> 在仿真中观察手指如何分担手掌的重量，以及夹持零件时如何根据指尖受力调整夹力。</li><li><strong>灵巧手调试</strong> 用 MANUS 数据手套测试 22 个关节的跟随情况。</li></ul></article><article class="post" id="entry-pairs">
           <span class="date">2026.08 — 至今</span>
           <h3><a href="#/exp/pairs"><span><span class="org-name">香港科技大学（广州）</span> <span class="org-name"><span class="dot">· </span>PAIRS 实验室</span></span><svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <div class="role">科研实习生 · 线上兼职</div>
@@ -722,20 +721,21 @@ body:has(.detail:target) #home{display:none}
             <tr><th scope="col">指尖</th><th scope="col">指腹</th><th scope="col">指尖</th><th scope="col">指腹</th></tr></thead>
           <tbody><tr><th scope="row">200 ms</th><td>0.83</td><td>0.95</td><td>5.30</td><td>5.36</td></tr><tr><th scope="row">120 ms</th><td>1.04</td><td>1.25</td><td>4.74</td><td>4.71</td></tr><tr><th scope="row">80 ms</th><td>1.27</td><td>1.57</td><td>4.20</td><td>4.25</td></tr></tbody>
         </table></div><div class="passage" id="note-piano-4"><h2>怎样让手指学会控制触键</h2><p>我正在研究怎样用强化学习来训练触键动作。训练时，我希望策略既能按节拍落指和松手，又能尽量减少邻键受力。我想在相同的初始手势下，比较只用关节位置和加入触觉反馈的策略，观察误触次数和按键时刻的偏差。</p></div></div>
-            <div class="references">钢琴演奏 · 触觉反馈 · 强化学习<a href="#/work/tactile">相关项目 · 手指失去支撑后，如何稳住手掌？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references">钢琴演奏 · 触觉反馈 · 强化学习<a href="#/work/tactile">相关项目 · 手指如何凭触觉调整用力？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/work/agentcraft"><span>← 上一篇</span>Agentcraft · 用语音摆放三维模型</a>
-            <a href="#/work/tactile"><span>下一篇 →</span>手指失去支撑后，如何稳住手掌？</a>
+            <a href="#/work/tactile"><span>下一篇 →</span>手指如何凭触觉调整用力？</a>
           </nav>
         </main><main id="/work/tactile" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-tactile">← 近期项目</a><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><ellipse cx="78" cy="69" rx="15" ry="12.299999999999999" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="20" ry="16.4" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="25" ry="20.5" transform="rotate(-32 78 69)" class="rust"/><ellipse cx="78" cy="69" rx="30" ry="24.599999999999998" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="35" ry="28.7" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="40" ry="32.8" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="45" ry="36.9" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="50" ry="41.0" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="55" ry="45.099999999999994" transform="rotate(-32 78 69)" class="fine"/><circle class="point" cx="78" cy="69" r="3"/><path d="M78 69H261M125 96H261M187 27V104" class="fine" stroke-dasharray="3 3"/><path class="ink" d="M125.0,96.0 126.0,96.0 127.0,96.0 128.0,96.0 129.0,96.0 130.0,96.0 131.0,96.0 132.0,96.0 133.0,96.0 134.0,96.0 135.0,96.0 136.0,96.0 137.0,96.0 138.0,96.0 139.0,96.0 140.0,96.0 141.0,96.0 142.0,96.0 143.0,96.0 144.0,96.0 145.0,96.0 146.0,96.0 147.0,96.0 148.0,96.0 149.0,96.0 150.0,96.0 151.0,96.0 152.0,96.0 153.0,95.9 154.0,95.9 155.0,95.9 156.0,95.8 157.0,95.7 158.0,95.6 159.0,95.5 160.0,95.3 161.0,95.0 162.0,94.6 163.0,94.2 164.0,93.6 165.0,92.9 166.0,92.0 167.0,90.8 168.0,89.5 169.0,87.9 170.0,86.1 171.0,83.9 172.0,81.5 173.0,78.8 174.0,75.8 175.0,72.5 176.0,69.1 177.0,65.6 178.0,61.9 179.0,58.3 180.0,54.8 181.0,51.6 182.0,48.6 183.0,46.0 184.0,43.9 185.0,42.3 186.0,41.3 187.0,41.0 188.0,41.3 189.0,42.3 190.0,43.9 191.0,46.0 192.0,48.6 193.0,51.6 194.0,54.8 195.0,58.3 196.0,61.9 197.0,65.6 198.0,69.1 199.0,72.5 200.0,75.8 201.0,78.8 202.0,81.5 203.0,83.9 204.0,86.1 205.0,87.9 206.0,89.5 207.0,90.8 208.0,91.8 209.0,92.6 210.0,93.0 211.0,92.9 212.0,92.4 213.0,91.2 214.0,89.4 215.0,87.0 216.0,84.5 217.0,82.1 218.0,80.4 219.0,79.9 220.0,80.5 221.0,82.3 222.0,84.8 223.0,87.5 224.0,90.1 225.0,92.2 226.0,93.7 227.0,94.8 228.0,95.4 229.0,95.7 230.0,95.9 231.0,95.9 232.0,96.0 233.0,96.0 234.0,96.0 235.0,96.0 236.0,96.0 237.0,96.0 238.0,96.0 239.0,96.0 240.0,96.0 241.0,96.0 242.0,96.0 243.0,96.0 244.0,96.0 245.0,96.0 246.0,96.0 247.0,96.0 248.0,96.0 249.0,96.0 250.0,96.0 251.0,96.0 252.0,96.0 253.0,96.0 254.0,96.0 255.0,96.0 256.0,96.0 257.0,96.0 258.0,96.0 259.0,96.0"/><text x="192" y="32">F</text></svg></div>
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>触觉反馈 · 动力学仿真</div>
-            <h1>手指失去支撑后，如何稳住手掌？</h1>
+            <h1>手指如何凭触觉调整用力？</h1>
             <div class="copy"><div class="passage" id="note-tactile-0"><p>两只仿真手起初以相同的姿势撑在平台上。我让食指和中指下方的支撑板同时下降 8.3 毫米。左边只靠原有的预紧力，手掌最多倾斜了 10.8°，关节也越过了限位。右边根据每根手指的受力调整关节，重新压住下沉的板，最大倾角为 2.8°。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/reflex-pair.webp" width="1240" height="698" aria-label="同一次支撑变化下的两组仿真。橙色标出下沉的支撑板，曲线记录手掌倾角。右侧采用按各指受力调整关节的控制规则。"><source media="(max-width: 900px)" src="assets/video/compact/reflex-pair.mp4?v=2dc6bb5e5afd" type="video/mp4"><source src="assets/video/reflex-pair.mp4?v=525647947476" type="video/mp4"></video>
             <button type="button" class="play" aria-label="播放 同一次支撑变化下的两组仿真。橙色标出下沉的支撑板，曲线记录手掌倾角。右侧采用按各指受力调整关节的控制规则。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 初始支撑</button><button type="button" data-time="2" aria-pressed="false"><i>0:02</i> 平台下沉</button><button type="button" data-time="5.6" aria-pressed="false"><i>0:05.6</i> 恢复平衡</button></div><figcaption>同一次支撑变化下的两组仿真。橙色标出下沉的支撑板，曲线记录手掌倾角。右侧采用按各指受力调整关节的控制规则。 <a href="assets/video/reflex-pair.mp4?v=525647947476" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-tactile-1"><h2>倾斜得少，就一定站稳了吗？</h2><p>我在另一次实验里只让小指下方的平台下沉。加入触觉反馈后，最大倾角从 75.8° 降到了 4.4°，但手部外壳在失去支撑后仅 102 毫秒就碰到了地面。这一组的两次试验都判为失败。现在我会分开记录手掌倾角、外壳是否触地，以及手指何时重新承重。</p></div><div class="passage" id="note-tactile-2"><h2>触觉信号晚到 20 毫秒，会错过什么？</h2><p>为了看清控制器收到的信号，我又做了一组独立实验。固定手腕后，让五根手指分别下压，每次指令只持续 40 毫秒。触觉信号如果晚到 20 毫秒，控制器第一次察觉受力变化时，指令已经执行了至少一半。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/finger-delay.webp" width="1920" height="1080" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。" src="assets/video/finger-delay.mp4?v=51288421b2af"></video>
-            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-tactile-3"><p>我把触觉采样率设为 180 Hz，再加入 20 毫秒的传输延迟。对照绿线和金点可以看到，指腹的实际受力已经开始减小，控制器收到的读数却还在上升。</p></div></div>
+            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-tactile-3"><p>我把触觉采样率设为 180 Hz，再加入 20 毫秒的传输延迟。对照绿线和金点可以看到，指腹的实际受力已经开始减小，控制器收到的读数却还在上升。</p></div><div class="passage" id="note-tactile-4"><h2>从撑稳手掌到夹稳零件</h2><p>稳住手掌需要几根手指分担重量，夹住零件也有类似的问题。我在仿真里用三根手指夹起一枚零件，再从侧面推它。右边的手根据各指接触零件的先后顺序微调落点，等托座撤走后，再让受力较小的一侧夹紧一些。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/wave-grip.webp" width="1440" height="1000" aria-label="同一次侧推对照中，左侧按固定动作夹持，零件最多下滑 24.57 毫米。右侧根据指尖反馈调整了两次，最多下滑 0.72 毫米。第二次侧推附近为三分之一速回放。" src="assets/video/wave-grip.mp4?v=89f9b31a4917"></video>
+            <button type="button" class="play" aria-label="播放 同一次侧推对照中，左侧按固定动作夹持，零件最多下滑 24.57 毫米。右侧根据指尖反馈调整了两次，最多下滑 0.72 毫米。第二次侧推附近为三分之一速回放。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 三指合拢</button><button type="button" data-time="4.4" aria-pressed="false"><i>0:04.4</i> 调整夹力</button><button type="button" data-time="7" aria-pressed="false"><i>0:07</i> 第二次侧推</button></div><figcaption>同一次侧推对照中，左侧按固定动作夹持，零件最多下滑 24.57 毫米。右侧根据指尖反馈调整了两次，最多下滑 0.72 毫米。第二次侧推附近为三分之一速回放。 <a href="assets/video/wave-grip.mp4?v=89f9b31a4917" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div></div>
             <div class="references">触觉反馈 · 平衡控制 · 动力学仿真<a href="#/work/piano">相关项目 · 同一个琴键，两种按法<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
@@ -762,8 +762,8 @@ body:has(.detail:target) #home{display:none}
             <div class="references">SVSDF · 运动规划 · SE(2) / SE(3)</div>
           </article>
           <nav class="turn">
-            <a href="#/work/tactile"><span>← 上一篇</span>手指失去支撑后，如何稳住手掌？</a>
-            <a href="#/work/rokid-review"><span>下一篇 →</span>Rokid · 用智能眼镜辅助样衣质检</a>
+            <a href="#/work/tactile"><span>← 上一篇</span>手指如何凭触觉调整用力？</a>
+            <a href="#/work/rokid-review"><span>下一篇 →</span>Rokid · 三端协同质检台</a>
           </nav>
         </main><main id="/work/rokid-review" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-rokid-review">← 近期项目</a><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
@@ -777,11 +777,11 @@ body:has(.detail:target) #home{display:none}
       <circle cx="161" cy="62" r="2.5" class="point"/>
     </g></svg></div>
           <article>
-            <div class="byline"><span class="date">2026.12 — 至今</span>三端协同质检 · 参赛原型</div>
-            <h1>Rokid<span class="divider"> · </span><span class="topic">用智能眼镜辅助样衣质检</span></h1>
-            <div class="copy"><div class="passage" id="note-rokid-review-0"><p>一件样衣返修后，左前袋的位置改对了吗？我把首样和返样放在同一个页面，标出从袋口到下摆的距离。首样是 132 毫米，这次手动录入 128 毫米，虽然缩短了 4 毫米，仍然超过 125 毫米的上限。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-review.webp" width="1920" height="1080" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
-            <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4?v=274337e0e2f5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-rokid-review-1"><h2>哪些信息值得放在眼前？</h2><p>我让眼镜只显示当前样衣和待确认的操作。复核人员用戒指选中记录，在大屏查看两张图、输入读数，再轻按一次确认归档。重新打开历史记录时，可以同时查到这次的图片、读数和复核意见。</p></div><div class="passage" id="note-rokid-review-2"><p>这段流程已在 Rokid AIUI 预览环境中跑通，实物眼镜和戒指的联调还需要验证。</p></div></div>
-            <div class="references">样衣质检 · 多端协作<a href="#/work/agentcraft">相关项目 · Agentcraft · 用语音摆放三维模型<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="byline"><span class="date">2026.12 — 至今</span>样衣复核与到货验收 · 参赛原型</div>
+            <h1>Rokid<span class="divider"> · </span><span class="topic">三端协同质检台</span></h1>
+            <div class="copy"><div class="passage" id="note-rokid-review-0"><p>一件样衣返修后，要对照上次的记录重新测量。一批货送到时，也得先找到对应的采购单。我让眼镜先和工位上的质检屏配对，这样，质检员用戒指选中一条记录后，两个屏幕就会同步显示这次要核对的内容。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-inspection.webp" width="1920" height="1080" aria-label="云端联调录像。左侧是网页质检屏，右侧是 Rokid AIX 眼镜预览和模拟戒指操作。两次核对都可以在归档后查回原始记录。"><source media="(max-width: 900px)" src="assets/video/compact/rokid-inspection.mp4?v=b7143ef75cb7" type="video/mp4"><source src="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 云端联调录像。左侧是网页质检屏，右侧是 Rokid AIX 眼镜预览和模拟戒指操作。两次核对都可以在归档后查回原始记录。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" data-result="袋口到下摆 · 上限 125 mm" aria-pressed="true"><i>0:00</i> 样衣</button><button type="button" data-time="26" data-result="返样 128 mm · 超出 3 mm" aria-pressed="false"><i>0:26</i> 复测</button><button type="button" data-time="41" data-result="采购单 · 应收 24 件" aria-pressed="false"><i>0:41</i> 订单</button><button type="button" data-time="65" data-result="实收 22 件 · 短收 2 件" aria-pressed="false"><i>1:05</i> 验收</button></div><div class="sample travel"><span>核对记录</span><output>袋口到下摆 · 上限 125 mm</output></div><figcaption>云端联调录像。左侧是网页质检屏，右侧是 Rokid AIX 眼镜预览和模拟戒指操作。两次核对都可以在归档后查回原始记录。 <a href="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-rokid-review-1"><h2>返修后的口袋位置合格了吗？</h2><p>左前袋袋口到下摆的距离应为 120 ± 5 毫米。把两次测量放在一起看，首样是 132 毫米，返修后是 128 毫米。口袋往下移了 4 毫米，离合格范围还差 3 毫米。</p><figure><a href="assets/rokid-sample.webp" target="_blank" rel="noopener"><img src="assets/rokid-sample.webp" alt="首样和返样并排显示，右侧保留复核人员填写的尺寸和意见。" loading="lazy" width="1200" height="508" decoding="async"></a><figcaption>首样和返样并排显示，右侧保留复核人员填写的尺寸和意见。 </figcaption></figure></div><div class="passage" id="note-rokid-review-2"><h2>这批货少了几件？</h2><p>采购单上写着 24 件，现场清点了 22 件。复核人员确认短收 2 件后，可以从历史记录里调出对应的订单、到货照片和备注。归档只保存复核结果，不改动库存。</p><figure><a href="assets/rokid-receipt.webp" target="_blank" rel="noopener"><img src="assets/rokid-receipt.webp" alt="归档后重新打开这笔订单，仍能查到实收数量和待核对的差额。" loading="lazy" width="1200" height="564" decoding="async"></a><figcaption>归档后重新打开这笔订单，仍能查到实收数量和待核对的差额。 </figcaption></figure></div><div class="passage" id="note-rokid-review-3"><h2>原型进度</h2><p>我已通过腾讯云把网页质检屏和 Rokid 官方眼镜预览连起来，从工位配对到归档回查都可以操作。演示用软件模拟戒指手势，图片为合成素材，识别结果来自回放，人工读数由脚本代填。下一步是用实物眼镜和戒指一起测试。</p></div></div>
+            <div class="references">智能眼镜 · 样衣复核 · 到货验收<a href="#/work/agentcraft">相关项目 · Agentcraft · 用语音摆放三维模型<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/work/svsdf"><span>← 上一篇</span>机器狗转弯要留多大空间？</a>
@@ -809,7 +809,7 @@ body:has(.detail:target) #home{display:none}
             <div class="references">双相机示教 · 目标检测 · 区域选择</div>
           </article>
           <nav class="turn">
-            <a href="#/work/rokid-review"><span>← 上一篇</span>Rokid · 用智能眼镜辅助样衣质检</a>
+            <a href="#/work/rokid-review"><span>← 上一篇</span>Rokid · 三端协同质检台</a>
             <a href="#/work/evo-rl"><span>下一篇 →</span>Evo-RL · 让机械臂从纠错中学习</a>
           </nav>
         </main><main id="/work/evo-rl" class="detail wrap" tabindex="-1">
@@ -829,7 +829,8 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026 年</span>ATEpi 队长 · 强化学习</div>
             <h1>ATEC 2026<span class="divider"> · </span><span class="topic">机器狗借箱爬台</span></h1>
-            <div class="copy"><div class="passage" id="note-atec-0"><p>我带领 ATEpi 队参加 ATEC 2026 赛道二，负责线上赛的强化学习实验和算法流程设计。我们在 L1 线上赛拿到 52 分，位列总榜第 16 名，其中障碍穿越一项拿到满分。</p><figure class="result"><strong>36 / 36</strong><figcaption>线上赛 · 障碍穿越单项得分</figcaption></figure></div><div class="passage" id="note-atec-1"><h2>推箱和爬台，为什么分开练？</h2><p>D 任务要求机器狗借助一个 8 公斤的箱子翻过最高 1.2 米的平台。推箱时要压低机身，爬台时又要站起来抬腿。我们分别训练这两种动作，先把箱子推到墙边，再切换到爬台策略。</p></div><div class="passage" id="note-atec-2"><h2>机器人怎么知道该抬多高？</h2><p>我复现了 HIMLoco 和 Extreme Parkour。训练时，模拟器能直接提供脚边的地形高度。线上评测时，我们用 GRU 网络，根据激光雷达和机器人自身的运动信息估计附近的地形高度，再把结果交给爬台策略。</p></div></div>
+            <div class="copy"><div class="passage" id="note-atec-0"><p>我带领 ATEpi 队参加 ATEC 2026 赛道二，负责线上赛的强化学习实验和算法流程设计。下面这次仿真单独测试爬台策略。可以留意机器狗下台落地时，前腿怎样撑住身体，后腿又怎样跟上。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/atec-crossing.webp" width="768" height="576" aria-label="这是一次单独的跨台仿真测试，未录入推箱阶段。比赛成绩见文末。" src="assets/video/atec-crossing.mp4?v=6264b4c215ce"></video>
+            <button type="button" class="play" aria-label="播放 这是一次单独的跨台仿真测试，未录入推箱阶段。比赛成绩见文末。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 接近平台</button><button type="button" data-time="5.4" aria-pressed="false"><i>0:05.4</i> 越过台沿</button><button type="button" data-time="9" aria-pressed="false"><i>0:09</i> 恢复步态</button></div><figcaption>这是一次单独的跨台仿真测试，未录入推箱阶段。比赛成绩见文末。 <a href="assets/video/atec-crossing.mp4?v=6264b4c215ce" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div><div class="passage" id="note-atec-1"><h2>推箱和爬台，为什么分开练？</h2><p>D 任务要求机器狗借助一个 8 公斤的箱子翻过最高 1.2 米的平台。推箱时要压低机身，爬台时又要站起来抬腿。我们分别训练这两种动作，先把箱子推到墙边，再切换到爬台策略。</p></div><div class="passage" id="note-atec-2"><h2>机器人怎么知道该抬多高？</h2><p>我复现了 HIMLoco 和 Extreme Parkour。训练时，模拟器能直接提供脚边的地形高度。线上评测时，我们用 GRU 网络，根据激光雷达和机器人自身的运动信息估计附近的地形高度，再把结果交给爬台策略。</p></div><div class="passage" id="note-atec-3"><h2>线上赛成绩</h2><p>ATEpi 在 L1 线上赛获得 52 分，总榜第 16 名。其中，障碍穿越一项拿到满分 36 分。</p></div></div>
             <div class="references">四足机器人 · 强化学习 · 感知蒸馏</div>
           </article>
           <nav class="turn">
@@ -867,7 +868,7 @@ body:has(.detail:target) #home{display:none}
   <path d="m273 55 7-7 8 7v8h-15zm41-1 7-7 7 6v8l-7 2-7-1Z" fill="currentColor" fill-opacity=".14"/>
 </svg>
 <div><span>平面图</span><span>生成三维模型</span><span>眼镜中查看</span></div></div><figcaption>原型流程示意。以一张平面图为起点，生成可从不同角度观察的三维内容。</figcaption></figure></div><div class="passage" id="note-agentcraft-2"><p>这个项目获得了 Rokid Spatial Joy 2025 全球 AR &amp; AI 开发大赛技术创新奖。</p><figure><a href="assets/rokid-award.webp" target="_blank" rel="noopener"><img src="assets/rokid-award.webp" alt="团队于 2026 年 1 月领取的技术创新奖奖杯和证书。" loading="lazy" width="1000" height="662" decoding="async"></a><figcaption>团队于 2026 年 1 月领取的技术创新奖奖杯和证书。 </figcaption></figure></div></div>
-            <div class="references">3DGS · AR · 产品原型<a href="#/work/rokid-review">相关项目 · Rokid · 用智能眼镜辅助样衣质检<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references">3DGS · AR · 产品原型<a href="#/work/rokid-review">相关项目 · Rokid · 三端协同质检台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/work/agentic-md"><span>← 上一篇</span>各向异性复杂等离子体模拟</a>
@@ -879,7 +880,7 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2026.12 — 至今</span>灵巧操作与触觉感知</div>
             <h1>上海创智学院</h1>
             <div class="copy"><div class="passage" id="note-sii-0"><p>从 2026 年 12 月起，我在上海创智学院研究灵巧手弹钢琴。要让机器手弹出一个音，我先要弄清手指能不能在预定的时刻到达预定的位置。</p></div><div class="passage" id="note-sii-1"><h2>只伸食指，其他手指会跟着动吗？</h2><p>我先用一组模拟的手套数据检查动作映射。输入是手套记录格式里的 25 个骨架点，输出是灵巧手 22 个关节的目标角度。握拳后只伸食指，就能观察其他手指是否也被带动。</p><figure><div class="setup"><a href="assets/wave-rig.webp" target="_blank" rel="noopener"><img src="assets/wave-rig.webp" alt="固定在桌面底座上的 Sharpa Wave 灵巧手，正面可以看到五指的接触垫。" loading="lazy" width="720" height="1280" decoding="async"></a><a href="assets/wave-index.webp" target="_blank" rel="noopener"><img src="assets/wave-index.webp" alt="合成手套输入、仿真灵巧手和手指角度变化曲线。" loading="lazy" width="1600" height="900" decoding="async"></a></div><figcaption>左图为 Sharpa Wave 实物台架。右图为仿真回放，这一帧食指根部伸展 34.8°，其余手指根部的最大变化为 4.4°。 </figcaption></figure></div><div class="passage" id="note-sii-2"><h2>从手套动作到关节响应</h2><p>接上 MANUS 手套和实物手后，我把手套读数、关节指令和实测角度放在同一条时间轴上。这次屈伸中，食指根部的目标角度在手套开始动作后约 13 毫秒出现变化，实测关节又过了约 39 毫秒才开始跟随。</p><figure><a href="assets/manus-response.webp" target="_blank" rel="noopener"><img src="assets/manus-response.webp" alt="看上图左侧的三条竖虚线。蓝、绿、橙分别对应手套、目标角度和关节反馈的起始时间。这是一次动作的估计值，分析时间步长为 13 毫秒。" loading="lazy" width="1500" height="1250" decoding="async"></a><figcaption>看上图左侧的三条竖虚线。蓝、绿、橙分别对应手套、目标角度和关节反馈的起始时间。这是一次动作的估计值，分析时间步长为 13 毫秒。 </figcaption></figure></div><div class="passage" id="note-sii-3"><h2>把问题带回琴键</h2><p>钢琴触键实验目前在仿真里进行。我固定手腕，改变食指的姿势和按压时长，观察相邻琴键有没有被带动。接下来想在强化学习训练中比较，有了触觉反馈，手指能否更及时地调整落点和力度。</p></div></div>
-            <div class="references"><a href="#/work/piano">相关项目 · 同一个琴键，两种按法<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/tactile">相关项目 · 手指失去支撑后，如何稳住手掌？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references"><a href="#/work/piano">相关项目 · 同一个琴键，两种按法<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/tactile">相关项目 · 手指如何凭触觉调整用力？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/exp/rokid"><span>← 上一篇</span>Rokid（杭州灵伴科技有限公司）</a>
@@ -927,7 +928,7 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2025.09 — 至今</span>校园大使</div>
             <h1>Rokid（杭州灵伴科技有限公司）</h1>
             <div class="copy"><div class="passage" id="note-rokid-0"><p>从 2025 年 9 月起，我担任 Rokid 校园大使，和高校社团一起组织 AR 技术分享，帮学生团队对接 XR 项目。在 S 创、Google 开发者大会和 AdventureX 上，我和开发者及使用者聊起他们会在什么场合戴上智能眼镜、用起来还有哪些不方便。</p><figure><a href="assets/rokid-ambassador.webp" target="_blank" rel="noopener"><img src="assets/rokid-ambassador.webp" alt="Rokid 校园大使聘书（2025 年 9 月起聘）。" loading="lazy" width="1000" height="1334" decoding="async"></a><figcaption>Rokid 校园大使聘书（2025 年 9 月起聘）。 </figcaption></figure></div></div>
-            <div class="references">AR · XR · 校园交流<a href="#/work/agentcraft">相关项目 · Agentcraft · 用语音摆放三维模型<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/rokid-review">相关项目 · Rokid · 用智能眼镜辅助样衣质检<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references">AR · XR · 校园交流<a href="#/work/agentcraft">相关项目 · Agentcraft · 用语音摆放三维模型<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/rokid-review">相关项目 · Rokid · 三端协同质检台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/exp/fluxverse"><span>← 上一篇</span>南客松 S2 · Fluxverse</a>
