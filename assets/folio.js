@@ -5,6 +5,9 @@ const theme = document.querySelector('.theme');
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('contents');
 const homeTitle = document.title;
+// On a direct visit the URL fragment is available before CSS applies :target.
+const hashTarget = () => document.getElementById(location.hash.slice(1));
+const currentArticle = () => hashTarget()?.closest('main.detail');
 const motion = document.querySelector('.motion');
 const orbit = document.querySelector('.orbit');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -121,7 +124,7 @@ function syncMotion() {
   motion.setAttribute('aria-label', label);
   root.classList.toggle('moving', playing);
   root.classList.toggle('paused', !enabled);
-  if (playing && !document.querySelector('.detail:target')) orbit.unpauseAnimations();
+  if (playing && !currentArticle()) orbit.unpauseAnimations();
   else orbit.pauseAnimations();
 }
 motion.addEventListener('click', () => {
@@ -180,7 +183,6 @@ for (const player of document.querySelectorAll('.player')) {
     });
   }
 }
-const hashTarget = () => document.getElementById(location.hash.slice(1));
 
 function applyTheme() {
   theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
@@ -214,7 +216,7 @@ document.querySelector('.masthead').addEventListener('focusout', e => {
 const anchors = Array.from(document.querySelectorAll('#home section[id], [id^="entry-"]'));
 language.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-  const article = document.querySelector('.detail:target');
+  const article = currentArticle();
   const candidates = article ? [...article.querySelectorAll('.passage')] : anchors;
   const visible = candidates.filter(el => el.getBoundingClientRect().top <= 115).pop() || article;
   const id = visible?.id || 'home';
@@ -225,7 +227,7 @@ language.addEventListener('click', e => {
 });
 function route() {
   syncMotion();
-  const article = document.querySelector('.detail:target');
+  const article = currentArticle();
   document.title = article ? article.querySelector('h1').textContent + ' · ' + homeTitle : homeTitle;
   language.hash = location.hash;
   document.querySelectorAll('video').forEach(video => {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiedong Zhang · Robotics &amp; Embodied AI</title>
   <meta name="description" content="Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and smart glasses.">
-  <link rel="icon" href="assets/icon-jd.svg?v=d5b54018de" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=f832ebfb52" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -469,7 +469,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="Home">
-        <img src="assets/icon-jd.svg?v=d5b54018de" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=f832ebfb52" width="38" height="38" alt="JD">
         <span>张杰栋</span>
       </a>
       <nav id="contents" aria-label="Menu">
@@ -477,7 +477,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">Experience</a><a href="#fieldnotes">Outside the lab</a><a href="#contact">Contact</a>
       </nav>
       <div class="tools">
-        <a class="language" href="zh.html?v=d5b54018de" aria-label="Switch to Chinese">中文</a>
+        <a class="language" href="zh.html?v=f832ebfb52" aria-label="Switch to Chinese">中文</a>
         <button class="motion" type="button" data-pause="Pause background motion" data-resume="Play background motion" aria-label="Pause background motion" title="Pause background motion">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -942,6 +942,9 @@ const theme = document.querySelector('.theme');
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('contents');
 const homeTitle = document.title;
+// On a direct visit the URL fragment is available before CSS applies :target.
+const hashTarget = () => document.getElementById(location.hash.slice(1));
+const currentArticle = () => hashTarget()?.closest('main.detail');
 const motion = document.querySelector('.motion');
 const orbit = document.querySelector('.orbit');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1058,7 +1061,7 @@ function syncMotion() {
   motion.setAttribute('aria-label', label);
   root.classList.toggle('moving', playing);
   root.classList.toggle('paused', !enabled);
-  if (playing && !document.querySelector('.detail:target')) orbit.unpauseAnimations();
+  if (playing && !currentArticle()) orbit.unpauseAnimations();
   else orbit.pauseAnimations();
 }
 motion.addEventListener('click', () => {
@@ -1117,7 +1120,6 @@ for (const player of document.querySelectorAll('.player')) {
     });
   }
 }
-const hashTarget = () => document.getElementById(location.hash.slice(1));
 
 function applyTheme() {
   theme.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
@@ -1151,7 +1153,7 @@ document.querySelector('.masthead').addEventListener('focusout', e => {
 const anchors = Array.from(document.querySelectorAll('#home section[id], [id^="entry-"]'));
 language.addEventListener('click', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-  const article = document.querySelector('.detail:target');
+  const article = currentArticle();
   const candidates = article ? [...article.querySelectorAll('.passage')] : anchors;
   const visible = candidates.filter(el => el.getBoundingClientRect().top <= 115).pop() || article;
   const id = visible?.id || 'home';
@@ -1162,7 +1164,7 @@ language.addEventListener('click', e => {
 });
 function route() {
   syncMotion();
-  const article = document.querySelector('.detail:target');
+  const article = currentArticle();
   document.title = article ? article.querySelector('h1').textContent + ' · ' + homeTitle : homeTitle;
   language.hash = location.hash;
   document.querySelectorAll('video').forEach(video => {
