@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=f95d52fb0a" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=8275344185" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
-  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=20cf2f290862" as="font" crossorigin>
+  <link rel="preload" href="assets/fonts/serif-sc.woff2?v=d594429c0b10" as="font" crossorigin>
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('jz-theme') || 'light' } catch {}</script>
   <style>@font-face{font-family:Garamond;src:url(assets/fonts/garamond.woff2?v=aea50442fea2) format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:Garamond;src:url(assets/fonts/garamond-Italic.woff2?v=72571c459ddf) format('woff2');font-weight:400 800;font-style:italic;font-display:swap}
-@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=20cf2f290862) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=d594429c0b10) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
 :root{
   --paper:#f8f5ed;--ink:#202e2c;--type:#374641;--muted:#606862;--accent:#9c412b;
   --engraving:#365b59;--line:#c5c5b6;--light:#deddd0;--glass:rgba(248,245,237,.96);
@@ -138,27 +138,18 @@ body{isolation:isolate}
 .feature .read:hover{border-color:var(--accent)}
 .feature .read svg{width:13px}
 .feature figcaption a{display:none}
-.story{display:flex;flex-direction:column}
 .stops{display:flex;margin:0 0 14px;border-block:1px solid var(--line)}
 .stops button{flex:1 1 0;padding:9px 0;position:relative;font:500 14px/1.5 var(--sans);color:var(--muted);min-height:43px}
 .stops button i{font:italic 500 17px/1 var(--serif);margin-right:5px}
 .stops button[aria-pressed=true],.stops button:hover{color:var(--accent)}
 .stops button[aria-pressed=true]::after{content:"";position:absolute;height:2px;bottom:-1px;left:0;right:0;background:var(--accent)}
 html:not(.js) .stops{display:none}
-.frames{display:grid}
-.frame{position:relative;grid-area:1/1}
-.frame>img,.copy .frame>img{width:100%;height:auto;aspect-ratio:1.6;object-fit:contain;background:#151420;max-height:none}
-.frame:not(:first-child){visibility:hidden}
-.frame.current{visibility:visible}
-.js .frame:not(.current){visibility:hidden}
 .sample{display:flex;align-items:center;gap:10px;padding:9px 12px;color:#eeeade;background:#203331;font-size:12px;line-height:1.5}
 .sample span{color:#c6d8c9;flex:none}
 .travel output{font-size:13px;font-variant-numeric:tabular-nums}
 .travel{justify-content:space-between}
 html:not(.js) .travel{display:none}
 .decision{margin-top:10px;font-size:15px;line-height:1.7;color:var(--type)}
-.story figcaption{margin-top:8px}
-.feature .story figcaption{order:1;margin-top:6px;margin-bottom:0}
 .js .feature{display:grid;grid-template-rows:subgrid;grid-row:span 5;gap:0}
 @supports not (grid-template-rows:subgrid){.js .feature{display:flex}}
 .feature figure{align-self:start;width:100%;margin:0}
@@ -188,6 +179,7 @@ h3,h4{font-size:clamp(23px,2.05vw,29px);line-height:1.27}
 .project p{font-size:16px;max-width:51ch}
 .preview{min-width:0;justify-self:stretch}
 .preview figure{position:relative}
+.preview :is(.views,.insertion){pointer-events:none}
 .preview figcaption{display:block;line-height:1.55}
 .preview figcaption a{display:none}
 video{width:100%;background:#161d1a;object-fit:contain;aspect-ratio:16/9}
@@ -199,14 +191,16 @@ video{width:100%;background:#161d1a;object-fit:contain;aspect-ratio:16/9}
 html:not(.js) .theme{display:none}
 video[src*="dual-view"]{aspect-ratio:32/9}
 video[src*="piano-contact"]{aspect-ratio:850/238}
-video[src*="tactile-support"]{aspect-ratio:1136/774}
 video[src*="three-keys"]{aspect-ratio:1136/640}
-video[src*="support-loss"]{aspect-ratio:554/564}
 video[src*="quadruped-turn"]{aspect-ratio:776/642}
 video[src*="coin-alignment"]{aspect-ratio:822/336}
 .still{display:block;background:rgba(121,116,98,.05)}
 .still img{width:100%;height:clamp(115px,10.5vw,155px);object-fit:contain}
-.agentcraft .still img{object-fit:cover;object-position:center 45%}
+.views>div{color:var(--engraving);background:color-mix(in srgb,var(--engraving) 5%,transparent);padding:14px 0}
+.views svg{width:100%;height:auto}
+.views>div>div{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:clamp(12px,1.4vw,15px)}
+.preview .views>div>div{font-size:12px}
+.copy .views{max-width:560px}
 .rates{font:13px/1.45 var(--sans);font-variant-numeric:tabular-nums;padding:14px;background:color-mix(in srgb,var(--engraving) 5%,transparent)}
 .rates>span{display:block;margin-bottom:12px;color:var(--muted)}
 .rates div{display:grid;grid-template-columns:5.3em 1fr 4.3em;gap:6px;align-items:center}
@@ -271,21 +265,14 @@ video[src*="nut-focus"]{aspect-ratio:32/21}
 .route-row>span:last-child{text-align:right}
 .route-row small{color:var(--muted);display:block;margin-top:4px}
 .angles{padding-block:16px;border-block:1px solid var(--light)}
-.pair{display:grid;grid-template-columns:16fr 9fr;gap:8px}
-.pair img,.detail .pair img{display:block;width:100%;height:auto;max-height:none}
-.pair span{display:block;color:var(--muted);font-size:13px;margin:6px 0}
-.frame{min-width:0}
-.story .decision{margin-top:8px}
 .jumps button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
 @media(max-width:475px){.jumps button{flex-direction:column;font-size:13px}.jumps button i{font-size:15px;margin:0}}
-#entry-svsdf figure,#entry-tactile figure{align-self:center}
+#entry-svsdf figure{align-self:center}
 @media(max-width:600px){
  .route-row{grid-template-columns:49px minmax(0,1fr) 63px;gap:8px;font-size:12px}
  .route-row svg{stroke-width:1.7;stroke-linecap:butt}
  .route-row svg path{vector-effect:non-scaling-stroke}
  .scale{font-size:11px}
- .story .stops button{font-size:13px}
- .story .stops button i{display:none}
  .notebook-todo{margin-top:24px}
 }
 
@@ -304,6 +291,10 @@ body:has(.detail:target) #home{display:none}
 .references{border-top:1px solid var(--line);padding-top:17px;margin-block:28px 38px}
 .references a,.detail figcaption a{display:inline-flex;gap:5px;align-items:center}
 .detail figure img{max-height:72vh;width:100%;object-fit:contain}
+.detail figure>a{display:block}
+.detail figure img[src*="flux-s2"],.detail figure img[src*="coin-views"]{width:auto;margin:auto}
+.detail figcaption a{max-width:100%;vertical-align:middle}
+.detail figcaption a svg{flex:none}
 .copy figure,.measurements{margin:clamp(22px,2.5vw,32px) auto}
 .measurements{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}
 .measurements caption{font:500 19px/1.5 var(--serif);margin-bottom:12px;text-align:left}
@@ -313,11 +304,7 @@ body:has(.detail:target) #home{display:none}
 .measurements thead tr:first-child th+th,.measurements thead tr:nth-child(2) th:nth-child(odd),.measurements tbody td:nth-child(even){border-left:1px solid var(--line)}
 .measurements tbody tr:hover{background:color-mix(in srgb,var(--accent) 7%,transparent)}
 .detail h2{margin:36px 0 15px;font-size:23px}
-.clips{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.clips figure:only-child{max-width:620px}
-.detail .player:has(video[src*="support-loss"]){max-width:560px;margin:auto}
 .detail .player:has(video[src*="quadruped-turn"]){max-width:700px;margin:auto}
-.copy .story{max-width:740px}
 .copy h2,.copy h2:lang(zh){font-size:clamp(21px,2.2vw,28px);margin-top:42px;line-height:1.5}
 .turn{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);padding-top:26px}
 .turn a{font:500 22px/1.36 var(--serif)}
@@ -411,7 +398,7 @@ body:has(.detail:target) #home{display:none}
   .project p{font-size:15px}
   .project{grid-template-columns:1fr;gap:10px;padding-block:24px}
   .preview{grid-column:auto;grid-row:auto;margin-top:6px}
-  .still img,.agentcraft .still img{height:auto;max-height:230px;object-fit:contain}
+  .still img{height:auto;max-height:230px;object-fit:contain}
   .atec .preview{display:none}
   .preview .player{max-height:none}
   .tactile .preview figure{max-width:420px;margin:auto}
@@ -429,7 +416,6 @@ body:has(.detail:target) #home{display:none}
 @media(max-width:380px){
   .signature{font-size:18px}
   .bar{gap:4px}
-  .story .stops button i{display:none}
   .tools{gap:2px}
   #contents{font-size:14px}
   .links{column-gap:14px;font-size:13px}
@@ -450,7 +436,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=f95d52fb0a" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=8275344185" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -458,7 +444,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">经历</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=f95d52fb0a" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=8275344185" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -570,17 +556,17 @@ body:has(.detail:target) #home{display:none}
           <a class="read" href="#/work/piano">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-tactile">
           <div class="folio-head"><span>触觉反馈 · 动力学仿真</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><ellipse cx="78" cy="69" rx="15" ry="12.299999999999999" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="20" ry="16.4" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="25" ry="20.5" transform="rotate(-32 78 69)" class="rust"/><ellipse cx="78" cy="69" rx="30" ry="24.599999999999998" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="35" ry="28.7" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="40" ry="32.8" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="45" ry="36.9" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="50" ry="41.0" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="55" ry="45.099999999999994" transform="rotate(-32 78 69)" class="fine"/><circle class="point" cx="78" cy="69" r="3"/><path d="M78 69H261M125 96H261M187 27V104" class="fine" stroke-dasharray="3 3"/><path class="ink" d="M125.0,96.0 126.0,96.0 127.0,96.0 128.0,96.0 129.0,96.0 130.0,96.0 131.0,96.0 132.0,96.0 133.0,96.0 134.0,96.0 135.0,96.0 136.0,96.0 137.0,96.0 138.0,96.0 139.0,96.0 140.0,96.0 141.0,96.0 142.0,96.0 143.0,96.0 144.0,96.0 145.0,96.0 146.0,96.0 147.0,96.0 148.0,96.0 149.0,96.0 150.0,96.0 151.0,96.0 152.0,96.0 153.0,95.9 154.0,95.9 155.0,95.9 156.0,95.8 157.0,95.7 158.0,95.6 159.0,95.5 160.0,95.3 161.0,95.0 162.0,94.6 163.0,94.2 164.0,93.6 165.0,92.9 166.0,92.0 167.0,90.8 168.0,89.5 169.0,87.9 170.0,86.1 171.0,83.9 172.0,81.5 173.0,78.8 174.0,75.8 175.0,72.5 176.0,69.1 177.0,65.6 178.0,61.9 179.0,58.3 180.0,54.8 181.0,51.6 182.0,48.6 183.0,46.0 184.0,43.9 185.0,42.3 186.0,41.3 187.0,41.0 188.0,41.3 189.0,42.3 190.0,43.9 191.0,46.0 192.0,48.6 193.0,51.6 194.0,54.8 195.0,58.3 196.0,61.9 197.0,65.6 198.0,69.1 199.0,72.5 200.0,75.8 201.0,78.8 202.0,81.5 203.0,83.9 204.0,86.1 205.0,87.9 206.0,89.5 207.0,90.8 208.0,91.8 209.0,92.6 210.0,93.0 211.0,92.9 212.0,92.4 213.0,91.2 214.0,89.4 215.0,87.0 216.0,84.5 217.0,82.1 218.0,80.4 219.0,79.9 220.0,80.5 221.0,82.3 222.0,84.8 223.0,87.5 224.0,90.1 225.0,92.2 226.0,93.7 227.0,94.8 228.0,95.4 229.0,95.7 230.0,95.9 231.0,95.9 232.0,96.0 233.0,96.0 234.0,96.0 235.0,96.0 236.0,96.0 237.0,96.0 238.0,96.0 239.0,96.0 240.0,96.0 241.0,96.0 242.0,96.0 243.0,96.0 244.0,96.0 245.0,96.0 246.0,96.0 247.0,96.0 248.0,96.0 249.0,96.0 250.0,96.0 251.0,96.0 252.0,96.0 253.0,96.0 254.0,96.0 255.0,96.0 256.0,96.0 257.0,96.0 258.0,96.0 259.0,96.0"/><text x="192" y="32">F</text></svg></div>
-          <h3><a href="#/work/tactile">手指受力后，控制器多久才知道？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>我让五根手指在仿真中分别下压，比较指腹受力的时刻和控制器收到信号的时刻。再让手指突然失去支撑，看它来不来得及调整姿态。</p>
-          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/finger-delay.webp" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。" src="assets/video/finger-delay.mp4?v=51288421b2af"></video>
-            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <h3><a href="#/work/tactile">手指突然踩空，触觉能帮它站稳吗？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <p>我让灵巧手用五根手指撑住自己，再让指下的支撑板突然下沉。两只手从同一姿势开始，只有右边会根据每根手指的受力调整动作。</p>
+          <figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 食指和中指</button><button type="button" data-time="9" aria-pressed="false"><i>0:09</i> 小指</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/reflex-pair.webp" aria-label="两组仿真慢放。曲线记录手掌倾角，红点标出外壳首次触地的时刻。"><source media="(max-width: 900px)" src="assets/video/compact/reflex-pair.mp4?v=a1fdb2c046c6" type="video/mp4"><source src="assets/video/reflex-pair.mp4?v=4c3adc4c5fd1" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 两组仿真慢放。曲线记录手掌倾角，红点标出外壳首次触地的时刻。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>两组仿真慢放。曲线记录手掌倾角，红点标出外壳首次触地的时刻。 <a href="assets/video/reflex-pair.mp4?v=4c3adc4c5fd1" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/tactile">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-svsdf">
           <div class="folio-head"><span>运动规划 · SE(3) · 进行中</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><path class="fine" d="M9 114H268M23 8V124M36 26H240M36 60H242" stroke-dasharray="2 4"/><circle cx="84" cy="52" r="24" class="fine" stroke-dasharray="3 3"/><circle cx="84" cy="52" r="19" fill="url(#hatch)"/><circle cx="192" cy="79" r="21" class="fine" stroke-dasharray="3 3"/><circle cx="192" cy="79" r="16" fill="url(#hatch)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(33.0 43.9) rotate(36.15)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(43.7 52.6) rotate(41.26)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(54.4 62.3) rotate(43.18)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(65.1 72.3) rotate(42.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(75.8 81.4) rotate(38.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(86.5 88.9) rotate(30.57)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(97.2 93.9) rotate(18.58)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(107.9 96.0) rotate(2.78)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(118.6 94.9) rotate(-13.70)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(129.3 90.8) rotate(-27.12)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(140.0 84.1) rotate(-36.15)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(150.7 75.4) rotate(-41.26)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(161.4 65.7) rotate(-43.18)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(172.1 55.7) rotate(-42.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(182.8 46.6) rotate(-38.22)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(193.5 39.1) rotate(-30.57)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(204.2 34.1) rotate(-18.58)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(214.9 32.0) rotate(-2.78)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(225.6 33.1) rotate(13.70)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="fine" transform="translate(236.3 37.2) rotate(27.12)"/><rect x="-16" y="-9" width="32" height="18" rx="2" class="ink" transform="translate(247.0 43.9) rotate(36.15)"/><path class="rust" d="M33.0,43.9 35.1,45.5 37.3,47.2 39.4,48.9 41.6,50.7 43.7,52.6 45.8,54.5 48.0,56.4 50.1,58.4 52.3,60.3 54.4,62.3 56.5,64.4 58.7,66.4 60.8,68.4 63.0,70.3 65.1,72.3 67.2,74.2 69.4,76.1 71.5,77.9 73.7,79.7 75.8,81.4 77.9,83.1 80.1,84.7 82.2,86.2 84.4,87.6 86.5,88.9 88.6,90.1 90.8,91.2 92.9,92.2 95.1,93.1 97.2,93.9 99.3,94.5 101.5,95.1 103.6,95.5 105.8,95.8 107.9,96.0 110.0,96.0 112.2,95.9 114.3,95.7 116.5,95.4 118.6,94.9 120.7,94.3 122.9,93.6 125.0,92.8 127.2,91.9 129.3,90.8 131.4,89.7 133.6,88.4 135.7,87.1 137.9,85.6 140.0,84.1 142.1,82.5 144.3,80.8 146.4,79.1 148.6,77.3 150.7,75.4 152.8,73.5 155.0,71.6 157.1,69.6 159.3,67.7 161.4,65.7 163.5,63.6 165.7,61.6 167.8,59.6 170.0,57.7 172.1,55.7 174.2,53.8 176.4,51.9 178.5,50.1 180.7,48.3 182.8,46.6 184.9,44.9 187.1,43.3 189.2,41.8 191.4,40.4 193.5,39.1 195.6,37.9 197.8,36.8 199.9,35.8 202.1,34.9 204.2,34.1 206.3,33.5 208.5,32.9 210.6,32.5 212.8,32.2 214.9,32.0 217.0,32.0 219.2,32.1 221.3,32.3 223.5,32.6 225.6,33.1 227.7,33.7 229.9,34.4 232.0,35.2 234.2,36.1 236.3,37.2 238.4,38.3 240.6,39.6 242.7,40.9 244.9,42.4 247.0,43.9"/><circle cx="33.0" cy="43.9" r="3.2" class="point"/><circle cx="140.0" cy="84.1" r="3.2" class="point"/><circle cx="247.0" cy="43.9" r="3.2" class="point"/><text x="43" y="30">q₀</text><text x="225" y="24">q₁</text></svg></div>
           <h3><a href="#/work/svsdf">SVSDF 复现 · 转身需要多大空间？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>机器狗的中心能通过窄道，转弯时肩部却可能碰到立柱。我沿着路线追踪机身的位置和朝向，把它经过的空间画出来。</p>
-          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-beams.webp" aria-label="低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-beams.mp4?v=af203ab8e9b5" type="video/mp4"><source src="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>低梁下的仿真回放。留意蓝色的扫掠体在拐弯时向外伸出了多远。 <a href="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/swept-turn.webp" aria-label="转弯和出弯的两段慢放。蓝色标出机身扫过的空间，转弯外侧尤其明显。"><source media="(max-width: 900px)" src="assets/video/compact/swept-turn.mp4?v=cb227aa28ccf" type="video/mp4"><source src="assets/video/swept-turn.mp4?v=1dd48dcc53a6" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 转弯和出弯的两段慢放。蓝色标出机身扫过的空间，转弯外侧尤其明显。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>转弯和出弯的两段慢放。蓝色标出机身扫过的空间，转弯外侧尤其明显。 <a href="assets/video/swept-turn.mp4?v=1dd48dcc53a6" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/svsdf">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article><article class="feature" id="entry-rokid-review">
           <div class="folio-head"><span>Rokid 参赛项目 · 进行中</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
@@ -595,7 +581,7 @@ body:has(.detail:target) #home{display:none}
     </g></svg></div>
           <h3><a href="#/work/rokid-review">Rokid 三端协同质检台<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>复核返修的样衣时，手里还拿着尺子。我把操作分给三个设备。戒指负责选择，眼镜提示下一步，大屏对照两版样衣并记录尺寸。</p>
-          <figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-review.webp" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
+          <figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-review.webp" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
             <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4?v=274337e0e2f5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
           <a class="read" href="#/work/rokid-review">查看项目笔记<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article></div>
@@ -624,13 +610,24 @@ body:has(.detail:target) #home{display:none}
         </article><article class="project agentic-md" id="entry-agentic-md">
           <div class="project-meta"><span class="date">2025.01 — 2026.06</span><span>项目负责人 · 模拟引擎开发</span></div>
           <div class="project-text"><h3><a href="#/work/agentic-md">各向异性复杂等离子体模拟<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>我写了一个复杂等离子体模拟引擎，用它复现了文献中的双温动力学。</p></div>
-          <div class="preview"><a class="still" href="#/work/agentic-md" tabindex="-1" aria-hidden="true"><img src="assets/preview/plasma-simulation.webp" alt="" loading="lazy" width="820" height="272" decoding="async"></a></div>
+          <p>粒子会沿着离子流排成链吗？我用自己搭建的分子动力学引擎，比较了沿流向和垂直流向的粒子分布。</p></div>
+          <div class="preview"><a class="still" href="#/work/agentic-md" tabindex="-1" aria-hidden="true"><img src="assets/preview/plasma-chains.webp" alt="" loading="lazy" width="510" height="413" decoding="async"></a></div>
         </article><article class="project agentcraft" id="entry-agentcraft">
           <div class="project-meta"><span class="date">2025.07 — 2026.01</span><span>团队负责人 · 整体设计与实现</span></div>
           <div class="project-text"><h3><a href="#/work/agentcraft">Agentcraft 智能眼镜原型<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>我和团队做了两个原型，尝试在 AI 眼镜里把二维内容变成三维。</p></div>
-          <div class="preview"><a class="still" href="#/work/agentcraft" tabindex="-1" aria-hidden="true"><img src="assets/preview/rokid-award.webp" alt="" loading="lazy" width="636" height="421" decoding="async"></a></div>
+          <div class="preview"><figure class="views"><div><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 360 98" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M25 15h70v67H25z" opacity=".5"/>
+  <path d="M39 48 60 29 81 48v21H39Zm0 0h42M56 69V55h8v14"/>
+  <path d="M39 48 60 29 81 48Z" fill="currentColor" fill-opacity=".14"/>
+  <path d="M107 50h24m-6-5 6 5-6 5m100-5h24m-6-5 6 5-6 5" opacity=".7"/>
+  <path d="M148 48l17-16 17 28v20l-34-12Zm0 0 34 12m-22 12V58l9 3v14m-4-43 27-14 17 28v20l-27 14m0-20 27-14"/>
+  <path d="M165 32l27-14 17 28-27 14Zm17 28 27-14v20l-27 14Z" fill="currentColor" fill-opacity=".14"/>
+  <path d="m148 68 27-14 34 12m-34-12V34l17-16m-44 30 27-14 34 12" stroke-dasharray="2 4" opacity=".52"/>
+  <path d="M263 45q16-8 33-2h8q17-6 33 2l-4 19q-1 5-13 5-10 0-13-8l-3-10h-8l-3 10q-3 8-13 8-12 0-13-5Zm0 0 10-20q3-5 10-1m54 21-10-20q-3-5-10-1"/>
+  <path d="m273 55 7-7 8 7v8h-15zm41-1 7-7 7 6v8l-7 2-7-1Z" fill="currentColor" fill-opacity=".14"/>
+</svg>
+<div><span>平面图</span><span>生成三维模型</span><span>眼镜中查看</span></div></div></figure></div>
         </article></div>
       </section>
       <section id="path" class="chapter">
@@ -666,8 +663,8 @@ body:has(.detail:target) #home{display:none}
       </section>
       <section id="fieldnotes" class="chapter">
         <div class="section-title"><span class="num">05</span><h2>实验室之外</h2><i lang="en">Outside the lab</i></div>
-        <p class="notes">空闲时我弹古典钢琴，也会和不同专业的朋友组队参加黑客松。这两张照片拍于上海交通大学的 AI Hackathon Tour。</p>
-        <div class="photos"><figure><a href="assets/hackathon-building.webp" target="_blank" rel="noopener"><img src="assets/preview/hackathon-building.webp" alt="上海交通大学 AI Hackathon Tour 现场与队友协作" loading="lazy" width="1050" height="700" decoding="async"></a><figcaption>和队友一起调试原型。</figcaption></figure><figure><a href="assets/hackathon-team.webp" target="_blank" rel="noopener"><img src="assets/preview/hackathon-team.webp" alt="上海交通大学 AI Hackathon Tour 活动现场合影" loading="lazy" width="1050" height="700" decoding="async"></a><figcaption>和队友一起领取复赛证书。</figcaption></figure></div>
+        <p class="notes">空闲时我弹古典钢琴，也会和不同专业的朋友组队参加黑客松。</p>
+        <div class="photos"><figure><a href="assets/hackathon-building.webp" target="_blank" rel="noopener"><img src="assets/preview/hackathon-building.webp" alt="上海交通大学 AI Hackathon Tour 现场与队友协作" loading="lazy" width="1050" height="700" decoding="async"></a><figcaption>上海交通大学 AI Hackathon Tour，和队友一起调试原型。</figcaption></figure><figure><a href="assets/hackathon-team.webp" target="_blank" rel="noopener"><img src="assets/preview/hackathon-team.webp" alt="上海交通大学 AI Hackathon Tour 活动现场合影" loading="lazy" width="1050" height="700" decoding="async"></a><figcaption>和队友一起领取复赛证书。</figcaption></figure></div>
       </section>
     </div>
     <section id="contact" class="endpaper">
@@ -696,24 +693,21 @@ body:has(.detail:target) #home{display:none}
             <tr><th scope="col">指尖</th><th scope="col">指腹</th><th scope="col">指尖</th><th scope="col">指腹</th></tr></thead>
           <tbody><tr><th scope="row">200 ms</th><td>0.83</td><td>0.95</td><td>5.30</td><td>5.36</td></tr><tr><th scope="row">120 ms</th><td>1.04</td><td>1.25</td><td>4.74</td><td>4.71</td></tr><tr><th scope="row">80 ms</th><td>1.27</td><td>1.57</td><td>4.20</td><td>4.25</td></tr></tbody>
         </table><h2>怎样让手指学会控制触键</h2><p>我正在研究怎样用强化学习来训练触键动作。训练时，我希望策略既能按节拍落指和松手，又能尽量减少邻键受力。我想在相同的初始手势下，比较只用关节位置和加入触觉反馈的策略，观察误触次数和按键时刻的偏差。</p></div>
-
-            <div class="references">钢琴演奏 · 触觉反馈 · 强化学习<a href="#/work/tactile">相关项目 · 手指受力后，控制器多久才知道？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references">钢琴演奏 · 触觉反馈 · 强化学习<a href="#/work/tactile">相关项目 · 手指突然踩空，触觉能帮它站稳吗？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/work/agentcraft"><span>← 上一篇</span>Agentcraft 智能眼镜原型</a>
-            <a href="#/work/tactile"><span>下一篇 →</span>手指受力后，控制器多久才知道？</a>
+            <a href="#/work/tactile"><span>下一篇 →</span>手指突然踩空，触觉能帮它站稳吗？</a>
           </nav>
         </main><main id="/work/tactile" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-tactile">← 研究</a><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><ellipse cx="78" cy="69" rx="15" ry="12.299999999999999" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="20" ry="16.4" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="25" ry="20.5" transform="rotate(-32 78 69)" class="rust"/><ellipse cx="78" cy="69" rx="30" ry="24.599999999999998" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="35" ry="28.7" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="40" ry="32.8" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="45" ry="36.9" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="50" ry="41.0" transform="rotate(-32 78 69)" class="fine"/><ellipse cx="78" cy="69" rx="55" ry="45.099999999999994" transform="rotate(-32 78 69)" class="fine"/><circle class="point" cx="78" cy="69" r="3"/><path d="M78 69H261M125 96H261M187 27V104" class="fine" stroke-dasharray="3 3"/><path class="ink" d="M125.0,96.0 126.0,96.0 127.0,96.0 128.0,96.0 129.0,96.0 130.0,96.0 131.0,96.0 132.0,96.0 133.0,96.0 134.0,96.0 135.0,96.0 136.0,96.0 137.0,96.0 138.0,96.0 139.0,96.0 140.0,96.0 141.0,96.0 142.0,96.0 143.0,96.0 144.0,96.0 145.0,96.0 146.0,96.0 147.0,96.0 148.0,96.0 149.0,96.0 150.0,96.0 151.0,96.0 152.0,96.0 153.0,95.9 154.0,95.9 155.0,95.9 156.0,95.8 157.0,95.7 158.0,95.6 159.0,95.5 160.0,95.3 161.0,95.0 162.0,94.6 163.0,94.2 164.0,93.6 165.0,92.9 166.0,92.0 167.0,90.8 168.0,89.5 169.0,87.9 170.0,86.1 171.0,83.9 172.0,81.5 173.0,78.8 174.0,75.8 175.0,72.5 176.0,69.1 177.0,65.6 178.0,61.9 179.0,58.3 180.0,54.8 181.0,51.6 182.0,48.6 183.0,46.0 184.0,43.9 185.0,42.3 186.0,41.3 187.0,41.0 188.0,41.3 189.0,42.3 190.0,43.9 191.0,46.0 192.0,48.6 193.0,51.6 194.0,54.8 195.0,58.3 196.0,61.9 197.0,65.6 198.0,69.1 199.0,72.5 200.0,75.8 201.0,78.8 202.0,81.5 203.0,83.9 204.0,86.1 205.0,87.9 206.0,89.5 207.0,90.8 208.0,91.8 209.0,92.6 210.0,93.0 211.0,92.9 212.0,92.4 213.0,91.2 214.0,89.4 215.0,87.0 216.0,84.5 217.0,82.1 218.0,80.4 219.0,79.9 220.0,80.5 221.0,82.3 222.0,84.8 223.0,87.5 224.0,90.1 225.0,92.2 226.0,93.7 227.0,94.8 228.0,95.4 229.0,95.7 230.0,95.9 231.0,95.9 232.0,96.0 233.0,96.0 234.0,96.0 235.0,96.0 236.0,96.0 237.0,96.0 238.0,96.0 239.0,96.0 240.0,96.0 241.0,96.0 242.0,96.0 243.0,96.0 244.0,96.0 245.0,96.0 246.0,96.0 247.0,96.0 248.0,96.0 249.0,96.0 250.0,96.0 251.0,96.0 252.0,96.0 253.0,96.0 254.0,96.0 255.0,96.0 256.0,96.0 257.0,96.0 258.0,96.0 259.0,96.0"/><text x="192" y="32">F</text></svg></div>
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>触觉反馈 · 动力学仿真</div>
-            <h1>手指受力后，控制器多久才知道？</h1>
-            <div class="copy"><p>在仿真中，我固定手腕，让五根手指分别下压。每次指令持续 40 毫秒。如果触觉信号晚到 20 毫秒，控制器收到最初的受力变化时，这次下压就已经过半了。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/finger-delay.webp" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。" src="assets/video/finger-delay.mp4?v=51288421b2af"></video>
-            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>我把触觉采样率设为 180 Hz，给读数加入 20 毫秒的传输延迟。把接触力和控制器收到的数值放到一条时间轴上，就能看到同一次按压中，力已经开始减小，控制器收到的读数还在上升。</p><h2>指下的平台突然下沉，会发生什么？</h2><p>另一组仿真让灵巧手靠五根手指在平台上行走。上方的回放中，一根手指踩空。下方有两根手指同时失去支撑。我想知道，持续读取其他手指的受力，能不能帮这只手重新迈步。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/support-loss.webp" aria-label="同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。" src="assets/video/support-loss.mp4?v=276e694f64a5"></video>
-            <button type="button" class="play" aria-label="播放 同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>同一控制器的两次仿真。上方单指失去支撑后重新站稳，下方双指失去支撑后整只手翻倒。 <a href="assets/video/support-loss.mp4?v=276e694f64a5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>控制器先按规则调整手指落点，再用学习得到的策略短时间修正各关节的动作。为了分清触觉起了多大作用，我保持最初的反应和策略参数不变，一组固定最初的受力读数，另一组持续读取最新的受力。</p><p>在这一轮的 96 个仿真场景中，固定读数时有 23 次恢复迈步，持续更新时有 22 次。两组各有 60 次严重失衡。仅凭这一轮还看不出持续更新的优势。现在我把手指重新承重、手背有没有碰地、能否继续迈步分开记录。</p></div>
-            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/tactile-support.webp" aria-label="失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。" src="assets/video/tactile-support.mp4?v=78f292c65ae0"></video>
-            <button type="button" class="play" aria-label="播放 失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>失去支撑后的完整仿真对照。左列按规则调整落点，右列额外加入学习得到的关节修正。 <a href="assets/video/tactile-support.mp4?v=78f292c65ae0" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
-            <div class="references">触觉反馈 · 平衡控制 · 强化学习</div>
+            <h1>手指突然踩空，触觉能帮它站稳吗？</h1>
+            <div class="copy"><p>手指踩空后，控制器要多久才能察觉？我先固定手腕，让五根手指在仿真中分别下压。一次下压指令只持续 40 毫秒。如果触觉信号晚到 20 毫秒，控制器收到最初的受力变化时，这次下压就已经过半了。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/finger-delay.webp" aria-label="五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。" src="assets/video/finger-delay.mp4?v=51288421b2af"></video>
+            <button type="button" class="play" aria-label="播放 五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>五次独立按压仿真，慢放。绿线表示指腹接触力，金点表示控制器收到的触觉读数。 <a href="assets/video/finger-delay.mp4?v=51288421b2af" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>我把触觉采样率设为 180 Hz，给读数加入 20 毫秒的传输延迟。把接触力和控制器收到的数值放到一条时间轴上，就能看到同一次按压中，力已经开始减小，控制器收到的读数还在上升。</p><h2>两根手指同时踩空，其他手指能接住吗？</h2><p>我在仿真里让食指和中指下方的支撑板同时下降 8.3 毫米。左侧只靠原有的预紧力回稳，手掌最大倾角为 10.8°。右侧多了一条控制规则，按每根手指承担的重量调整关节，最大倾角降到了 2.8°。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 食指和中指</button><button type="button" data-time="9" aria-pressed="false"><i>0:09</i> 小指</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/reflex-pair.webp" aria-label="两组仿真慢放。曲线记录手掌倾角，红点标出外壳首次触地的时刻。"><source media="(max-width: 900px)" src="assets/video/compact/reflex-pair.mp4?v=a1fdb2c046c6" type="video/mp4"><source src="assets/video/reflex-pair.mp4?v=4c3adc4c5fd1" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 两组仿真慢放。曲线记录手掌倾角，红点标出外壳首次触地的时刻。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>两组仿真慢放。曲线记录手掌倾角，红点标出外壳首次触地的时刻。 <a href="assets/video/reflex-pair.mp4?v=4c3adc4c5fd1" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>手没翻倒，就算站稳了吗？</h2><p>小指下方的平台下沉时，触觉反射把最大倾角从 75.8° 降到 4.4°。单看这个数字，很容易以为右边的手已经稳住了。放慢回放才看清，它在失去支撑后 102 毫秒就碰到了地面。我把这两次都记为失败，并把倾角、外壳触地和手指重新承重分开记录。</p></div>
+            <div class="references">触觉反馈 · 平衡控制 · 动力学仿真</div>
           </article>
           <nav class="turn">
             <a href="#/work/piano"><span>← 上一篇</span>怎样让灵巧手只按一个键？</a>
@@ -725,8 +719,8 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2026.08 — 至今</span>运动规划 · SE(3) · 进行中</div>
             <h1>SVSDF 复现 · 转身需要多大空间？</h1>
             <div class="copy"><p>复现浙江大学 FAST Lab 的 SVSDF 规划方法时，我先在仿真中完成了平面规划，再把机身的高度、俯仰和侧倾加入规划。过低梁时，机身要压低。出弯时，还得留出把身体转正的空间。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/quadruped-turn.webp" aria-label="早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。" src="assets/video/quadruped-turn.mp4?v=b80aeccec34e"></video>
-            <button type="button" class="play" aria-label="播放 早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。 <a href="assets/video/quadruped-turn.mp4?v=b80aeccec34e" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>从几个姿态到整段轨迹</h2><p>只看紫色框，有可能漏掉机身一角从两个姿态之间扫过障碍物的瞬间。下面的蓝色区域把这一段运动经过的空间连了起来。我用扫掠体的有符号距离检查障碍物和机身的间隔，再调整轨迹。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-beams.webp" aria-label="低梁下的机身扫掠体。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-beams.mp4?v=af203ab8e9b5" type="video/mp4"><source src="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 低梁下的机身扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>低梁下的机身扫掠体。 <a href="assets/video/svsdf-swept-beams.mp4?v=5bb637760556" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>机身位置一样，朝向能差多少？</h2><p>最近我在三个独立的测试场景中对比了路径搜索结果和第一轮姿态调整。以 Neon 为例，180 个路径点的位置全部不变，其中 25 个点的朝向发生变化，最大的旋转差接近 90°。只画中心线，两条路线看起来会完全重合。</p><figure class="angles"><div class="scale"><b>旋转角度差 · 0–90°</b><span>朝向有变化的点 / 路径点总数</span></div><div class="route-row">
+            <button type="button" class="play" aria-label="播放 早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>早期 GO2 机身回放。绿色框是当前机身范围，紫色框为未来四秒内的五个位姿。 <a href="assets/video/quadruped-turn.mp4?v=b80aeccec34e" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>从几个姿态到整段轨迹</h2><p>只看紫色框，可能会漏掉机身一角在两个姿态之间擦过障碍物的瞬间。我把机身沿轨迹经过的空间连起来，用扫掠体的有符号距离检查它和障碍物的间隔，再调整轨迹。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/swept-turn.webp" aria-label="转弯和出弯的两段慢放。蓝色标出机身扫过的空间，转弯外侧尤其明显。"><source media="(max-width: 900px)" src="assets/video/compact/swept-turn.mp4?v=cb227aa28ccf" type="video/mp4"><source src="assets/video/swept-turn.mp4?v=1dd48dcc53a6" type="video/mp4"></video>
+            <button type="button" class="play" aria-label="播放 转弯和出弯的两段慢放。蓝色标出机身扫过的空间，转弯外侧尤其明显。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>转弯和出弯的两段慢放。蓝色标出机身扫过的空间，转弯外侧尤其明显。 <a href="assets/video/swept-turn.mp4?v=1dd48dcc53a6" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>机身位置一样，朝向能差多少？</h2><p>最近我在三个独立的测试场景中对比了路径搜索结果和第一轮姿态调整。以 Neon 为例，180 个路径点的位置全部不变，其中 25 个点的朝向发生变化，最大的旋转差接近 90°。只画中心线，两条路线看起来会完全重合。</p><figure class="angles"><div class="scale"><b>旋转角度差 · 0–90°</b><span>朝向有变化的点 / 路径点总数</span></div><div class="route-row">
               <span>Neon</span><svg aria-hidden="true" viewBox="0 0 600 48" preserveAspectRatio="none">
               <path d="M0 25H600" class="reference"/><path d="M95.00 48v-7.20M121.67 48v-3.61M125.00 48v-7.23M128.33 48v-10.84M131.67 48v-11.45M135.00 48v-11.45M138.33 48v-11.45M141.67 48v-11.45M195.00 48v-10.49M408.33 48v-11.49M411.67 48v-11.49M538.33 48v-3.61M541.67 48v-15.06M545.00 48v-28.81M548.33 48v-32.42M551.67 48v-43.86M555.00 48v-45.99M558.33 48v-45.99M561.67 48v-45.99M565.00 48v-45.99M568.33 48v-45.99M571.67 48v-45.99M575.00 48v-45.99M578.33 48v-45.99M581.67 48v-45.99"/></svg>
               <span>25 / 180<small>max 89.98°</small></span></div><div class="route-row">
@@ -736,13 +730,10 @@ body:has(.detail:target) #home{display:none}
               <span>Reactor</span><svg aria-hidden="true" viewBox="0 0 600 48" preserveAspectRatio="none">
               <path d="M0 25H600" class="reference"/><path d="M253.62 48v-2.38"/></svg>
               <span>1 / 207<small>max 4.66°</small></span></div><figcaption>每一列对应一个路径点。竖线越高，同一点调整前后的旋转差越大。三行各自按路径顺序排列。</figcaption></figure><p>目前我能用保存的中间结果复核局部调整，仍在排查为什么从起终点重新搜索时，无法完整重现之前的路线。上面的 GO2 视频展示早期机身几何规划，足端接触、步态稳定和实机跟踪要另外验证。</p></div>
-            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-pillars.webp" aria-label="绕立柱转身时的扫掠体。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-pillars.mp4?v=2ea02117f142" type="video/mp4"><source src="assets/video/svsdf-swept-pillars.mp4?v=c1f90f7cc219" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 绕立柱转身时的扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>绕立柱转身时的扫掠体。 <a href="assets/video/svsdf-swept-pillars.mp4?v=c1f90f7cc219" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/svsdf-swept-ramps.webp" aria-label="经过坡道时的扫掠体。"><source media="(max-width: 900px)" src="assets/video/compact/svsdf-swept-ramps.mp4?v=92fe5150bced" type="video/mp4"><source src="assets/video/svsdf-swept-ramps.mp4?v=80571f90b679" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="播放 经过坡道时的扫掠体。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>经过坡道时的扫掠体。 <a href="assets/video/svsdf-swept-ramps.mp4?v=80571f90b679" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
             <div class="references">SVSDF · 运动规划 · SE(2) / SE(3)</div>
           </article>
           <nav class="turn">
-            <a href="#/work/tactile"><span>← 上一篇</span>手指受力后，控制器多久才知道？</a>
+            <a href="#/work/tactile"><span>← 上一篇</span>手指突然踩空，触觉能帮它站稳吗？</a>
             <a href="#/work/rokid-review"><span>下一篇 →</span>Rokid 三端协同质检台</a>
           </nav>
         </main><main id="/work/rokid-review" class="detail wrap" tabindex="-1">
@@ -759,9 +750,8 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>Rokid 参赛项目 · 进行中</div>
             <h1>Rokid 三端协同质检台</h1>
-            <div class="copy"><p>一件样衣返修后，左前袋的位置改对了吗？我把首样和返样放在同一个页面，标出从袋口到下摆的距离。首样是 132 毫米，这次手动录入 128 毫米，虽然缩短了 4 毫米，仍然超过 125 毫米的上限。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-review.webp" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
+            <div class="copy"><p>一件样衣返修后，左前袋的位置改对了吗？我把首样和返样放在同一个页面，标出从袋口到下摆的距离。首样是 132 毫米，这次手动录入 128 毫米，虽然缩短了 4 毫米，仍然超过 125 毫米的上限。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 复核尺寸</button><button type="button" data-time="9.8" aria-pressed="false"><i>0:09.8</i> 眼镜确认</button><button type="button" data-time="13.2" aria-pressed="false"><i>0:13.2</i> 归档</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/rokid-review.webp" aria-label="AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。" src="assets/video/rokid-review.mp4?v=274337e0e2f5"></video>
             <button type="button" class="play" aria-label="播放 AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>AIUI 预览录屏。戒指手势由本机模拟，样衣图像和识别结果来自演示素材，尺寸由人录入。 <a href="assets/video/rokid-review.mp4?v=274337e0e2f5" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>哪些信息值得放在眼前？</h2><p>我让眼镜只显示当前样衣和待确认的操作。复核人员用戒指选中记录，在大屏查看两张图、输入读数，再轻按一次确认归档。重新打开历史记录时，可以同时查到这次的图片、读数和复核意见。</p><p>这段流程已在 Rokid AIUI 预览环境中跑通，实物眼镜和戒指的联调还需要验证。</p></div>
-
             <div class="references">样衣质检 · 多端协作</div>
           </article>
           <nav class="turn">
@@ -784,13 +774,9 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026 年</span>PAIRS · 阶段工作已完成</div>
             <h1>主动视觉：从整张工作台到螺母内孔</h1>
-            <div class="copy"><p>把螺母套到螺柱上，先要找到两件东西，接着才是对准内孔。如果把整幅图一起缩小，孔边和螺纹很容易糊在一起。我保留两个机位的全景，把模型选中的局部留清楚，再把外围处理得粗一些。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00.0</i> 找螺母</button><button type="button" data-time="12.3" aria-pressed="false"><i>0:12.3</i> 对准</button><button type="button" data-time="22.5" aria-pressed="false"><i>0:22.5</i> 撤离</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/nut-focus.webp" aria-label="实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。" src="assets/video/nut-focus.mp4?v=c921beb52615"></video>
-            <button type="button" class="play" aria-label="播放 实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。 <a href="assets/video/nut-focus.mp4?v=c921beb52615" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>怎么决定保留哪里？</h2><p>我每隔半秒用 Qwen 判断当前动作阶段，再用 GroundingDINO 在两路画面中分别找夹爪、螺母和螺柱。处理时把检测框向外扩一点，也保留正在相互靠近的物体之间的区域。这样就能检查模型有没有把对准时最重要的间隙抹掉。</p><p>12.3 秒时，腕部相机能清楚拍到螺母内孔。到 22.5 秒，夹爪已开始撤离，模型的阶段判断却从 3 退回到 2。复查时，我发现标注把撤离单列为第 4 阶段，而模型的选项只到第 3 阶段。这段录像用来检查模型选取的区域，没有运行机械臂的动作策略。</p><h2>投币示教里的四个瞬间</h2><p>整理投币数据时，我先按已有标注回看同一个动作。找硬币时看桌面，夹取时换到手腕，最后把硬币和槽口放在同一张图里。下面可以逐步对照原画面和整理后的训练输入。</p><figure class="story">
-          <div class="stops" role="group" aria-label="切换画面"><button type="button" aria-pressed="true"><i>01</i> 定位</button><button type="button" aria-pressed="false"><i>02</i> 夹取</button><button type="button" aria-pressed="false"><i>03</i> 靠近</button><button type="button" aria-pressed="false"><i>04</i> 对准</button></div>
-          <div class="frames" aria-live="polite"><div class="frame"><div class="pair"><div><img src="assets/coin-0-raw.webp" alt="投币示教 · 定位" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-0-focus.webp" alt="投币示教 · 定位 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">外部相机拍到整张桌面，聚焦图保留硬币。</div></div><div class="frame"><div class="pair"><div><img src="assets/coin-1-raw.webp" alt="投币示教 · 夹取" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-1-focus.webp" alt="投币示教 · 夹取 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">切到腕部相机，看两侧夹爪与硬币边缘的间隙。</div></div><div class="frame"><div class="pair"><div><img src="assets/coin-3-raw.webp" alt="投币示教 · 靠近" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-3-focus.webp" alt="投币示教 · 靠近 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">靠近存钱罐时，同时保留硬币边缘和红色槽口。</div></div><div class="frame"><div class="pair"><div><img src="assets/coin-4-raw.webp" alt="投币示教 · 对准" loading="lazy" width="1280" height="720" decoding="async"><span>相机原图</span></div><div><img src="assets/coin-4-focus.webp" alt="投币示教 · 对准 · 聚焦结果" loading="lazy" width="224" height="224" decoding="async"><span>聚焦结果</span></div></div><div class="decision">对准时，夹爪会遮住一部分槽口。剩下的边缘仍能帮助判断方向。</div></div></div>
-          <figcaption>按数据集的阶段标注选取相机和区域，右侧是 224 × 224 像素的输入。</figcaption></figure><p>这项工作目前告一段落。我负责数据采集与清洗、模型微调，也参与了仿真和真机测试。回看这些录像时，我最关心的是，当任务从抓住物体变成对准目标，模型能否及时换到下一处需要看清的位置。</p></div>
-            <h2>补充回放</h2><div class="clips"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-alignment.webp" aria-label="投币原始示教节选，两路画面同步播放。" src="assets/video/coin-alignment.mp4?v=e01e30efe088"></video>
-            <button type="button" class="play" aria-label="播放 投币原始示教节选，两路画面同步播放。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>投币原始示教节选，两路画面同步播放。 <a href="assets/video/coin-alignment.mp4?v=e01e30efe088" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+            <div class="copy"><p>把螺母套到螺柱上，先要找到两件东西，接着才是对准内孔。如果把整幅图一起缩小，孔边和螺纹很容易糊在一起。我保留两个机位的全景，把模型选中的局部留清楚，再把外围处理得粗一些。</p><figure><div class="stops jumps" role="group" aria-label="跳到视频片段"><button type="button" data-time="0" aria-pressed="true"><i>0:00</i> 找螺母</button><button type="button" data-time="12.3" aria-pressed="false"><i>0:12.3</i> 对准</button><button type="button" data-time="22.5" aria-pressed="false"><i>0:22.5</i> 撤离</button></div><div class="player"><video controls playsinline preload="none" data-poster="assets/nut-focus.webp" aria-label="实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。" src="assets/video/nut-focus.mp4?v=c921beb52615"></video>
+            <button type="button" class="play" aria-label="播放 实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>实机录像的离线处理。左列是外部相机，右列是腕部相机。上排标出检测框，下排保留局部细节。 <a href="assets/video/nut-focus.mp4?v=c921beb52615" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>怎么决定保留哪里？</h2><p>我每隔半秒用 Qwen 判断当前动作阶段，再用 GroundingDINO 在两路画面中分别找夹爪、螺母和螺柱。处理时把检测框向外扩一点，也保留正在相互靠近的物体之间的区域。这样就能检查模型有没有把对准时最重要的间隙抹掉。</p><p>12.3 秒时，腕部相机能清楚拍到螺母内孔。到 22.5 秒，夹爪已开始撤离，模型的阶段判断却从 3 退回到 2。复查时，我发现标注把撤离单列为第 4 阶段，而模型的选项只到第 3 阶段。这段录像用来检查模型选取的区域，没有运行机械臂的动作策略。</p><h2>投一枚硬币，需要看哪里？</h2><p>在投币任务里，外部相机能同时看到硬币和存钱罐。夹爪合拢后，手腕挡住了部分桌面，这时更值得看的是两指之间的硬币。等硬币移到存钱罐上方，硬币边缘和槽口之间的间隙就成了关键。</p><figure><a href="assets/coin-views.webp" target="_blank" rel="noopener"><img src="assets/coin-views.webp" alt="从上到下依次看桌面、夹爪和投币口。方框标注每个阶段需要看清的位置，用来说明选区思路。" loading="lazy" width="611" height="815" decoding="async"></a><figcaption>从上到下依次看桌面、夹爪和投币口。方框标注每个阶段需要看清的位置，用来说明选区思路。 </figcaption></figure><p>把两路录像停在同一帧，就能检查切换视角的时机。比如夹爪到了存钱罐上方，外部画面能看出它停在哪里，腕部画面则更容易判断硬币有没有对准。</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/coin-alignment.webp" aria-label="同一次投币示教的两路同步录像。左侧是外部相机，右侧是腕部相机，均为原始画面。" src="assets/video/coin-alignment.mp4?v=e01e30efe088"></video>
+            <button type="button" class="play" aria-label="播放 同一次投币示教的两路同步录像。左侧是外部相机，右侧是腕部相机，均为原始画面。"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>同一次投币示教的两路同步录像。左侧是外部相机，右侧是腕部相机，均为原始画面。 <a href="assets/video/coin-alignment.mp4?v=e01e30efe088" target="_blank" rel="noopener">单独打开视频<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><p>这项阶段工作已收尾。我负责数据采集与清洗、模型微调，也参与了仿真和真机测试。</p></div>
             <div class="references">双相机示教 · 目标检测 · 区域选择</div>
           </article>
           <nav class="turn">
@@ -802,8 +788,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026 年</span>MinT · 真机强化学习</div>
             <h1>Evo-RL · 机械臂如何从纠错中学习？</h1>
-            <div class="copy"><p>一条成功的轨迹里，哪些动作值得再学一遍？在上海交通大学 MinT 实验室，我们用 PiperX 做双臂装配实验。一只机械臂握住套筒，另一只抓起螺栓，对准开口后插入。即使最后装好了，中间也可能有好几次无效的尝试。</p><figure class="insertion"><div class="rates"><span>PiperX 螺栓插入 · 单次尝试成功率</span><div><span>RECAP</span><i style="--asr:57.78%" aria-hidden="true"></i><b>57.78%</b></div><div><span>SFT + Int.</span><i style="--asr:78.72%" aria-hidden="true"></i><b>78.72%</b></div><div><span>Evo-RL</span><i style="--asr:88.24%" aria-hidden="true"></i><b>88.24%</b></div></div><figcaption>按成功插入次数除以总尝试次数计算。SFT + Int. 表示在监督微调中加入人工纠正。这里展示 Evo-RL 第一轮的结果，数据来自论文图 6a。</figcaption></figure><p>在 Evo-RL 中，我们保留原始示教数据。人接手帮机器人完成任务时，我们取出人实际操控的那一段。对于示教和机器人自主完成的轨迹，我们用价值模型估计哪些动作比策略在当时的通常表现更好，让这些片段在下一轮训练中更常出现。</p><p>我负责绘制论文的全部图表，也参与了后期写作和校对。只看任务最终是否完成，很难区分一次对准和多次尝试后才成功。按尝试次数统计，就能看出这个差别。</p></div>
-
+            <div class="copy"><p>一条成功的轨迹里，哪些动作值得再学一遍？在上海交通大学 MinT 实验室，我们用 PiperX 做双臂装配实验。一只机械臂握住套筒，另一只抓起螺栓，对准开口后插入。即使最后装好了，中间也可能有好几次无效的尝试。</p><figure><a href="assets/piperx-bolt-insertion.webp" target="_blank" rel="noopener"><img src="assets/piperx-bolt-insertion.webp" alt="从左往右看，两臂分别抓起螺栓和套筒，对准、插入，最后把装好的零件放入盒中。" loading="lazy" width="1942" height="370" decoding="async"></a><figcaption>从左往右看，两臂分别抓起螺栓和套筒，对准、插入，最后把装好的零件放入盒中。 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Ye et al., Evo-RL · 图 4A，裁切转码 · CC BY-NC-SA 4.0<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>哪些片段值得再练？</h2><p>训练时，我们保留原有示教。有人接手帮机器人完成任务时，我们从成功的记录中取出人实际操控的那一段。对于示教和自主完成的轨迹，我们用价值模型估计哪些动作比策略在相同状态下的通常表现更好，在下一轮训练中多采样这些片段。</p><figure><a href="assets/evo-method.webp" target="_blank" rel="noopener"><img src="assets/evo-method.webp" alt="粉色标出人接手的片段，橙色标出根据估计优势筛选的片段。两路数据一起用于更新策略。" loading="lazy" width="1500" height="790" decoding="async"></a><figcaption>粉色标出人接手的片段，橙色标出根据估计优势筛选的片段。两路数据一起用于更新策略。 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">Ye et al., Evo-RL · 图 1，转码 · CC BY-NC-SA 4.0<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure><h2>每试一次，有多大把握插进去？</h2><p>我负责绘制论文的全部图表，也参与了后期写作和校对。只看任务最终是否完成，很难区分一次对准和多次尝试后才成功。按尝试次数统计，就能看出这个差别。</p><figure class="insertion"><div class="rates"><span>PiperX 螺栓插入 · 单次尝试成功率</span><div><span>RECAP</span><i style="--asr:57.78%" aria-hidden="true"></i><b>57.78%</b></div><div><span>SFT + Int.</span><i style="--asr:78.72%" aria-hidden="true"></i><b>78.72%</b></div><div><span>Evo-RL</span><i style="--asr:88.24%" aria-hidden="true"></i><b>88.24%</b></div></div><figcaption>按成功插入次数除以总尝试次数计算。SFT + Int. 表示在监督微调中加入人工纠正。这里展示 Evo-RL 第一轮的结果，数据来自论文图 6a。</figcaption></figure></div>
             <div class="references">PiperX · SO-101 · arXiv:2610.13345<a href="https://arxiv.org/abs/2610.13345" target="_blank" rel="noopener">论文原文<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="https://github.com/MINT-SJTU/Evo-RL" target="_blank" rel="noopener">项目仓库<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
@@ -816,7 +801,6 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2026 年</span>队长 · 强化学习</div>
             <h1>ATEC 2026 机器人挑战赛 · ATEpi 队</h1>
             <div class="copy"><p>我带领 ATEpi 队参加 ATEC 2026，负责线上赛的强化学习实验。我复现了 HIMLoco 和 Extreme Parkour，搭建了全身控制的训练流程。在队内评测中，经过两阶段教师与学生模型蒸馏，策略的任务成功率为 84%。用历史观测估计参数时，机器人在这组测试中没有摔倒。</p><p>在官方线上赛中，队伍的障碍穿越成绩为 36/36，赛道 2 总分为 52 分，位列 L1 总榜第 16 名。</p></div>
-
             <div class="references">强化学习 · 全身控制 · Sim2Real</div>
           </article>
           <nav class="turn">
@@ -828,8 +812,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2025.01 — 2026.06</span>项目负责人 · 模拟引擎开发</div>
             <h1>各向异性复杂等离子体模拟</h1>
-            <div class="copy"><p>我用 Taichi 和 PyTorch 搭建模拟引擎，研究各向异性复杂等离子体，并复现 Ivlev 等人在 2015 年发表在 PRX 上的双温动力学结果。我也接入了 memU 和 Claude-Scientist，把实验数据的归档自动化。</p><figure><a href="assets/plasma-simulation.webp" target="_blank" rel="noopener"><img src="assets/plasma-simulation.webp" alt="项目仓库中的仿真结果，复现了 Ivlev 等人发表于 PRX（2015）的双温动力学。" loading="lazy" width="2000" height="663" decoding="async"></a><figcaption>项目仓库中的仿真结果，复现了 Ivlev 等人发表于 PRX（2015）的双温动力学。 </figcaption></figure><p>这项工作用于我的本科毕业设计和国家级大学生创新训练项目，也支持了国际空间站相关的数据处理。</p></div>
-
+            <div class="copy"><p>如果粒子沿离子流排成链，选定一个粒子后，在相同距离上，顺着流向应该比横着更容易找到它的邻居。我用 Taichi 和 PyTorch 搭建模拟引擎，把这两个方向的粒子对关联函数画在同一张图里。</p><figure><a href="assets/plasma-chains.webp" target="_blank" rel="noopener"><img src="assets/plasma-chains.webp" alt="先看左下角的 ER4L 组。蓝线沿流向，在约 0.2 毫米处有一个很高的峰。橙线取垂直方向，在相同距离处低得多。数据来自对 Ivlev 等人 2008 年工作的模拟复现。" loading="lazy" width="1600" height="906" decoding="async"></a><figcaption>先看左下角的 ER4L 组。蓝线沿流向，在约 0.2 毫米处有一个很高的峰。橙线取垂直方向，在相同距离处低得多。数据来自对 Ivlev 等人 2008 年工作的模拟复现。 </figcaption></figure><h2>同一个系统里，两类粒子的温度会趋于一致吗？</h2><p>我又用另一组模拟检验引擎。两类粒子之间的作用力不满足互易性时，两者都在升温，温度之比却逐渐稳定在 2.86 左右。我把升温速度和温度比放在一起检查，这样就能分辨两条看似平行的曲线相差多少。</p><figure><a href="assets/plasma-simulation.webp" target="_blank" rel="noopener"><img src="assets/plasma-simulation.webp" alt="这组模拟复现了 Ivlev 等人 2015 年的双温动力学研究。左图是两类粒子的温度，中图的对数斜率都接近 2/3，右图是温度比。" loading="lazy" width="2000" height="663" decoding="async"></a><figcaption>这组模拟复现了 Ivlev 等人 2015 年的双温动力学研究。左图是两类粒子的温度，中图的对数斜率都接近 2/3，右图是温度比。 </figcaption></figure><p>这套引擎用于我的本科毕业设计和国家级大学生创新训练项目，也支持了国际空间站相关的数据处理。</p></div>
             <div class="references">Taichi · 分子动力学 · AI4S<a href="https://github.com/thematteroftime/agentic-md-for-dummies" target="_blank" rel="noopener">项目仓库<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
@@ -841,8 +824,18 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2025.07 — 2026.01</span>团队负责人 · 整体设计与实现</div>
             <h1>Agentcraft 智能眼镜原型</h1>
-            <div class="copy"><p>我和队友想试试，能不能让人戴上智能眼镜，换个角度看看一张平面图里的物体。为此我们做了两个原型。我负责设计和实现，把 Tripo3D、3DGS 和 WorldGen、World Labs 的接口接到一起。</p><figure><a href="assets/rokid-award.webp" target="_blank" rel="noopener"><img src="assets/rokid-award.webp" alt="团队于 2026 年 1 月领取的技术创新奖奖杯和证书。" loading="lazy" width="1000" height="662" decoding="async"></a><figcaption>团队于 2026 年 1 月领取的技术创新奖奖杯和证书。 </figcaption></figure><p>这个项目获得了 Rokid Spatial Joy 2025 全球 AR &amp; AI 开发大赛技术创新奖。</p></div>
-
+            <div class="copy"><p>一张平面图里的物体，换个角度看会是什么样？我和队友做了两版智能眼镜原型。我负责整体设计和实现，用 Tripo3D 和 3DGS 生成三维内容，还接入了 WorldGen 和 World Labs 的接口。</p><figure class="views"><div><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 360 98" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M25 15h70v67H25z" opacity=".5"/>
+  <path d="M39 48 60 29 81 48v21H39Zm0 0h42M56 69V55h8v14"/>
+  <path d="M39 48 60 29 81 48Z" fill="currentColor" fill-opacity=".14"/>
+  <path d="M107 50h24m-6-5 6 5-6 5m100-5h24m-6-5 6 5-6 5" opacity=".7"/>
+  <path d="M148 48l17-16 17 28v20l-34-12Zm0 0 34 12m-22 12V58l9 3v14m-4-43 27-14 17 28v20l-27 14m0-20 27-14"/>
+  <path d="M165 32l27-14 17 28-27 14Zm17 28 27-14v20l-27 14Z" fill="currentColor" fill-opacity=".14"/>
+  <path d="m148 68 27-14 34 12m-34-12V34l17-16m-44 30 27-14 34 12" stroke-dasharray="2 4" opacity=".52"/>
+  <path d="M263 45q16-8 33-2h8q17-6 33 2l-4 19q-1 5-13 5-10 0-13-8l-3-10h-8l-3 10q-3 8-13 8-12 0-13-5Zm0 0 10-20q3-5 10-1m54 21-10-20q-3-5-10-1"/>
+  <path d="m273 55 7-7 8 7v8h-15zm41-1 7-7 7 6v8l-7 2-7-1Z" fill="currentColor" fill-opacity=".14"/>
+</svg>
+<div><span>平面图</span><span>生成三维模型</span><span>眼镜中查看</span></div></div><figcaption>原型流程示意。以一张平面图为起点，生成可从不同角度观察的三维内容。</figcaption></figure><p>这个项目获得了 Rokid Spatial Joy 2025 全球 AR &amp; AI 开发大赛技术创新奖。</p><figure><a href="assets/rokid-award.webp" target="_blank" rel="noopener"><img src="assets/rokid-award.webp" alt="团队于 2026 年 1 月领取的技术创新奖奖杯和证书。" loading="lazy" width="1000" height="662" decoding="async"></a><figcaption>团队于 2026 年 1 月领取的技术创新奖奖杯和证书。 </figcaption></figure></div>
             <div class="references">3DGS · AR · 产品原型</div>
           </article>
           <nav class="turn">
@@ -854,8 +847,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026.12 — 至今</span>灵巧操作与触觉感知</div>
             <h1>上海创智学院</h1>
-            <div class="copy"><p>从 2026 年 12 月起，我在上海创智学院研究灵巧手弹钢琴。要让机器手弹出一个音，我先要弄清手指能不能在预定的时刻到达预定的位置。</p><p>我用 MANUS 数据手套遥操作灵巧手，把 22 个关节的目标位置和实际位置按时间对齐，逐个查看每次屈伸时的跟随情况。</p><p>触键实验目前在仿真中进行。我先固定手腕，只改变食指的姿势和下压时长，这样就能分开观察手指动作和琴键的响应。</p><p>现在我在研究触觉信号怎样参与强化学习训练，尤其关心食指开始接触琴键后，策略还能不能及时调整落点和力度。</p><h2>实物调试记录</h2><p>下面两张照片记录了调试时的手部安装和传感器检查。第二张照片中，线轴由人工放置，机械手保持静止。</p><figure><div class="setup"><a href="assets/wave-rig.webp" target="_blank" rel="noopener"><img src="assets/preview/wave-rig.webp" alt="固定在桌面底座上的 Sharpa Wave 灵巧手，正面可以看到五指的接触垫。" loading="lazy" width="450" height="800" decoding="async"></a><a href="assets/wave-spool.webp" target="_blank" rel="noopener"><img src="assets/wave-spool.webp" alt="相机拍摄的静止手掌和白色线轴。" loading="lazy" width="768" height="432" decoding="async"></a></div><figcaption>Sharpa Wave 的桌面安装与掌心放置线轴时的相机视角。</figcaption></figure></div>
-
+            <div class="copy"><p>从 2026 年 12 月起，我在上海创智学院研究灵巧手弹钢琴。要让机器手弹出一个音，我先要弄清手指能不能在预定的时刻到达预定的位置。</p><h2>只伸食指，其他手指会跟着动吗？</h2><p>我先用一组模拟的手套数据检查动作映射。输入是手套记录格式里的 25 个骨架点，输出是灵巧手 22 个关节的目标角度。握拳后只伸食指，就能观察其他手指是否也被带动。</p><figure><div class="setup"><a href="assets/wave-rig.webp" target="_blank" rel="noopener"><img src="assets/wave-rig.webp" alt="固定在桌面底座上的 Sharpa Wave 灵巧手，正面可以看到五指的接触垫。" loading="lazy" width="720" height="1280" decoding="async"></a><a href="assets/wave-index.webp" target="_blank" rel="noopener"><img src="assets/wave-index.webp" alt="合成手套输入、仿真灵巧手和手指角度变化曲线。" loading="lazy" width="1600" height="900" decoding="async"></a></div><figcaption>左图为 Sharpa Wave 实物台架。右图为仿真回放，这一帧食指根部伸展 34.8°，其余手指根部的最大变化为 4.4°。</figcaption></figure><h2>从手套动作到关节响应</h2><p>接上 MANUS 手套和实物手后，我把手套读数、关节指令和实测角度放在同一条时间轴上。这次屈伸中，食指根部的目标角度在手套开始动作后约 13 毫秒出现变化，实测关节又过了约 39 毫秒才开始跟随。</p><figure><a href="assets/manus-response.webp" target="_blank" rel="noopener"><img src="assets/manus-response.webp" alt="看上图左侧的三条竖虚线。蓝、绿、橙分别对应手套、目标角度和关节反馈的起始时间。这是一次动作的估计值，分析时间步长为 13 毫秒。" loading="lazy" width="1500" height="1250" decoding="async"></a><figcaption>看上图左侧的三条竖虚线。蓝、绿、橙分别对应手套、目标角度和关节反馈的起始时间。这是一次动作的估计值，分析时间步长为 13 毫秒。 </figcaption></figure><h2>把问题带回琴键</h2><p>钢琴触键实验目前在仿真里进行。我固定手腕，改变食指的姿势和按压时长，观察相邻琴键有没有被带动。接下来想在强化学习训练中比较，有了触觉反馈，手指能否更及时地调整落点和力度。</p></div>
             <div class="references"><a href="#/work/piano">相关项目 · 怎样让灵巧手只按一个键？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
@@ -868,7 +860,6 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2026.08 — 至今</span>科研实习生 · 线上兼职</div>
             <h1>香港科技大学<span class="org-name">（广州）</span>· PAIRS 实验室</h1>
             <div class="copy"><p>我在 PAIRS 远程参与机器人主动视觉研究。机械臂靠近目标时，夹爪经常挡住外部相机。我将外部相机和腕部相机的画面逐帧对齐，比较同一时刻能从不同角度看到哪些细节。</p><p>我负责数据采集和清洗，微调 Qwen-4B 并用它生成数据，在 Piper 机械臂上训练和测试 π₀ 和 π₀.₅，也参与了论文撰写和图表制作。主动视觉这部分工作已暂时收尾。</p></div>
-
             <div class="references"><a href="#/work/active-vision">相关项目 · 主动视觉：从整张工作台到螺母内孔<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
@@ -880,8 +871,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2026.07 — 至今</span>机器人科研实习生 · 线下全职</div>
             <h1>上海交通大学 · MinT 实验室</h1>
-            <div class="copy"><p>我在上海交大 MinT 实验室主要参与 Evo-RL，研究怎样利用人工纠错和机器人自己积累的经验来改进操作策略。我负责绘制论文的全部图表，参与后期写作和校对。论文已投稿至 ICRA 2027。</p><p>在真机实验中，我参与了七轴版 SO101 的标定，在 Piper 上采集示教数据、训练和测试策略。我还做过 starVLA 的基准任务适配，以及 OpenArm 与 Jetson Orin 的集成调试。</p><p>另一项工作关注双臂示教数据中的虚假耦合。我调研了常用的双臂数据集，逐项核对了调度覆盖度指标的来源。相关论文 Learn the Task, Not the Schedule 已投稿至 ICLR 2027。</p></div>
-
+            <div class="copy"><p>在上海交通大学 MinT 实验室，我主要参与 Evo-RL。团队研究如何从人工纠正和机器人自主尝试中挑出有用的训练片段。我负责绘制论文的全部图表，也参与了后期写作和校对。论文已投稿至 ICRA 2027。</p><p>在真机实验中，我参与了七轴版 SO101 的标定，在 Piper 上采集示教数据、训练和测试策略。我还做过 starVLA 的基准任务适配，以及 OpenArm 与 Jetson Orin 的集成调试。</p><p>另一项工作关注双臂示教数据中的虚假耦合。我调研了常用的双臂数据集，逐项核对了调度覆盖度指标的来源。相关论文 Learn the Task, Not the Schedule 已投稿至 ICLR 2027。</p></div>
             <div class="references"><a href="#/work/evo-rl">相关项目 · Evo-RL · 机械臂如何从纠错中学习？<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
@@ -894,7 +884,6 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2025.09 — 至今</span>校园大使</div>
             <h1>Rokid（杭州灵伴科技有限公司）</h1>
             <div class="copy"><p>从 2025 年 9 月起，我担任 Rokid 校园大使，和高校社团一起组织 AR 技术分享，帮学生团队对接 XR 项目。在 S 创、Google 开发者大会和 AdventureX 上，我和开发者及使用者聊起他们会在什么场合戴上智能眼镜、用起来还有哪些不方便。</p><figure><a href="assets/rokid-ambassador.webp" target="_blank" rel="noopener"><img src="assets/rokid-ambassador.webp" alt="Rokid 校园大使聘书（2025 年 9 月起聘）。" loading="lazy" width="1000" height="1334" decoding="async"></a><figcaption>Rokid 校园大使聘书（2025 年 9 月起聘）。 </figcaption></figure></div>
-
             <div class="references">AR · XR · 校园交流</div>
           </article>
           <nav class="turn">
@@ -906,8 +895,7 @@ body:has(.detail:target) #home{display:none}
           <article>
             <div class="byline"><span class="date">2025.10 — 至今</span>赞助协调 · 活动运营</div>
             <h1>南客松 S2 · Fluxverse</h1>
-            <div class="copy"><p>我参与南客松的筹备，和赞助方沟通并协调活动所需的资源，也协助运营一个有 500 多名成员的创客社区。</p></div>
-
+            <div class="copy"><p>南客松 S2 在南京建邺举行，参赛者有 48 小时组队、开发，再把原型演示给现场观众。我在筹备阶段负责联系赞助方，了解团队需要哪些资源，再和合作方逐项确认能提供的支持。活动之外，我也协助运营一个有 500 多名成员的创客社区。</p><figure><a href="assets/flux-s2.webp" target="_blank" rel="noopener"><img src="assets/flux-s2.webp" alt="2026 年 5 月，Flux 南客松 S2 开幕式。图源为南京大学新科技校友会创客俱乐部。" loading="lazy" width="640" height="427" decoding="async"></a><figcaption>2026 年 5 月，Flux 南客松 S2 开幕式。图源为南京大学新科技校友会创客俱乐部。 <a href="https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm" target="_blank" rel="noopener">南京大学校友网原文<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
 
           </article>
           <nav class="turn">
@@ -1049,16 +1037,6 @@ motion.addEventListener('click', () => {
 });
 reduce.addEventListener('change', syncMotion);
 document.addEventListener('visibilitychange', syncMotion);
-for(const story of document.querySelectorAll('.story')){
-  const buttons=story.querySelectorAll('button');
-  const frames=story.querySelectorAll('.frame');
-  function select(index) {
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    frames.forEach((frame,i)=>frame.classList.toggle('current',i===index));
-  }
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
-  select(0);
-}
 // Hidden articles share the homepage DOM. Fetch only covers near the reader.
 const covers = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {

@@ -131,16 +131,6 @@ motion.addEventListener('click', () => {
 });
 reduce.addEventListener('change', syncMotion);
 document.addEventListener('visibilitychange', syncMotion);
-for(const story of document.querySelectorAll('.story')){
-  const buttons=story.querySelectorAll('button');
-  const frames=story.querySelectorAll('.frame');
-  function select(index) {
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    frames.forEach((frame,i)=>frame.classList.toggle('current',i===index));
-  }
-  buttons.forEach((button,i)=>button.addEventListener('click',()=>select(i)));
-  select(0);
-}
 // Hidden articles share the homepage DOM. Fetch only covers near the reader.
 const covers = new IntersectionObserver(entries => {
   for (const {target, isIntersecting} of entries) {

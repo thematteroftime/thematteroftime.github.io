@@ -27,9 +27,8 @@
     "backTop": "Back to top",
     "portraitAlt": "Jiedong Zhang playing the piano",
     "fieldnotes": "Outside the lab",
-    "fieldnotesIntro": "Outside the lab, I play classical piano and team up with friends from other fields at hackathons. These photos are from the AI Hackathon Tour at Shanghai Jiao Tong University.",
+    "fieldnotesIntro": "I play classical piano and team up with friends from different fields at hackathons.",
     "openVideo": "Open video",
-    "moreVideos": "More footage",
     "otherName": "张杰栋",
     "heroText": "At Shanghai Innovation Institute, I study how a robotic hand plays the piano. Most of my work is in simulation, comparing keystrokes and exploring how reinforcement learning can use touch. I’m also reproducing the SVSDF motion planner and building an inspection tool for a Rokid competition.",
     "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
@@ -47,17 +46,12 @@
     "tip": "Tip",
     "pad": "Pad",
     "comparison": "Six simulated presses on the same key, one per condition",
-    "stepsLabel": "Switch view",
     "stageLabel": "Jump to a scene",
     "detailsLabel": "Read the notes",
     "taskLabel": "On the list",
     "taskTitle": "Code Agent",
     "angleAxis": "Rotation difference · 0–90°",
     "nodeCount": "Changed orientations / total poses",
-    "focusLabels": [
-      "Camera frame",
-      "Focus output"
-    ],
     "paper": "Paper"
   },
   "research": [
@@ -109,42 +103,44 @@
       "id": "tactile",
       "year": "2026.12 – Present",
       "role": "Tactile feedback · Simulation",
-      "name": "How soon can a controller feel contact?",
-      "summary": "I compared the instant each fingertip took a load with the moment the controller received the reading. In a separate simulation, I tested whether the hand could recover when a support dropped away.",
-      "body": "I fixed the wrist in simulation and tested one finger at a time. A press command lasted 40 milliseconds. With a 20-millisecond delay, at least half of the command had elapsed by the time the first change in contact force reached the controller.",
+      "name": "Can touch help a robotic hand regain its balance?",
+      "summary": "I supported a simulated hand on its fingertips and dropped the plates beneath it. Both hands start in the same pose. Only the one on the right adjusts its joints in response to the load on each finger.",
+      "body": "How soon can the controller tell that a finger has lost support? I started by fixing the wrist in simulation and pressing one finger at a time. Each command lasted 40 ms. With a 20 ms delay, at least half of the press had elapsed by the time the first change in force reached the controller.",
       "poster": "assets/finger-delay.webp",
       "video": "assets/video/finger-delay.mp4",
       "caption": "Five independent simulated presses in slow motion. Green shows contact force and gold dots show readings received by the controller.",
       "tags": [
         "Tactile feedback",
-        "Balance",
-        "Reinforcement learning"
-      ],
-      "moreVideos": [
-        {
-          "video": "assets/video/tactile-support.mp4",
-          "poster": "assets/tactile-support.webp",
-          "caption": "Full support-loss simulation. The left column uses a rule-based response. The right adds learned joint corrections."
-        }
+        "Balance control",
+        "Dynamics simulation"
       ],
       "sections": [
         {
           "text": "I sampled touch at 180 Hz and added 20 milliseconds of transmission delay. Plotting the two signals together shows how force can already be falling while the reading available to the controller is still rising."
         },
         {
-          "heading": "What if the support suddenly drops?",
-          "text": "In a separate experiment I had a simulated hand walk on its fingers. One finger loses support in the upper replay and two lose support in the lower one. I wanted to know whether fresh force readings could help the hand take another step.",
+          "heading": "Can the other fingers take the load?",
+          "text": "I dropped the plates under the index and middle fingers by 8.3 mm. Both simulated hands started in the same pose. The one on the left relied on its initial preload. On the right, the controller also adjusted the joints in response to the load on each finger. Peak palm tilt fell from 10.8° to 2.8°.",
           "figure": {
-            "poster": "assets/support-loss.webp",
-            "video": "assets/video/support-loss.mp4",
-            "caption": "Same controller in two simulations. The hand steadies after losing one contact above and topples after losing two below."
-          }
+            "poster": "assets/reflex-pair.webp",
+            "video": "assets/video/reflex-pair.mp4",
+            "jumps": [
+              [
+                0,
+                "Index and middle"
+              ],
+              [
+                9,
+                "Little finger"
+              ]
+            ],
+            "caption": "Two paired simulations in slow motion. Each trace shows palm tilt. The red dot marks the first time the housing touches the ground."
+          },
+          "preview": true
         },
         {
-          "text": "A rule first chooses new contact points, then a learned policy briefly adjusts the joint commands. To isolate the effect of touch, I kept the first response and the policy weights fixed. One condition held the initial force readings constant. The other kept updating them."
-        },
-        {
-          "text": "Across 96 simulation cases in this comparison, the hand resumed stepping 23 times with the readings held constant and 22 times with updates. Both conditions saw 60 severe losses of balance. I found no clear advantage from continuous updates in this round. I now track load recovery, casing contact and resumed walking separately."
+          "heading": "What counts as recovery?",
+          "text": "When the plate under the little finger dropped, the reflex reduced peak tilt from 75.8° to 4.4°. That looked like a recovery until I checked the replay. The housing on the right touched the ground just 102 ms after the finger lost support. I counted both trials as failures and tracked tilt, ground contact and the return of load to the fingers separately."
         }
       ]
     },
@@ -162,33 +158,17 @@
       "caption": "Earlier GO2 body replay. Green marks the current envelope. Purple shows five poses over the next four seconds.",
       "poster": "assets/quadruped-turn.webp",
       "video": "assets/video/quadruped-turn.mp4",
-      "moreVideos": [
-        {
-          "video": "assets/video/svsdf-swept-pillars.mp4",
-          "poster": "assets/svsdf-swept-pillars.webp",
-          "caption": "Swept envelope around the posts."
-        },
-        {
-          "video": "assets/video/svsdf-swept-ramps.mp4",
-          "poster": "assets/svsdf-swept-ramps.webp",
-          "caption": "Swept envelope on the ramp."
-        }
-      ],
       "summary": "A path can clear a post while the shoulder clips it. I track the position and orientation of the quadruped’s body to see the space it sweeps out as it turns.",
-      "featureMedia": {
-        "video": "assets/video/svsdf-swept-beams.mp4",
-        "poster": "assets/svsdf-swept-beams.webp",
-        "caption": "A simulated passage beneath a low beam. Watch how far the blue swept volume reaches on the outside of the bend."
-      },
       "sections": [
         {
           "heading": "Between the sampled poses",
-          "text": "The corner of the body can touch an obstacle between two purple outlines. The blue volume below traces the space occupied throughout the motion. I use signed distances to that swept volume to check clearance and refine the trajectory.",
+          "text": "A corner of the body can graze a wall between two purple boxes. I trace the volume swept by the body along the trajectory and use its signed distance field to check clearance and refine the motion.",
           "figure": {
-            "video": "assets/video/svsdf-swept-beams.mp4",
-            "poster": "assets/svsdf-swept-beams.webp",
-            "caption": "Swept envelope beneath the beams."
-          }
+            "video": "assets/video/swept-turn.mp4",
+            "poster": "assets/swept-turn.webp",
+            "caption": "Two slow-motion excerpts from a simulated turn. The blue volume shows the space swept by the body, especially on the outside of the bend."
+          },
+          "preview": true
         },
         {
           "heading": "Same positions, different orientations",
@@ -255,13 +235,6 @@
       "caption": "Offline processing of recorded hardware footage. External view on the left, wrist view on the right. Detections above, selected detail below.",
       "poster": "assets/nut-focus.webp",
       "video": "assets/video/nut-focus.mp4",
-      "moreVideos": [
-        {
-          "poster": "assets/coin-alignment.webp",
-          "video": "assets/video/coin-alignment.mp4",
-          "caption": "An excerpt of the coin demonstration with both camera views synchronized."
-        }
-      ],
       "summary": "The wrist camera sees the opening of the nut. The external view keeps the bolt in sight. I checked which details the model retained during pickup, alignment and withdrawal.",
       "sections": [
         {
@@ -272,44 +245,23 @@
           "text": "At 12.3 seconds the wrist view clearly shows the opening. At 22.5 seconds, as the gripper withdraws, the predicted stage falls back from 3 to 2. The annotations give withdrawal its own label, stage 4, but the model’s options end at stage 3. I used this replay to evaluate region selection without running an action policy."
         },
         {
-          "heading": "Four moments from a coin demonstration",
-          "text": "For the coin task I used the existing annotations to follow one demonstration. The table view locates the coin, the wrist view shows the grasp, and the final crop needs both coin and slot. Step through the original frames and the prepared training inputs below.",
+          "heading": "Where should a robot look to deposit a coin?",
+          "text": "In the coin task, the external camera can see both the coin and the piggy bank. As the gripper closes, the arm blocks part of that view. The wrist camera shows whether the coin sits between the fingers. Above the piggy bank, the gap between the coin and the slot matters most.",
           "figure": {
-            "steps": [
-              {
-                "label": "Locate",
-                "image": "assets/coin-0-raw.webp",
-                "focus": "assets/coin-0-focus.webp",
-                "alt": "Coin demonstration · Locate",
-                "note": "The external camera sees the whole table. The focus view isolates the coin."
-              },
-              {
-                "label": "Grasp",
-                "image": "assets/coin-1-raw.webp",
-                "focus": "assets/coin-1-focus.webp",
-                "alt": "Coin demonstration · Grasp",
-                "note": "The wrist view shows the gap between the jaws and the coin."
-              },
-              {
-                "label": "Approach",
-                "image": "assets/coin-3-raw.webp",
-                "focus": "assets/coin-3-focus.webp",
-                "alt": "Coin demonstration · Approach",
-                "note": "On approach, the crop keeps both the edge of the coin and the red slot."
-              },
-              {
-                "label": "Align",
-                "image": "assets/coin-4-raw.webp",
-                "focus": "assets/coin-4-focus.webp",
-                "alt": "Coin demonstration · Align",
-                "note": "The gripper now hides part of the slot. Its visible edges still indicate the direction."
-              }
-            ],
-            "caption": "Camera and region selected from dataset annotations. The right view is the 224 × 224 input."
+            "image": "assets/coin-views.webp",
+            "caption": "The insets show the tabletop, the grasp and the slot in sequence. The boxes illustrate what to look for at each stage."
           }
         },
         {
-          "text": "This phase of the project has wrapped up. I collected and cleaned demonstrations, fine-tuned models and took part in simulation and hardware tests. The question I kept returning to was whether the model could shift its attention in time as the task moved from grasping to alignment."
+          "text": "I pause the two recordings at the same instant to decide when to switch views. Above the piggy bank, the external view shows where the arm has stopped. The wrist view makes it easier to judge alignment.",
+          "figure": {
+            "poster": "assets/coin-alignment.webp",
+            "video": "assets/video/coin-alignment.mp4",
+            "caption": "Synchronized footage from one coin demonstration. The external camera is on the left and the wrist camera on the right."
+          }
+        },
+        {
+          "text": "I collected and cleaned the demonstrations, fine-tuned the model and helped test it in simulation and on hardware. This phase of the project is complete."
         }
       ],
       "jumps": [
@@ -333,17 +285,44 @@
       "role": "MinT · Real-world RL",
       "name": "Evo-RL · Learning from corrections",
       "summary": "A robot can fumble several times before it inserts a bolt. We train the next policy on human corrections and on selected parts of successful trials.",
-      "body": "Which parts of a successful trial are worth repeating? At the MinT Lab at Shanghai Jiao Tong University, we studied this question on a two-arm PiperX setup. One arm holds a sleeve while the other picks up a bolt, aligns it and inserts it. A successful run can still include several missed attempts.\n\nEvo-RL keeps the original demonstrations. When a person takes over and helps the robot finish a task, we keep the segment they controlled. A value model also identifies actions in demonstrations and successful autonomous runs that did better than the policy would typically do from the same state. We sample these segments more often in the next round of training.\n\nI prepared all the figures for the paper and helped write and review the final drafts. The plots show how often each insertion attempt succeeded, so repeated attempts remain visible even when the robot ultimately finished the task.",
+      "body": "Which parts of a successful trial are worth repeating? At the MinT Lab at Shanghai Jiao Tong University, we studied this question on a two-arm PiperX setup. One arm holds a sleeve while the other picks up a bolt, aligns it and inserts it. A successful run can still include several missed attempts.",
       "tags": [
         "PiperX",
         "SO-101",
         "arXiv:2610.13345"
       ],
-      "plot": "insertion",
-      "plotLabel": "PiperX insertion · Success per attempt",
-      "caption": "Successful insertions divided by all attempts. SFT + Int. adds human corrections to supervised fine-tuning. The comparison uses the first round of Evo-RL, as reported in Fig. 6a.",
       "paper": "arxiv.org/abs/2610.13345",
-      "link": "github.com/MINT-SJTU/Evo-RL"
+      "link": "github.com/MINT-SJTU/Evo-RL",
+      "image": "assets/piperx-bolt-insertion.webp",
+      "caption": "The two arms pick up the bolt and sleeve, align them, seat the bolt and place the assembly in a box.",
+      "credit": {
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "label": "Ye et al., Evo-RL · Fig. 4A, cropped and converted · CC BY-NC-SA 4.0"
+      },
+      "sections": [
+        {
+          "heading": "Which actions are worth rehearsing?",
+          "text": "Evo-RL keeps the original demonstrations. When a person takes over and helps the robot finish a task, we keep the segment they controlled. A value model also identifies actions in demonstrations and successful autonomous runs that did better than the policy would typically do from the same state. We sample these segments more often in the next round of training.",
+          "figure": {
+            "image": "assets/evo-method.webp",
+            "caption": "Pink marks human interventions. Orange marks segments selected by estimated advantage. Both feed into the next policy update.",
+            "credit": {
+              "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+              "label": "Ye et al., Evo-RL · Fig. 1, converted · CC BY-NC-SA 4.0"
+            }
+          }
+        },
+        {
+          "heading": "How often does an attempt succeed?",
+          "text": "I prepared all the figures for the paper and helped write and review the final drafts. The plots show how often each insertion attempt succeeded, so repeated attempts remain visible even when the robot ultimately finished the task.",
+          "preview": true,
+          "figure": {
+            "plot": "insertion",
+            "plotLabel": "PiperX insertion · Success per attempt",
+            "caption": "Successful insertions divided by all attempts. SFT + Int. adds human corrections to supervised fine-tuning. The comparison uses the first round of Evo-RL, as reported in Fig. 6a."
+          }
+        }
+      ]
     },
     {
       "id": "atec",
@@ -367,31 +346,58 @@
       "year": "2025.01 – 2026.06",
       "role": "Project Lead · Simulation Engine",
       "name": "Simulating anisotropic complex plasmas",
-      "body": "I built the simulation engine in Taichi and PyTorch to study anisotropic complex plasmas and reproduced the two-temperature dynamics reported by Ivlev and colleagues in PRX in 2015. I connected memU and Claude-Scientist to archive experiment data automatically.\n\nI used this work for my undergraduate thesis and a national undergraduate innovation project. It also supported data processing related to the International Space Station.",
+      "body": "If particles form chains along the ion flow, a neighbor at a given distance should be easier to find along the flow than across it. I built a simulation engine with Taichi and PyTorch and plotted the pair correlation functions for the two directions on the same axes.",
       "tags": [
         "Taichi",
         "Molecular Dynamics",
         "AI4S"
       ],
-      "image": "assets/plasma-simulation.webp",
-      "caption": "Simulation from the project repository reproducing two-temperature dynamics from Ivlev et al., PRX (2015).",
+      "image": "assets/plasma-chains.webp",
+      "caption": "Start with ER4L in the lower left. Near 0.2 mm, the peak along the flow (blue) rises well above the transverse curve (orange). Simulation reproducing Ivlev et al. (2008).",
       "link": "github.com/thematteroftime/agentic-md-for-dummies",
-      "summary": "I built a complex plasma simulator and used it to reproduce published results on two-temperature dynamics."
+      "summary": "Do particles line up along an ion flow? I built a molecular dynamics engine and compared particle distributions along and across the flow.",
+      "sections": [
+        {
+          "heading": "Do both particle species reach the same temperature?",
+          "text": "In a separate test of the engine, I simulated two particle species with nonreciprocal interactions. Both heated up, but their temperature ratio settled near 2.86. Plotting the ratio alongside the heating curves shows how far apart the two temperatures remain.",
+          "figure": {
+            "image": "assets/plasma-simulation.webp",
+            "caption": "A reproduction of the two-temperature dynamics reported by Ivlev et al. (2015). The panels show the temperatures, their logarithmic slopes approaching 2/3, and the temperature ratio."
+          }
+        },
+        {
+          "text": "I used this engine for my undergraduate thesis and a national undergraduate innovation project. It also supported data processing related to the International Space Station."
+        }
+      ]
     },
     {
       "id": "agentcraft",
       "year": "2025.07 – 2026.01",
       "role": "Team Lead · Design & Implementation",
       "name": "Agentcraft prototypes for smart glasses",
-      "body": "We built two prototypes so that someone wearing smart glasses could look at an object in a flat image from another angle. I led the design and implementation, combining Tripo3D and 3D Gaussian splatting with tools from WorldGen and World Labs.\n\nThe project won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
+      "body": "We built two prototypes so that someone wearing smart glasses could look at an object in a flat image from another angle. I led the design and implementation, combining Tripo3D and 3D Gaussian splatting with tools from WorldGen and World Labs.",
       "tags": [
         "3DGS",
         "AR",
         "Product Prototyping"
       ],
-      "image": "assets/rokid-award.webp",
-      "caption": "The team’s Technical Innovation Award trophy and certificate, received in January 2026.",
-      "summary": "My team and I built two prototypes that turned 2D content into 3D for AI glasses."
+      "summary": "My team and I built two prototypes that turned 2D content into 3D for AI glasses.",
+      "plot": "views",
+      "labels": [
+        "2D image",
+        "3D model",
+        "AR view"
+      ],
+      "caption": "Concept diagram of the prototype. A single image becomes a 3D scene the viewer can inspect from different angles.",
+      "sections": [
+        {
+          "text": "The project won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
+          "figure": {
+            "image": "assets/rokid-award.webp",
+            "caption": "The team’s Technical Innovation Award trophy and certificate, received in January 2026."
+          }
+        }
+      ]
     }
   ],
   "experience": [
@@ -400,7 +406,7 @@
       "year": "2026.12 – Present",
       "org": "Shanghai Innovation Institute",
       "role": "Dexterous manipulation and touch",
-      "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.\n\nI used a MANUS glove to teleoperate a robotic hand. I aligned the commanded and measured positions of all 22 joints in time, then checked how closely each joint followed as the fingers curled and extended.\n\nFor the keystrokes, I’m working in simulation. I fix the wrist and vary the posture of the index finger and the duration of the press to study how the key responds.\n\nMy current focus is how a policy trained with reinforcement learning can use tactile feedback to adjust position and force once a finger touches the key.",
+      "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.",
       "related": "piano",
       "points": [
         {
@@ -421,8 +427,8 @@
       ],
       "sections": [
         {
-          "heading": "Hardware notes",
-          "text": "These photos show the bench mount and a sensor check. I placed the spool by hand while the fingers remained still.",
+          "heading": "Can I move just the index finger?",
+          "text": "I started with a synthetic glove motion to check how 25 hand landmarks map to 22 joint targets on the robotic hand. Extending only the index finger from a fist makes unintended motion in the other fingers easy to spot.",
           "figure": {
             "photos": [
               {
@@ -430,12 +436,24 @@
                 "alt": "A front view of the Sharpa Wave hand on its bench mount, showing the finger pads."
               },
               {
-                "image": "assets/wave-spool.webp",
-                "alt": "Camera view of the stationary hand and white spool."
+                "image": "assets/wave-index.webp",
+                "alt": "Synthetic glove input, simulated hand and joint-angle changes."
               }
             ],
-            "caption": "Bench-mounted Sharpa Wave and the camera view during a static spool test."
+            "caption": "Left, the Sharpa Wave test rig. Right, a simulation frame showing 34.8° of extension at the base of the index finger and a maximum change of 4.4° at the other finger bases."
           }
+        },
+        {
+          "heading": "From glove motion to joint response",
+          "text": "On the physical rig, I aligned the MANUS glove readings, joint commands and measured joint angles on one timeline. In this movement, the index joint target began to change about 13 ms after the glove moved. The measured joint response followed about 39 ms later.",
+          "figure": {
+            "image": "assets/manus-response.webp",
+            "caption": "The dashed lines at the top left mark movement onset for the glove (blue), target (green) and feedback (orange). These are estimates from one movement on a 13 ms analysis grid."
+          }
+        },
+        {
+          "heading": "Back at the keyboard",
+          "text": "For piano playing I work in simulation. I fix the wrist, vary the posture and press duration of the index finger, and check how far the neighboring keys move. I plan to compare policies trained with and without touch to see whether feedback helps the finger adjust its position and force in time."
         }
       ]
     },
@@ -515,7 +533,7 @@
       "year": "2025.10 – Present",
       "org": "Fluxverse · Nanjing Hackathon S2",
       "role": "Sponsorship Coordination · Community Operations",
-      "body": "I help plan the Fluxverse hackathon, communicate with sponsors, and coordinate event resources. I also support a maker community of more than 500 members.",
+      "body": "At Flux Hackathon S2 in Nanjing’s Jianye District, participants had 48 hours to form teams, build prototypes and demonstrate them. I contacted sponsors during the preparations and matched the teams’ needs with the resources our partners could offer. I also help run a community of over 500 makers.",
       "points": [
         {
           "project": null,
@@ -527,7 +545,13 @@
           "label": "Community",
           "text": "I helped organise events for a community of over 500 makers."
         }
-      ]
+      ],
+      "image": "assets/flux-s2.webp",
+      "caption": "Opening of Flux Hackathon S2, May 2026. Photo from the Nanjing University New Technology Alumni Association Maker Club.",
+      "credit": {
+        "url": "https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm",
+        "label": "Nanjing University alumni report"
+      }
     }
   ],
   "education": [
@@ -576,7 +600,7 @@
     {
       "image": "assets/hackathon-building.webp",
       "alt": "Hands-on collaboration at the AI Hackathon Tour, Shanghai Jiao Tong University",
-      "caption": "Testing the prototype with my teammates."
+      "caption": "Testing the prototype with teammates at Shanghai Jiao Tong University’s AI Hackathon Tour."
     },
     {
       "image": "assets/hackathon-team.webp",

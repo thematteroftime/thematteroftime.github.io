@@ -73,30 +73,19 @@ def build(code, dest):
         gloss = f'<i lang="en">{h(english)}</i>' if cn else ''
         return f'<div class="section-title"><span class="num">{num:02d}</span><h2>{h(u[key])}</h2>{gloss}</div>'
 
+    def preview_panel(item):
+        # Reuse the most informative figure from the article on the index.
+        return next((s['figure'] for s in item.get('sections', []) if s.get('preview')), item)
+
     def research(item):
         ident=item['id']
         return f"""<article class="feature" id="entry-{ident}">
           <div class="folio-head"><span>{h(item['role'])}</span>{plate(ident)}</div>
           <h3><a href="#/work/{ident}">{h(item['name'])}{arrow}</a></h3>
           <p>{h(item['summary'])}</p>
-          {media(item.get('featureMedia',item))}
+          {media(preview_panel(item))}
           <a class="read" href="#/work/{ident}">{h(u['detailsLabel'])}{arrow}</a>
         </article>"""
-
-    def storyboard(item):
-        buttons=''
-        frames=''
-        for i,step in enumerate(item['steps']):
-            buttons+=f'<button type="button" aria-pressed="{str(i==0).lower()}"><i>0{i+1}</i> {h(step["label"])}</button>'
-            picture=img(step['image'],step['alt'])
-            if step.get('focus'):
-                left,right=u['focusLabels']
-                picture=f'<div class="pair"><div>{picture}<span>{h(left)}</span></div><div>{img(step["focus"],step["alt"]+" · "+right)}<span>{h(right)}</span></div></div>'
-            frames+=f'<div class="frame">{picture}<div class="decision">{h(step["note"])}</div></div>'
-        return f"""<figure class="story">
-          <div class="stops" role="group" aria-label="{h(u['stepsLabel'])}">{buttons}</div>
-          <div class="frames" aria-live="polite">{frames}</div>
-          <figcaption>{h(item["caption"])}</figcaption></figure>"""
 
     def pose_plot(caption):
         scenes=json.loads((ROOT/'content/pose-changes.json').read_text())
@@ -120,14 +109,17 @@ def build(code, dest):
         caption = f'<figcaption>{h(item["caption"])}</figcaption>' if in_article else ''
         return f'<figure class="insertion"><div class="rates"><span>{h(item["plotLabel"])}</span>{rows}</div>{caption}</figure>'
 
-    def media(item, *, in_article=False):
+    def media(item, *, in_article=False, thumbnail=False):
         if item.get('plot')=='insertion':
             return insertion_plot(item, in_article)
-        if 'steps' in item:
-            return storyboard(item)
         caption = h(item['caption'])
+        if item.get('plot') == 'views':
+            sketch = (ROOT/'src/views.svg').read_text()
+            labels = ''.join(f'<span>{h(t)}</span>' for t in item['labels'])
+            note = f'<figcaption>{caption}</figcaption>' if in_article else ''
+            return f'<figure class="views"><div>{sketch}<div>{labels}</div></div>{note}</figure>'
         if 'photos' in item:
-            pictures=''.join(f'<a href="{h(x["image"])}" target="_blank" rel="noopener">{img(x["image"],x["alt"])}</a>' for x in item['photos'])
+            pictures=''.join(f'<a href="{h(x["image"])}" target="_blank" rel="noopener">{img(x["image"],x["alt"], full=in_article)}</a>' for x in item['photos'])
             return f'<figure><div class="setup">{pictures}</div><figcaption>{caption}</figcaption></figure>'
         if item.get('plot')=='poses':
             return pose_plot(caption)
@@ -145,8 +137,8 @@ def build(code, dest):
             element = f'''<div class="player"><video controls playsinline preload="none" data-poster="{poster}" aria-label="{caption}"{src}>{sources}</video>
             <button type="button" class="play" aria-label="{h(u['play'])} {caption}"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>'''
             extra = external(asset(item['video']), u['openVideo'])
-            if item.get('jumps') and (in_article or item['id'] in data['research']):
-                buttons=''.join(f'<button type="button" data-time="{at}" aria-pressed="{str(at==0).lower()}"><i>0:{at:04.1f}</i> {h(label)}</button>' for at,label in item['jumps'])
+            if item.get('jumps') and not thumbnail:
+                buttons=''.join(f'<button type="button" data-time="{at}" aria-pressed="{str(at==0).lower()}"><i>0:{str(at).zfill(2) if isinstance(at,int) else format(at,"04.1f")}</i> {h(label)}</button>' for at,label in item['jumps'])
                 element=f'<div class="stops jumps" role="group" aria-label="{h(u["stageLabel"])}">{buttons}</div>'+element
             if item.get('chapters'):
                 buttons=''.join(f'<button type="button" data-time="{s}" data-result="{h(peak)}" aria-pressed="{str(s==0).lower()}"><i>0:{s:02d}</i> {h(label)}</button>' for s,label,peak in item['chapters'])
@@ -154,14 +146,17 @@ def build(code, dest):
                   <div class="sample travel"><span>{h(item['depthLabel'])}</span><output>{h(item['chapters'][0][2])}</output></div>
                   <div class="decision">{h(item['observation'])}</div>'''
         else:
+            if 'credit' in item:
+                extra = external(item['credit']['url'], item['credit']['label'])
             element = f'<a href="{h(item["image"])}" target="_blank" rel="noopener">{img(item["image"],item["caption"],full=in_article)}</a>'
         return f'<figure>{element}<figcaption>{caption} {extra}</figcaption></figure>'
 
     def entry(item):
         ident = item['id']
         target = f'#/work/{ident}'
-        if item.get('video') or item.get('plot'):
-            preview = media(item)
+        panel = preview_panel(item)
+        if panel.get('video') or panel.get('plot'):
+            preview = media(panel, thumbnail=True)
         elif 'image' in item:
             preview = f'<a class="still" href="{target}" tabindex="-1" aria-hidden="true">{img(item["image"],"")}</a>'
         else:
@@ -227,14 +222,14 @@ def build(code, dest):
         if ident=='piano':
             paragraphs.insert(2, f'<h2>{h(item["secondTitle"])}</h2>')
             paragraphs.insert(4, media(item['extraStudy'])+strokes()+f'<h2>{h(item["thirdTitle"])}</h2>')
-        if 'video' in item or 'image' in item or 'steps' in item or 'plot' in item:
+        if 'video' in item or 'image' in item or 'plot' in item:
             paragraphs.insert(1,media(item, in_article=True))
         for section in item.get('sections',[]):
             if section.get('heading'):
                 paragraphs.append(f'<h2>{h(section["heading"])}</h2>')
             paragraphs.append(f'<p>{h(section["text"])}</p>')
             if section.get('figure'):
-                paragraphs.append(media(section['figure']))
+                paragraphs.append(media(section['figure'], in_article=True))
         body=''.join(paragraphs)
         annotations=' · '.join(h(tag) for tag in item.get('tags',[]))
         link=''
@@ -245,9 +240,6 @@ def build(code, dest):
         if item.get('related'):
             related=next(p for p in data['projects'] if p['id']==item['related'])
             link=f'<a href="#/work/{related["id"]}">{u["videoLink"]} · {title(related)}{arrow}</a>'
-        figures=''
-        if item.get('moreVideos'):
-            figures+=f'<h2>{h(u["moreVideos"])}</h2><div class="clips">'+''.join(media(v) for v in item['moreVideos'])+'</div>'
         if ident in data['research']:
             head=h(u['research'])
         illustration=plate(ident) if ident in ('svsdf','active-vision','agentic-md','tactile','rokid-review','piano') else ''
@@ -257,7 +249,6 @@ def build(code, dest):
             <div class="byline"><span class="date">{h(item['year'])}</span>{h(item['role'])}</div>
             <h1>{title(item)}</h1>
             <div class="copy">{body}</div>
-            {figures}
             {f'<div class="references">{annotations}{link}</div>' if annotations or link else ''}
           </article>
           <nav class="turn">

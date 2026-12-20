@@ -18,13 +18,14 @@ The locally hosted fonts are subsets of [EB Garamond](https://github.com/google/
 
 ## Figure notes
 
-- The pending Code Agent topic has its own single-line entry and no project media.
-- Sharpa Wave. The five-finger delay comparison uses the first 170 frames of a simulator recording. The institute entry includes a bench photo and a separate camera view of a static spool test.
-- Rokid. The current competition entry is a three-device garment review prototype with replayed recognition, simulated gestures and manual measurements in the AIUI preview.
-- Piano. The main clip shows two three-key contact simulations with a synchronized map of the index pad. Each chapter reports peak travel over that trial. The second clip and `content/keystrokes.json` come from a separate fixed-wrist sweep at three command durations, one simulated press per condition.
-- Tactile support. The short video shows one controller losing one or two supports. The full comparison adds the hand-coded baseline. The two clips illustrate individual cases, and the accompanying text reports the grouped comparison.
-- Active vision. The dual-camera nut sequence shows offline Qwen and GroundingDINO processing of recorded footage at 2 Hz. The four coin pairs are separately prepared dataset examples, selected using annotations.
-- SVSDF. The green and purple poses show the robot body now and five samples over four seconds. The three blue sweeps represent body geometry. Leg contact and control remain separate questions. The separate orientation chart compares initial and first-pass discrete poses for three December test scenes. It records the relative rotation angle at changed indices alone, without disclosing trajectories.
-- Evo-RL. The PiperX chart reports the first-round attempt success rates in [Ye et al., Fig. 6a and Sec. V-D](https://arxiv.org/html/2610.13345v4#S5.SS4).
-- The plasma figure reproduces two-temperature dynamics in [agentic-md-for-dummies](https://github.com/thematteroftime/agentic-md-for-dummies).
-- The portrait, Rokid certificate and trophy, ambassador appointment and photos from the AI Hackathon Tour at Shanghai Jiao Tong University were supplied by the author.
+Choose at most three illustrative items per project, including plots and tables. Reuse a section figure on the homepage by giving its section `"preview": true`. A poster and its video are a single item.
+
+- Sharpa Wave. The institute entry pairs a real test rig with a synthetic glove mapping in simulation. The MANUS response curves come from one recorded motion, analyzed on a 13 ms grid.
+- Piano. The first clip compares two simulated three-key presses with a synchronized contact map. The second clip and `content/keystrokes.json` come from a separate fixed-wrist sweep, one press per condition.
+- Tactile support. The delay clip shows five separate simulated presses. The paired video excerpts are scenes 02 and 03 of W01 Load Reflex v61, frames 224 through 670 at 25 fps. The reflex is rule-based. These are individual trials, including one failure despite reduced tilt.
+- SVSDF. The boxes show discrete GO2 poses. The blue sweep uses two slow-motion excerpts of a simulated turn. The orientation chart compares initial and first-pass discrete poses for three separate test scenes. None of these measures leg contact or tracking performance.
+- Rokid. The competition clip is a three-device garment review in the AIUI preview with simulated gestures, replayed recognition and manual measurements. The separate Agentcraft sketch in `src/views.svg` illustrates the idea, not implementation footage.
+- Active vision. The nut sequence shows offline Qwen and GroundingDINO analysis at 2 Hz. The annotated coin setup and the two-camera demonstration illustrate the task independently of the model output.
+- Evo-RL. [Ye et al., Evo-RL, arXiv:2610.13345v4](https://arxiv.org/html/2610.13345v4), licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Figure 4A was cropped to the bolt insertion row, Figure 1 was resized and both were converted to WebP. The chart uses first-round attempt success rates from Figure 6a.
+- Plasma. [Directional correlations and temperature dynamics](https://github.com/thematteroftime/agentic-md-for-dummies/tree/fb1d02c2bf17a3fef322b2c1f2c2480e633ac029/docs/images) are independent simulations. The index shows a detail of panel ER4L from Figure 15.
+- Flux Hackathon S2. The opening photo is credited to the [Nanjing University alumni report](https://alumni.nju.edu.cn/b3/52/c21685a832338/pagem.htm) and illustrates the event. The AI Hackathon Tour photos are from a separate event at Shanghai Jiao Tong University.
