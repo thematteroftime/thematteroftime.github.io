@@ -370,7 +370,11 @@ def build(code, dest):
 
     endLinks=external('https://github.com/thematteroftime','GitHub',github)
     fields={k:h(v) for k,v in u.items() if isinstance(v,str)}
+    ink_width = 960 if cn else 1536
     fields.update(version=version,orbit=orbit,arrow=arrow,endLinks=endLinks,
+        lettering=asset(f'assets/lettering-{code}.webp'),inkWidth=str(ink_width),inkHeight=str(ink_width//3),
+        inkSmall=asset(f'assets/preview/lettering-{code}.webp'),smallWidth='360' if cn else '528',
+        inkSizes='(max-width: 800px) min(50vw, 240px), clamp(226px, 24vw, 315px)' if cn else 'min(52vw, 510px)',
         styles=styles,controls=controls,garamond=asset('assets/fonts/garamond.woff2'),
         preload=f'<link rel="preload" href="{asset("assets/fonts/serif-sc.woff2")}" as="font" crossorigin>' if cn else '',
         links=f'<a href="mailto:2107991398@qq.com">{mail}{h(u["email"])}{arrow}</a>'+endLinks,

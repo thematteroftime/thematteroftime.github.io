@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>张杰栋 · 机器人与具身智能</title>
   <meta name="description" content="张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。">
-  <link rel="icon" href="assets/icon-jd.svg?v=83ef59ce34" type="image/svg+xml">
+  <link rel="icon" href="assets/icon-jd.svg?v=232827b504" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -103,8 +103,16 @@ body{isolation:isolate}
 .place{display:flex;align-items:center;gap:13px;color:var(--accent);font-size:13px;letter-spacing:.14em}
 .place::before{content:'';width:36px;height:1px;background:currentColor}
 :lang(en) .place{font:600 14px/1.3 var(--serif);text-transform:uppercase;letter-spacing:.16em}
-.intro h1{font:500 clamp(54px,6.45vw,90px)/1.08 var(--serif);letter-spacing:-.031em;margin:18px 0 20px}
-:lang(zh) .intro h1{font-size:clamp(56px,5.9vw,83px);letter-spacing:.07em;line-height:1.25;margin:14px 0 22px}
+.intro h1{position:relative;display:grid;align-items:center;container-type:inline-size;aspect-ratio:3;width:min(99%,510px);margin:0 0 5px -2%}
+:lang(zh) .intro h1{width:min(87%,clamp(226px,24vw,315px));margin:12px 0 18px -1.2%}
+.intro h1 span{white-space:nowrap;text-align:center;font-size:15cqi;letter-spacing:-.03em}
+:lang(zh) .intro h1 span{font-size:28cqi;letter-spacing:.045em}
+.intro h1 img{position:absolute;inset:0;width:100%;height:auto;opacity:0;pointer-events:none;user-select:none}
+@media screen and (forced-colors:none){
+  .intro .lettered span,.intro .lettered span::selection{color:transparent}
+  .intro .lettered img{opacity:.88}
+  :root[data-theme=dark] .intro .lettered img{filter:invert(1);opacity:.92}
+}
 .lead{font:500 clamp(23px,2.03vw,30px)/1.25 var(--serif);max-width:33ch;text-wrap:balance}
 :lang(zh) .lead{font-size:clamp(19px,1.78vw,24px);line-height:1.6;max-width:none}
 .about{margin-top:15px;max-width:56ch;font-size:clamp(16px,1.23vw,18px);color:var(--type);line-height:1.75}
@@ -391,7 +399,6 @@ body:has(.detail:target) #home{display:none}
   .feature>p{font-size:15px}
   .stops button{font-size:13px}
   .hero{grid-template-columns:1.15fr 1fr;gap:14px}
-  .intro h1{font-size:6.9vw}
   .about{font-size:15.5px}
   .portrait{width:108%}
   .links{gap:18px;font-size:14px}
@@ -423,7 +430,8 @@ body:has(.detail:target) #home{display:none}
   .hero{grid-template-columns:minmax(0,1fr) 39%;gap:0 15px;padding:32px 0 38px}
   .intro{display:contents}
   .intro h1,.place,.lead{grid-column:1}
-  .intro h1,:lang(zh) .intro h1{font-size:clamp(45px,7.7vw,61px);margin:12px 0;align-self:center}
+  .intro h1{width:100%;margin-block:0 6px;align-self:center}
+  :lang(zh) .intro h1{width:min(90%,234px);margin-block:12px 0}
   .place{align-self:end}
   .lead{align-self:start;font-size:22px}
   .about,.hero .links{grid-column:1/-1;max-width:none}
@@ -450,8 +458,8 @@ body:has(.detail:target) #home{display:none}
   #entry-pairs .org-name:last-child{display:block}
   #entry-pairs .dot{display:none}
   .hero{grid-template-columns:1fr 42%;gap:0 5px;padding:28px 0 36px}
-  .intro h1,:lang(zh) .intro h1{margin:10px 0 0;font-size:clamp(40px,10.4vw,58px);align-self:start;letter-spacing:-.03em}
-  :lang(zh) .intro h1{letter-spacing:.045em;font-size:clamp(42px,12.2vw,64px)}
+  .intro h1{margin-block:7px 0;align-self:start}
+  :lang(zh) .intro h1{width:min(95%,240px);margin-block:12px 0}
   .portrait{grid-row:1/3;width:116%}
   .lead,:lang(zh) .lead{grid-column:1/-1;margin-top:19px}
   :lang(zh) .lead{font-size:clamp(17px,4.8vw,22px)}
@@ -522,7 +530,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="首页">
-        <img src="assets/icon-jd.svg?v=83ef59ce34" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=232827b504" width="38" height="38" alt="JD">
         <span>Jiedong Zhang</span>
       </a>
       <nav id="contents" aria-label="页面目录">
@@ -530,7 +538,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">研究与实践</a><a href="#fieldnotes">实验室之外</a><a href="#contact">联系</a>
       </nav>
       <div class="tools">
-        <a class="language" href="index.html?v=83ef59ce34" aria-label="Switch to English">EN</a>
+        <a class="language" href="index.html?v=232827b504" aria-label="Switch to English">EN</a>
         <button class="motion" type="button" data-pause="暂停背景动画" data-resume="播放背景动画" aria-label="暂停背景动画" title="暂停背景动画">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -548,7 +556,7 @@ body:has(.detail:target) #home{display:none}
       <div class="wrap hero">
         <div class="intro">
           <div class="place">中国 · 上海</div>
-          <h1>张杰栋</h1>
+          <h1><span>张杰栋</span><img src="assets/lettering-zh.webp?v=459483ffa5b8" srcset="assets/preview/lettering-zh.webp?v=62dcfa347034 360w, assets/lettering-zh.webp?v=459483ffa5b8 960w" sizes="(max-width: 800px) min(50vw, 240px), clamp(226px, 24vw, 315px)" width="960" height="320" alt="" fetchpriority="high"></h1>
           <p class="lead">灵巧操作与机器人运动规划</p>
           <p class="about">从机械臂装配到四足机器人越障，我一直关注机器人如何根据周围环境规划动作，又如何在执行过程中利用反馈修正偏差。</p>
           <p class="about">目前，我在上海创智学院探索如何把触觉反馈引入强化学习，让灵巧手在仿真中学会弹钢琴。我也在复现 SVSDF 运动规划算法，研究四足机器人怎样调整姿态才能穿过狭窄的通道。</p>
@@ -979,6 +987,11 @@ const theme = document.querySelector('.theme');
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('contents');
 const homeTitle = document.title;
+// The heading stays selectable and readable if its lettering fails to load.
+const lettering = document.querySelector('.intro h1 img');
+const showLettering = () => lettering.parentElement.classList.add('lettered');
+if (lettering.naturalWidth) showLettering();
+else lettering.addEventListener('load', showLettering, {once:true});
 // On a direct visit the URL fragment is available before CSS applies :target.
 const hashTarget = () => document.getElementById(location.hash.slice(1));
 const currentArticle = () => hashTarget()?.closest('main.detail');

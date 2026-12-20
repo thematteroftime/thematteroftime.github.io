@@ -5,6 +5,11 @@ const theme = document.querySelector('.theme');
 const menu = document.querySelector('.menu');
 const nav = document.getElementById('contents');
 const homeTitle = document.title;
+// The heading stays selectable and readable if its lettering fails to load.
+const lettering = document.querySelector('.intro h1 img');
+const showLettering = () => lettering.parentElement.classList.add('lettered');
+if (lettering.naturalWidth) showLettering();
+else lettering.addEventListener('load', showLettering, {once:true});
 // On a direct visit the URL fragment is available before CSS applies :target.
 const hashTarget = () => document.getElementById(location.hash.slice(1));
 const currentArticle = () => hashTarget()?.closest('main.detail');
