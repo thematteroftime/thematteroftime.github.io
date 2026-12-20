@@ -2,287 +2,347 @@
   "ui": {
     "lang": "en",
     "title": "Jiedong Zhang · Robotics & Embodied AI",
-    "description": "Jiedong Zhang: shape-aware motion planning, robot learning and computational physics.",
+    "description": "Jiedong Zhang’s projects in dexterous manipulation, active vision, motion planning and computational physics, with videos and simulation results.",
     "otherPage": "zh.html",
     "languageLabel": "中文",
     "languageAria": "Switch to Chinese",
     "home": "Home",
     "research": "Research",
-    "work": "Work",
+    "work": "Projects",
     "path": "Experience",
     "contact": "Contact",
-    "index": "← Index",
-    "theme": "Toggle light / dark theme",
-    "heroTag": "Motion Planning · Robot Learning · Computational Physics",
-    "heroName": "Jiedong<br>Zhang",
-    "heroLead": "Motion planning, robot learning and active vision.",
-    "heroAbout": "My current focus is shape-aware motion planning, the role of gaze information in VLA models, and coordination between high-level decisions and low-level execution.",
-    "heroCurrent": "Currently a research intern at MINT Lab, Shanghai Jiao Tong University, and PAIRS Lab, HKUST (Guangzhou), working on robot learning, systems integration and active vision.",
-    "email": "Email ↗",
-    "cv": "English CV ↗",
-    "recent": "Recent",
+    "theme": "Toggle dark mode",
+    "heroName": "Jiedong Zhang",
+    "heroLead": "Dexterous manipulation, active vision and motion planning",
+    "email": "Email",
+    "cv": "CV",
     "researchDirections": "Research interests",
-    "selectedWork": "Selected work",
-    "openDetail": "View project details ↗",
+    "selectedWork": "Selected projects",
     "experience": "Experience",
     "education": "Education",
-    "beyond": "Beyond research",
-    "piano": "Outside research and engineering, I enjoy playing classical piano.",
     "getInTouch": "Get in touch",
-    "openTo": "Open to",
     "location": "Shanghai, China",
-    "prev": "← Previous",
-    "next": "Next →",
+    "prev": "Previous",
+    "next": "Next",
     "honors": "Selected honors",
-    "backTop": "Back to top ↑",
-    "footer": "© 2026 · geometry, topology & fractals",
-    "portraitAlt": "Portrait of Jiedong Zhang",
+    "backTop": "Back to top",
+    "portraitAlt": "Jiedong Zhang playing the piano",
     "fieldnotes": "Outside the lab",
-    "fieldnotesIntro": "Exchanging ideas and building prototypes with people from different backgrounds at hackathons and maker events.",
-    "download": "Download English CV ↗",
+    "fieldnotesIntro": "Outside the lab, I play classical piano and team up with friends from other fields at hackathons. These photos are from the AI Hackathon Tour at Shanghai Jiao Tong University.",
     "resumePath": "assets/Resume-English.pdf",
-    "openVideo": "Open video ↗",
-    "moreVideos": "More demos"
+    "openVideo": "Open video",
+    "moreVideos": "More footage",
+    "otherName": "张杰栋",
+    "heroText": "At Shanghai Innovation Institute, I study how to make a robotic hand play the piano. In simulation, I measure how force and key travel change when the same finger plays with its tip or its pad. I also work on visual guidance for robot arms and motion planning for quadrupeds.",
+    "contactText": "I’d love to hear from you about robotics, startup ideas, research collaborations, visits or internships.",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "code": "Repository",
+    "platform": "Platform reference",
+    "showCourses": "Selected courses",
+    "play": "Play",
+    "pause": "Pause background motion",
+    "resume": "Play background motion",
+    "videoLink": "Related project",
+    "motionNote": "Press duration",
+    "force": "Peak force",
+    "travel": "Key travel",
+    "tip": "Tip",
+    "pad": "Pad",
+    "comparison": "Six simulated presses on the same key, one per condition"
   },
   "research": [
     {
-      "n": "01",
-      "title": "Shape-Aware Motion Planning",
-      "tag": "Geometry · SVSDF",
-      "body": "Planning around the geometry of robots and their payloads, with an interest in obstacle avoidance in confined spaces and coordinated motion of bases, payloads and articulated systems."
+      "id": "piano",
+      "title": "Dexterous hands",
+      "body": "When a robotic finger presses a key faster, does the key travel farther?"
     },
     {
-      "n": "02",
-      "title": "Robot Learning",
-      "tag": "Reinforcement Learning · Control",
-      "body": "Reinforcement learning for locomotion and whole-body control, including teacher–student distillation and parameter estimation from observation histories."
+      "id": "svsdf",
+      "title": "Motion planning",
+      "body": "Where should a quadruped turn so that an awkwardly shaped load clears both sides of a narrow passage?"
     },
     {
-      "n": "03",
-      "title": "Vision–Language–Action",
-      "tag": "Robot Data · Real-Robot Evaluation",
-      "body": "Studying how gaze information and visual compression affect VLA action decisions through dataset preparation, model fine-tuning and real-robot evaluation, while exploring coordination between high-level decisions and low-level execution."
+      "id": "active-vision",
+      "title": "Active vision",
+      "body": "If the arm blocks the overhead view, at what point should the robot switch to its wrist camera to align the gripper?"
     },
     {
-      "n": "04",
-      "title": "Computational Physics",
-      "tag": "Taichi · PyTorch · AI4S",
-      "body": "Developing physics simulation tools, reproducing published methods and experiments, and building repeatable workflows for experiments and analysis."
+      "id": "agentic-md",
+      "title": "Computational physics",
+      "body": "How do particles in a complex plasma move and arrange themselves when the forces between them depend on direction?"
     }
   ],
   "projects": [
     {
+      "id": "piano",
+      "year": "2026.12 – Present",
+      "role": "Dexterity · Simulation",
+      "name": "How a robotic finger plays a piano key",
+      "summary": "I compared six simulated keystrokes. With both the fingertip and the finger pad, a faster press produced a larger peak force but less key travel.",
+      "body": "I fixed the wrist and had the index finger press the same key in two ways. On the left the finger curls to play with the tip. On the right it flattens to play with the pad. Both presses follow a 120 ms command.\n\nI repeated the comparison with 200 ms and 80 ms commands. Shortening the fingertip press from 200 ms to 80 ms raised the peak force from 0.83 N to 1.27 N, yet the key traveled only 4.20 mm, down from 5.30 mm. The pad showed the same pattern.\n\nI now look at key travel alongside contact force when tuning a press. My next step is to measure both on a physical keyboard and compare the traces with these simulations.",
+      "video": "assets/video/piano-contact.mp4",
+      "poster": "assets/piano-contact.webp",
+      "caption": "Slow-motion simulation. The tip is on the left and the pad on the right. Orange marks contact. Blue tracks the key.",
+      "tags": [
+        "Dexterous hands",
+        "Piano",
+        "Contact simulation"
+      ]
+    },
+    {
+      "id": "tactile",
+      "year": "2026.12 – Present",
+      "role": "Touch · Simulation",
+      "name": "When the ground gives way under a finger",
+      "summary": "I let a simulated hand walk on its fingers, then drop a section of the floor to see whether the other fingers can take the weight and keep walking.",
+      "body": "A hand walking on its fingers offers a simple way to study touch. If the ground drops away, which finger loses support first? Can the others take the load in time? I simulated the loss of one or two contact points and compared two ways to reposition the fingers.\n\nOn the left, a fixed rule chooses new footholds. On the right, a learned controller briefly adjusts the joint commands on top of that rule. Watch the back of the hand in the lower row. When two fingers lose support together in this example, the hand topples in both runs.\n\nA finger can regain contact even as the hand falls. I track tilt, whether the casing hits the ground and whether alternating steps resume. To isolate the role of continued feedback, I also compared holding the first force readings constant with updating them throughout the response, keeping the initial motion the same.",
+      "poster": "assets/tactile-support.webp",
+      "video": "assets/video/tactile-support.mp4",
+      "caption": "Simulation. One finger loses support in the top row, two in the bottom row. The right column adds learned adjustments to the rule shown on the left.",
+      "tags": [
+        "Tactile feedback",
+        "Balance",
+        "Reinforcement learning"
+      ]
+    },
+    {
       "id": "active-vision",
-      "year": "2026.08 —",
-      "role": "Research · In Progress",
-      "name": "Active Vision & Hierarchical VLA",
-      "body": "Studying how gaze information and visual compression affect VLA action decisions, with a focus on coordination between high-level visual decisions and low-level action policies. Led data collection and cleaning, Qwen-based model fine-tuning and data generation, and training and evaluation on Piper. Current work examines the consistency of visual inputs during training and deployment, recording observations, policy outputs and robot feedback for comparative experiments and analysis.",
+      "year": "2026.08 – Present",
+      "role": "Active vision · Hierarchical VLA",
+      "name": "Where should a robot look when inserting a coin?",
+      "body": "An external camera shows the whole table, while a wrist camera captures details near the gripper. I’m testing a two-level vision-language-action (VLA) model. The high-level model chooses where to look at each stage and passes that view to the policy that controls the arm.\n\nI collected and cleaned the data, fine-tuned Qwen and trained and tested policies on a Piper arm. To study the effect of visual compression, I align both camera streams with predicted actions and robot feedback, then compare the inputs used in training with those seen during deployment.",
       "tags": [
         "Gaze",
         "VLA",
         "Real-Robot Evaluation"
       ],
-      "caption": "Dual-view coin-task collection replay · 21 s. Synchronized external and close-up camera views.",
+      "caption": "Two synchronized views from data collection. The external camera shows the table and the wrist camera shows the gripper up close.",
       "poster": "assets/active-vision-dual-view.webp",
       "video": "assets/video/active-vision-dual-view.mp4",
       "moreVideos": [
         {
           "video": "assets/video/active-vision-offline-focus.mp4",
           "poster": "assets/active-vision-offline-focus.webp",
-          "caption": "Visual-focus processing replay · 19 s. Offline processing example."
+          "caption": "Offline processing replay (19 s) showing the selected regions of interest."
         }
-      ]
+      ],
+      "summary": "I compare synchronized camera views as the arm locates a coin and lines it up with the slot."
     },
     {
       "id": "svsdf",
-      "year": "2026.08 —",
+      "year": "2026.08 – Present",
       "role": "Research · Reproduction",
-      "name": "Shape-Aware Motion Planning",
-      "body": "Reproducing SVSDF collision-free motion planning using open-source code from FAST Lab at Zhejiang University. Completed SE(2) planning for a simulated quadruped and am now extending it to SE(3) trajectories. Current work examines how geometric clearance, orientation and local smoothness can jointly guide trajectory optimization, and explores the role of planning information in policy generalization within multi-task reinforcement-learning environments.",
+      "name": "Planning a path through tight spaces",
+      "body": "A path can leave room for a robot’s center while still clipping a post as the body turns. Using the SVSDF code from Zhejiang University’s FAST Lab, I reproduced planar motion planning (SE(2)) for a simulated quadruped and visualized the volume swept by its body.\n\nI’m now working on SE(3) trajectories, studying how orientation, clearance and smoothness interact. I’m also exploring whether a planner can guide a reinforcement learning policy across tasks and help it handle new terrain. These simulations show body geometry only. Foot contacts and hardware execution require separate tests.",
       "tags": [
         "SVSDF",
         "Motion Planning",
         "SE(2) / SE(3)"
       ],
-      "caption": "Swept-volume visualization around pillars · 11.5 s. Blue shows the swept volume of the body envelope in simulation.",
+      "caption": "Pillars in simulation (11.5 s). Blue shows the volume swept by the robot’s body envelope.",
       "poster": "assets/svsdf-swept-pillars.webp",
       "video": "assets/video/svsdf-swept-pillars.mp4",
       "moreVideos": [
         {
           "video": "assets/video/svsdf-swept-beams.mp4",
           "poster": "assets/svsdf-swept-beams.webp",
-          "caption": "Overhead-beam swept-volume visualization · 11.5 s. Simulation geometry with a body-only planning envelope."
+          "caption": "Overhead beams in simulation (11.5 s). The swept volume covers the body envelope."
         },
         {
           "video": "assets/video/svsdf-swept-ramps.mp4",
           "poster": "assets/svsdf-swept-ramps.webp",
-          "caption": "Ramp swept-volume visualization · 11.5 s. Simulation geometry with a body-only planning envelope."
+          "caption": "Ramp in simulation (11.5 s). The swept volume covers the body envelope."
         }
-      ]
+      ],
+      "summary": "I use SVSDF to check the space a robot’s body sweeps through as it turns. I’m extending the planar simulation to 3D."
     },
     {
       "id": "openarm",
       "year": "2026",
       "role": "Systems Integration · Ongoing",
-      "name": "OPENARM · VR Teleoperation",
-      "body": "Contributed to cross-network teleoperation between Meta Quest 3 and OPENARM, Jetson Orin deployment and robot-side integration. My work includes connection maintenance, session handover, transport troubleshooting, and command and feedback logging. Ongoing work checks the consistency between communication and robot execution, and refines the teleoperation and data-recording workflows used in experiments.",
+      "name": "OpenArm VR teleoperation",
+      "body": "I helped integrate OpenArm with a Jetson Orin so an operator could control the arms from a Quest 3 on a different network.\n\nI compare controller commands and arm feedback on a shared timeline. When motion stops unexpectedly, I use the logs to trace what happened during connection, session handoff and command delivery.",
       "tags": [
         "OPENARM",
         "Meta Quest 3",
         "Jetson Orin"
       ],
       "image": "assets/openarm-platform-reference.webp",
-      "caption": "OpenArm platform reference image · Enactic / OpenArm official repository.",
-      "link": "github.com/enactic/openarm"
+      "caption": "OpenArm reference image from Enactic’s official OpenArm repository.",
+      "link": "github.com/enactic/openarm",
+      "summary": "I use a Quest 3 to teleoperate OpenArm across networks and log commands alongside the arm’s response."
     },
     {
       "id": "atec",
-      "year": "2026.05 —",
+      "year": "2026",
       "role": "Team Lead · Reinforcement Learning",
       "name": "ATEC 2026 · Team ATEpi",
-      "body": "Led reinforcement-learning experiments and algorithm pipeline design. Reproduced HIMLoco, Extreme Parkour and whole-body control. Two-stage teacher–student distillation achieved 84% task success, while history-based parameter estimation yielded a 0% base-fall rate in the evaluated runs. Scored 36/36 in obstacle traversal; placed 16th overall on the online L1 leaderboard, with a Track 2 score of 52.",
+      "body": "I led ATEpi’s online competition team, reproduced HIMLoco and Extreme Parkour, and built our training pipeline for whole-body control. In our team’s tests, two-stage teacher–student distillation yielded 84% task success, and we recorded no falls in the runs that used observation history to estimate parameters.\n\nOur team scored 36/36 in obstacle traversal and placed 16th overall on the online L1 leaderboard, with 52 points in Track 2.",
       "tags": [
         "Reinforcement Learning",
         "Whole-Body Control",
         "Sim2Real"
+      ],
+      "summary": "I led training and evaluation for ATEpi. We scored full marks in obstacle traversal and placed 16th overall in the online L1 round.",
+      "score": [
+        "36",
+        "36"
       ]
     },
     {
       "id": "agentic-md",
-      "year": "2025.01 — 2026.06",
+      "year": "2025.01 – 2026.06",
       "role": "Project Lead · Simulation Engine",
-      "name": "Anisotropic Complex-Plasma Simulation",
-      "body": "Developed a Taichi/PyTorch physics simulation engine to study anisotropic complex plasma and reproduce methods from the literature. Integrated memU and the Claude-Scientist backend to automate experiment-data archiving. This work formed part of a national-level undergraduate innovation project and my graduation thesis, and supported data-processing tasks related to the International Space Station.",
+      "name": "Simulating anisotropic complex plasmas",
+      "body": "I built the simulation engine in Taichi and PyTorch to study anisotropic complex plasmas and reproduced the two-temperature dynamics reported by Ivlev and colleagues in PRX in 2015. I connected memU and Claude-Scientist to archive experiment data automatically.\n\nI used this work for my undergraduate thesis and a national undergraduate innovation project. It also supported data processing related to the International Space Station.",
       "tags": [
         "Taichi",
         "Molecular Dynamics",
         "AI4S"
       ],
       "image": "assets/plasma-simulation.webp",
-      "caption": "A simulation result from my public project repository: two-temperature dynamics in a reproduction of Ivlev et al., PRX (2015).",
-      "link": "github.com/thematteroftime/agentic-md-for-dummies"
+      "caption": "Simulation from the project repository reproducing two-temperature dynamics from Ivlev et al., PRX (2015).",
+      "link": "github.com/thematteroftime/agentic-md-for-dummies",
+      "summary": "I built a complex plasma simulator and used it to reproduce published results on two-temperature dynamics."
     },
     {
       "id": "agentcraft",
-      "year": "2025.07 — 2026.01",
+      "year": "2025.07 – 2026.01",
       "role": "Team Lead · Design & Implementation",
-      "name": "Agentcraft · AR / AI Glasses",
-      "body": "Designed and implemented a 2D-to-3D interaction concept using Tripo3D, 3DGS and AI glasses. Integrated WorldGen and World Labs tools and APIs to develop two proof-of-concept prototypes. Led the team to the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
+      "name": "Agentcraft prototypes for smart glasses",
+      "body": "We built two prototypes so that someone wearing smart glasses could look at an object in a flat image from another angle. I led the design and implementation, combining Tripo3D and 3D Gaussian splatting with tools from WorldGen and World Labs.\n\nThe project won the Technical Innovation Award at the Rokid Spatial Joy 2025 Global AR & AI Development Competition.",
       "tags": [
         "3DGS",
         "AR",
         "Product Prototyping"
       ],
       "image": "assets/rokid-award.webp",
-      "caption": "Agentcraft’s trophy and certificate for the Rokid Spatial Joy 2025 Technical Innovation Award, received in January 2026."
+      "caption": "The team’s Technical Innovation Award trophy and certificate, received in January 2026.",
+      "summary": "My team and I built two prototypes that turned 2D content into 3D for AI glasses."
     },
     {
       "id": "lazy-paper",
       "year": "Open source",
       "role": "Research Software · Knowledge Tools",
-      "name": "lazy-paper · Research Knowledge Garden",
-      "body": "An open-source research tool for paper reading, question development, literature search and experiment notes. A staged workflow produces bilingual analyses with figures and source references, while a knowledge-garden view shows connections between papers, questions and experiments. The public repository includes code, a usage guide and example outputs.",
+      "name": "lazy-paper research notebook",
+      "body": "By the time I run an experiment, I sometimes have to hunt for the paper that prompted it. I built lazy-paper to keep the question, the source and my experiment notes together.\n\nIt can produce analyses in Chinese and English with figures and citations. The knowledge garden lets me trace how papers link to questions and experiments. The public repository includes code, a guide, and examples.",
       "tags": [
         "Research Tools",
         "Knowledge Base",
         "Open Source"
       ],
       "image": "assets/lazy-paper-garden.webp",
-      "caption": "Knowledge-garden interface: connecting papers, questions and experiments. Screenshot from the public project repository.",
-      "link": "github.com/thematteroftime/lazy-paper"
+      "caption": "The knowledge garden links papers, questions, and experiments. Screenshot from the public repository.",
+      "link": "github.com/thematteroftime/lazy-paper",
+      "summary": "I built an open-source tool to link questions from my reading to the experiments they lead to."
     }
   ],
   "experience": [
     {
+      "id": "sii",
+      "year": "2026.12 – Present",
+      "org": "Shanghai Innovation Institute",
+      "role": "Dexterous hands and piano performance",
+      "summary": "I use a glove to control a robotic hand, check how closely the joints follow commands and simulate different ways of pressing piano keys.",
+      "body": "I began working on robotic piano playing at Shanghai Innovation Institute in December 2026. My first question was whether each finger could reach a target position at the right time.\n\nI used a MANUS glove to teleoperate a robotic hand. I aligned the commanded and measured positions of all 22 joints in time, then checked how closely each joint followed as the fingers curled and extended.\n\nFor the keystrokes, I’m working in simulation. I fix the wrist and vary the posture of the index finger and the duration of the press to study how the key responds.",
+      "related": "piano"
+    },
+    {
       "id": "pairs",
-      "year": "2026.08 —",
+      "year": "2026.08 – Present",
       "org": "HKUST (Guangzhou) · PAIRS Lab",
       "role": "Research Intern · Remote / Part-time",
-      "body": "Contribute to active visual tracking research, exploring visual compression and multi-camera information integration to improve VLA robustness to environmental disturbances. Collected, cleaned and organized data, used Qwen-4B for fine-tuning and data generation, and ran PI0 / PI0.5 training and real-robot tests on Piper. Currently preparing a co-first-author submission to RSS 2027, with contributions to manuscript writing, real-robot validation and figures."
+      "body": "I collected and cleaned data, fine-tuned Qwen-4B and used it to generate data, then trained and tested π₀ and π₀.₅ on Piper hardware. I’m studying whether visual compression and combining camera views help VLA policies handle environmental disturbances.\n\nWe’re preparing a submission to RSS 2027. I contribute to the writing, hardware validation, and figures.",
+      "summary": "I use a Piper arm to study how camera viewpoints affect precise manipulation.",
+      "related": "active-vision"
     },
     {
       "id": "evomind",
-      "year": "2026.07 —",
+      "year": "2026.07 – Present",
       "org": "Shanghai Jiao Tong University · MINT Lab",
       "role": "Robotics Research Intern · Onsite / Full-time",
-      "body": "Studied the starVLA architecture and adapted it to benchmark tasks. Contributed to calibration of an extended seven-axis SO101 arm, as well as data collection, training and inference on Piper. Deployed Jetson Orin and built a data link for Meta Quest 3 teleoperation of OPENARM across separate local networks. Created all figures and contributed later-stage writing and detailed review for Evo-RL, submitted to ICRA 2027. Also contributed to Learn the Task, Not the Schedule, a project on spurious coupling in bimanual data, submitted to ICLR 2027."
+      "body": "At MINT I worked on real-world reinforcement learning experiments. I adapted starVLA to different benchmarks, helped calibrate an extended seven-axis SO101, and worked on data collection, training, and inference on Piper. I also deployed a Jetson Orin and set up the data link for Quest 3 teleoperation of OpenArm across local networks.\n\nI made all the figures for Evo-RL and contributed to late-stage writing and detailed review. The paper was submitted to ICRA 2027.\n\nFor Learn the Task, Not the Schedule, which studies spurious coupling in bimanual data, I surveyed bimanual demonstration datasets and traced the scheduling coverage figures back to their sources. That paper was submitted to ICLR 2027.",
+      "summary": "I run robot learning experiments, debug teleoperation systems and survey bimanual demonstration datasets.",
+      "related": "openarm"
     },
     {
       "id": "rokid",
-      "year": "2025.09 — 2026.07",
+      "year": "2025.09 – 2026.07",
       "org": "Rokid",
       "role": "Campus Ambassador",
-      "body": "Contributed to AR technical sharing, campus liaison and XR collaboration. Talked with developers and users at S-Startup, Google DevFest and AdventureX to understand practical needs.",
+      "body": "As a Rokid campus ambassador, I worked with student groups to organize AR sessions and coordinate XR projects. At S-Startup, Google DevFest and AdventureX, I asked developers and users when they wore smart glasses and what they found awkward about using them.",
       "image": "assets/rokid-ambassador.webp",
-      "caption": "Rokid campus ambassador appointment · September 2025–July 2026.",
+      "caption": "My Rokid campus ambassador appointment for September 2025 to July 2026.",
       "tags": [
         "AR",
         "XR",
         "Community"
-      ]
+      ],
+      "summary": "I organized campus AR sessions and demonstrated smart glasses with developers.",
+      "related": "agentcraft"
     },
     {
       "id": "fluxverse",
-      "year": "2025.10 —",
-      "org": "南客松 S2 · Fluxverse",
+      "year": "2025.10 – Present",
+      "org": "Fluxverse · Nanjing Hackathon S2",
       "role": "Sponsorship Coordination · Community Operations",
-      "body": "Help organize hackathons, communicate with sponsors and coordinate resources through the NJU Maker Club, while supporting a maker community of more than 500 members."
+      "body": "I help plan the Fluxverse hackathon, communicate with sponsors, and coordinate event resources. I also support a maker community of more than 500 members.",
+      "summary": "I help organize hackathons and coordinate with sponsors through the NJU Maker Club."
     }
   ],
   "education": [
     {
-      "year": "2022.09 — 2026.06",
+      "year": "2026.09 – Present",
+      "school": "Donghua University",
+      "deg": "Computer Science and Technology · Second bachelor’s degree in progress",
+      "note": "Expected June 2028"
+    },
+    {
+      "year": "2022.09 – 2026.06",
       "school": "Donghua University",
       "deg": "B.Sc. · Applied Physics (New Energy & Microelectronics)",
       "courses": "Quantum Mechanics · Electrodynamics · Electromagnetism · Thermodynamics · Optics · Mathematical Physics · Optimization"
     },
     {
-      "year": "2024.02 — 2026.06",
+      "year": "2024.02 – 2026.06",
       "school": "Shanghai Jiao Tong University",
-      "deg": "Mathematics & Applied Mathematics · Cross-university minor (certificate awarded)",
+      "deg": "Mathematics and Applied Mathematics · Minor",
       "courses": "PDEs · Differential Geometry · Topology · Abstract Algebra · Stochastic Processes"
     }
   ],
-  "recent": [
-    {
-      "date": "2026·08",
-      "text": "Started SVSDF reproduction and a remote research internship at PAIRS Lab."
-    },
-    {
-      "date": "2026·07",
-      "text": "ATEpi placed 16th overall on the ATEC online L1 leaderboard; started a research internship at SJTU’s MINT Lab."
-    },
-    {
-      "date": "2026·06",
-      "text": "Completed a national-level undergraduate innovation project and graduation thesis in complex-plasma simulation."
-    },
-    {
-      "date": "2026·01",
-      "text": "Received the Technical Innovation Award with Agentcraft at Rokid Spatial Joy 2025."
-    }
-  ],
-  "openTo": [
-    "Visiting student and research internship opportunities",
-    "Research collaborations",
-    "Conversations on robotics technology and entrepreneurship"
-  ],
   "honors": [
-    "Shenzhen InnoX Academy · Selected for the Seed Program — August 2026",
-    "National Undergraduate Innovation Training Project · Project lead, completed June 2026",
-    "Rokid Spatial Joy 2025 · Technical Innovation Award — January 2026",
-    "China Undergraduate Mathematical Contest in Modeling · Shanghai Second Prize — December 2024",
-    "9th Shanghai Undergraduate Physics Tournament · Third Prize — July 2024"
+    {
+      "date": "2026.08",
+      "text": "Selected for the Shenzhen InnoX Academy Seed Program"
+    },
+    {
+      "date": "2026.06",
+      "text": "Completed a national undergraduate innovation project as project lead"
+    },
+    {
+      "date": "2026.01",
+      "text": "Technical Innovation Award, Rokid Spatial Joy 2025"
+    },
+    {
+      "date": "2024.12",
+      "text": "Second Prize in Shanghai, China Undergraduate Mathematical Contest in Modeling"
+    },
+    {
+      "date": "2024.07",
+      "text": "Third Prize, 9th Shanghai Undergraduate Physics Tournament"
+    }
   ],
   "gallery": [
     {
       "image": "assets/hackathon-building.webp",
       "alt": "Hands-on collaboration at the AI Hackathon Tour, Shanghai Jiao Tong University",
-      "caption": "AI Hackathon Tour · Shanghai Jiao Tong University. Discussing and building a prototype with teammates."
+      "caption": "Testing the prototype with my teammates."
     },
     {
       "image": "assets/hackathon-team.webp",
       "alt": "Photo at the Shanghai Jiao Tong University AI Hackathon Tour",
-      "caption": "AI Hackathon Tour · Shanghai Jiao Tong University. Receiving a certificate for the next round."
+      "caption": "Our team receiving a certificate for the next round."
     }
   ]
 }

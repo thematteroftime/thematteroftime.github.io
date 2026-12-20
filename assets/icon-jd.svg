@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f1ece2"/><circle cx="32" cy="32" r="26" fill="none" stroke="#b5563c"/><text x="32" y="41" text-anchor="middle" fill="#b5563c" font-family="Georgia,serif" font-size="27">JD</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="3" fill="#963e2b"/>
+  <rect x="3" y="3" width="42" height="42" rx="1" fill="none" stroke="#fbf5df" stroke-width=".8"/>
+  <path fill="#fbf5df" d="M9 12h12v1l-4 1v15c0 6-3 9-7 9-4 0-5-4-2-5 2-.5 3 3 4 3 1 0 1-2 1-6V14l-4-1zm11 0h9c15 0 17 22 0 22h-9v-1l3-1V14l-3-1zm7 1v19c13 3 13-21 0-19z" fill-rule="evenodd"/>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 474" fill="none" class="orbit" aria-hidden="true" stroke="currentColor" stroke-width=".95">
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V4" stroke-width="1.2"/>
+    </pattern>
+    <g id="cross"><path d="M-5 0H5M0-5V5"/></g>
+    <g id="star"><path d="M-9 0Q0 0 0-12Q0 0 9 0Q0 0 0 12Q0 0-9 0" fill="currentColor"/></g>
+    <g id="scale">
+      <path d="M0-195V-178M0-195V-186" transform="rotate(-60)"/>
+      <path d="M0-195V-186" transform="rotate(-55)"/>
+      <path d="M0-195V-184" transform="rotate(-50)"/>
+      <path d="M0-195V-186" transform="rotate(-45)"/>
+      <path d="M0-195V-184" transform="rotate(-40)"/>
+      <path d="M0-195V-186" transform="rotate(-35)"/>
+    </g>
+  </defs>
+  <g transform="translate(290 237)">
+    <g opacity=".44" stroke-width=".8">
+      <path d="M-253 0H239M0-218V220M-158-159H158V159H-158Z" stroke-dasharray="5 5"/>
+      <circle r="196"/><circle r="181" stroke-dasharray="2 5"/>
+      <circle r="211" stroke-dasharray="1 6"/>
+      <path d="M-181-98 200 109M-188 117 189-118M-48 218 47-211"/>
+      <path d="m-243 110 479-218" stroke-dasharray="4 3"/>
+      <path d="M-158 -139V-159H-139M139 159H158V139M-19-159H19M-158-19V19"/>
+    </g>
+    <g opacity=".75">
+      <use href="#scale"/><use href="#scale" transform="rotate(30)"/><use href="#scale" transform="rotate(60)"/>
+      <use href="#scale" transform="rotate(168)"/><use href="#scale" transform="rotate(198)"/>
+      <path d="M-180.42-76.58A196 196 0 0 1 97.99-169.74M191.72 40.75A196 196 0 0 1 30.66 193.59"/>
+      <path d="M-185.94-78.93A202 202 0 0 1 -20.9-200.91M197.59 42A202 202 0 0 1 79 186"/>
+      <use href="#cross" x="0" y="-211"/><use href="#cross" x="-226" y="0"/><use href="#cross" x="158" y="-159"/>
+      <use href="#cross" x="-158" y="159"/><use href="#cross" x="215" y="0"/><use href="#cross" x="0" y="211"/>
+    </g>
+    <g transform="rotate(-24)">
+      <ellipse rx="284" ry="78" stroke-width="1.25"/>
+      <ellipse rx="277" ry="85" stroke-width=".75" opacity=".56"/>
+      <path d="M-289 0H289" stroke-dasharray="1 5"/>
+      <g>
+        <animateMotion dur="46s" repeatCount="indefinite" path="M284 0 A284 78 0 1 1 -284 0 A284 78 0 1 1 284 0"/>
+        <circle r="7.5" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.7"/>
+        <circle r="11" stroke="var(--accent)" stroke-width=".8"/>
+      </g>
+      <circle cx="-284" r="4" fill="currentColor"/>
+    </g>
+    <g transform="rotate(27)">
+      <ellipse rx="243" ry="93" stroke-dasharray="5 4" opacity=".68"/>
+      <g>
+        <animateMotion dur="32s" repeatCount="indefinite" path="M243 0 A243 93 0 1 0 -243 0 A243 93 0 1 0 243 0"/>
+        <circle r="14" fill="var(--paper)"/><circle r="11.5" fill="url(#hatch)"/>
+      </g>
+      <circle cx="-243" r="3.8" fill="var(--paper)"/>
+    </g>
+    <g stroke="var(--accent)">
+      <path d="M-205 0 A205 205 0 0 0-187.27 83.38"/>
+      <path d="m-204 1 -4 5m4-5 3 6M-187 83l-6-4m6 4v-7"/>
+      <circle cx="-175" cy="-88" r="4.8" fill="var(--accent)"/>
+      <circle cx="114" cy="159.4" r="3.5" fill="var(--accent)"/>
+    </g>
+    <g fill="currentColor" stroke="none" font-size="18" font-style="italic" font-family="Garamond, Georgia, serif">
+      <text x="-231" y="48" fill="var(--accent)">θ</text>
+      <text x="-248" y="-113">P</text><text x="223" y="149">P′</text>
+      <text x="-25" y="-209">y</text><text x="244" y="5">x</text>
+    </g>
+    <use href="#star" x="191" y="-178" color="var(--accent)"/>
+    <use href="#star" x="-189" y="162" transform="scale(.94)"/>
+    <circle r="163.5" fill="var(--paper)" stroke-width="1.1"/>
+    <circle r="157" stroke-width=".65"/>
+  </g>
+</svg>

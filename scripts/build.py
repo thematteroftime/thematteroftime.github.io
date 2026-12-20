@@ -1,36 +1,191 @@
 #!/usr/bin/env python3
-"""Build the English and Chinese GitHub Pages outputs from one template."""
+"""Render a static, bilingual site from the same template and set of figure plates."""
 from pathlib import Path
-import html
+from html import escape as h
 import hashlib
 import json
 import re
+import struct
+import sys
+
+sys.dont_write_bytecode = True
+from plates import margin, plate
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_KEYS = ('research','projects','experience','education','recent','openTo','gallery','honors')
-template = (ROOT/'src/page.html').read_text()
-shell = (ROOT/'src/bundle.html').read_text()
-# Both language links must enter the same release, even if an older page is cached.
-resume_versions = {
-    path: hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
-    for path in ('assets/Resume-English.pdf', 'assets/Resume-Chinese.pdf')
-}
-version = hashlib.sha256((template + shell + (ROOT/'content/en.json').read_text() + (ROOT/'content/zh.json').read_text() + json.dumps(resume_versions, sort_keys=True)).encode()).hexdigest()[:10]
-for code, destination in (('en','index.html'), ('zh','zh.html')):
-    content = json.loads((ROOT/'content'/f'{code}.json').read_text())
-    ui = content['ui']
-    values = {k:html.escape(str(v),quote=True) for k,v in ui.items()}
-    values['heroName'] = ui['heroName']
-    values['otherPage'] = ui['otherPage'] + '?v=' + version
-    values['resumePath'] = html.escape(ui['resumePath'] + '?v=' + resume_versions[ui['resumePath']], quote=True)
-    values['researchLabel'] = html.escape(ui['research'])
-    values['recentLabel'] = html.escape(ui['recent'])
-    values.update({k:json.dumps(content[k],ensure_ascii=False) for k in DATA_KEYS})
-    values.update(experienceLabel=html.escape(ui['experience']),educationLabel=html.escape(ui['education']),openToLabel=html.escape(ui['openTo']),honorsLabel=html.escape(ui['honors']),workLabelJS=json.dumps(ui['selectedWork'],ensure_ascii=False),experienceLabelJS=json.dumps(ui['experience'],ensure_ascii=False))
-    page=re.sub(r'@@(\w+)@@',lambda m:values[m[1]],template)
-    output=shell.replace('@@PAGE_JSON@@',json.dumps(page,ensure_ascii=False).replace('</','<\\/'))
-    output=output.replace('<html>','<html lang="'+ui['lang']+'">',1)
-    output=re.sub(r'<title>.*?</title>','<title>'+html.escape(ui['title'])+'</title>',output,count=1)
-    assert not re.search(r'@@\w+@@',output), 'Unresolved build token'
-    (ROOT/destination).write_text(output)
-    print(f'Built {destination}: {len(output.encode()):,} bytes')
+template = (ROOT / 'src/page.html').read_text()
+orbit = (ROOT / 'src/orbit.svg').read_text()
+(ROOT / 'assets/waves.svg').write_text(margin())
+languages = {code: json.loads((ROOT/f'content/{code}.json').read_text()) for code in ('en','zh')}
+for key in ('research','projects','experience'):
+    assert [p['id'] for p in languages['en'][key]] == [p['id'] for p in languages['zh'][key]], key
+
+def fingerprint(path):
+    return hashlib.sha256((ROOT/path).read_bytes()).hexdigest()[:12]
+
+sources = [p for folder in ['src','scripts','assets','content'] for p in (ROOT/folder).rglob('*')
+           if p.suffix in ('.html','.css','.js','.py','.svg','.json','.pdf','.woff2')]
+version = hashlib.sha256(''.join(fingerprint(p) for p in sorted(sources)).encode()).hexdigest()[:10]
+
+def icon(d, cls=''):
+    return f'<svg class="icon {cls}" aria-hidden="true" viewBox="0 0 24 24"><path d="{d}"/></svg>'
+
+arrow = icon('M5 19 19 5M6 5H19V18','arrow')
+mail = icon('M2 5h20v14H2ZM2 6l10 8L22 6')
+paper = icon('M5 2h9l5 5v15H5ZM14 2v6h5M9 12h6M9 16h6')
+github = '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M9 21.7v-3a3 3 0 0 1 .9-2.1c-4-.5-6.6-2-6.6-6.2 0-1.4.5-2.9 1.7-4.1a5 5 0 0 1 .2-4.1c1.8 0 3.7 1.4 4.3 1.7a14 14 0 0 1 5 0c.7-.4 2.5-1.7 4.3-1.7.5 1.1.7 2.6.2 4.1a6 6 0 0 1 1.7 4.1c0 4.2-2.7 5.7-6.6 6.2.7.5.9 1.3.9 2.1v3M9 20c-4 1-4.6-2.6-6.3-2.8"/></svg>'
+
+def img(path, alt, lazy=True):
+    assert (ROOT/path).is_file(), path
+    loading = 'loading="lazy"' if lazy else ''
+    # Reserve space for the WebP plates so late loads do not displace a bookmark.
+    with (ROOT/path).open('rb') as stream:
+        header=stream.read(30)
+    dims=''
+    if header[12:16]==b'VP8 ':
+        w,height=struct.unpack('<HH',header[26:30])
+        dims=f'width="{w & 16383}" height="{height & 16383}"'
+    return f'<img src="{h(path)}" alt="{h(alt)}" {loading} {dims} decoding="async">'
+
+def external(url, text, symbol=''):
+    return f'<a href="{h(url)}" target="_blank" rel="noopener">{symbol}{h(text)}{arrow}</a>'
+
+def build(code, dest):
+    data = languages[code]
+    u = data['ui']
+    cn = code == 'zh'
+    def heading(num, key):
+        english = languages['en']['ui'][key]
+        gloss = f'<i lang="en">{h(english)}</i>' if cn else ''
+        return f'<div class="section-title"><span class="num">{num:02d}</span><h2>{h(u[key])}</h2>{gloss}</div>'
+
+    def research(p):
+        return f"""<a class="subject" href="#/work/{p['id']}">
+          {plate(p['id'])}
+          <h3>{h(p['title'])}{arrow}</h3><p>{h(p['body'])}</p>
+        </a>"""
+
+    def media(item):
+        caption = h(item['caption'])
+        extra = ''
+        if 'video' in item:
+            path = h(item['video'])
+            poster = h(item['poster'])
+            assert all((ROOT/item[k]).is_file() for k in ('poster','video'))
+            element = f'''<div class="player"><video controls playsinline preload="none" poster="{poster}" src="{path}" aria-label="{caption}"></video>
+            <button type="button" class="play" aria-label="{h(u['play'])} {caption}"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div>'''
+            extra = external(item['video'], u['openVideo'])
+        else:
+            element = f'<a href="{h(item["image"])}" target="_blank" rel="noopener">{img(item["image"],item["caption"])}</a>'
+        return f'<figure>{element}<figcaption>{caption} {extra}</figcaption></figure>'
+
+    def entry(item):
+        ident = item['id']
+        target = f'#/work/{ident}'
+        if item.get('video'):
+            preview = media(item)
+        elif 'image' in item:
+            preview = f'<a class="still" href="{target}" tabindex="-1" aria-hidden="true">{img(item["image"],"")}</a>'
+        else:
+            preview = f'<div class="score" aria-hidden="true">{h(item["score"][0])}<span> / {h(item["score"][1])}</span></div>'
+        return f"""<article class="project {ident}" id="entry-{ident}">
+          <div class="project-meta"><span class="date">{h(item['year'])}</span><span>{h(item['role'])}</span></div>
+          <div class="project-text"><h3><a href="{target}">{h(item['name'])}{arrow}</a></h3>
+          <p>{h(item['summary'])}</p></div>
+          <div class="preview">{preview}</div>
+        </article>"""
+
+    def experience(item):
+        org=h(item['org'])
+        if cn and '·' in org:
+            school,lab=org.split('·',1)
+            org=f'<span class="org-name">{school.strip()}</span> <span class="org-name"><span class="dot">· </span>{lab.strip()}</span>'
+        return f"""<a class="post" href="#/exp/{item['id']}" id="entry-{item['id']}">
+          <span class="date">{h(item['year'])}</span>
+          <h3><span>{org}</span>{arrow}</h3><div class="role">{h(item['role'])}</div>
+          <p>{h(item['summary'])}</p></a>"""
+
+    def school(item):
+        if item.get('courses'):
+            note=f'<details><summary>{h(u["showCourses"])}</summary><p>{h(item["courses"])}</p></details>'
+        else:
+            note=f'<p>{h(item["note"])}</p>'
+        return f'<div class="school"><span class="date">{h(item["year"])}</span><h4>{h(item["school"])}</h4><p>{h(item["deg"])}</p>{note}</div>'
+
+    def title(item):
+        return h(item.get('name') or item['org']).replace('（广州）','<span class="org-name">（广州）</span>')
+
+    def strokes():
+        # Rounded peak forces and travel for tip and pad, in that order.
+        tests=json.loads((ROOT/'content/keystrokes.json').read_text())
+        labels=f'<th scope="col">{u["tip"]}</th><th scope="col">{u["pad"]}</th>'
+        rows=''
+        for t in tests:
+            values=''.join(f'<td>{x:.2f}</td>' for x in t['forceN']+t['travelMM'])
+            rows+=f'<tr><th scope="row">{t["ms"]} ms</th>{values}</tr>'
+        return f"""<table class="measurements">
+          <caption>{u['comparison']}</caption>
+          <thead><tr><th scope="col" rowspan="2">{u['motionNote']}</th>
+            <th scope="colgroup" colspan="2">{u['force']} (N)</th>
+            <th scope="colgroup" colspan="2">{u['travel']} (mm)</th></tr>
+            <tr>{labels}{labels}</tr></thead>
+          <tbody>{rows}</tbody>
+        </table>"""
+
+    def detail(group, kind, i):
+        items=data[group]
+        item=items[i]
+        prev,nxt=items[i-1],items[(i+1)%len(items)]
+        ident=item['id']
+        head=h(u['work' if kind=='work' else 'path'])
+        paragraphs=[f'<p>{h(p)}</p>' for p in item['body'].split('\n\n')]
+        if ident=='piano':
+            paragraphs.insert(2,strokes())
+        if 'video' in item or 'image' in item:
+            paragraphs.insert(1,media(item))
+        body=''.join(paragraphs)
+        annotations=' · '.join(h(tag) for tag in item.get('tags',[]))
+        link=''
+        if item.get('link'):
+            link=external('https://'+item['link'],u['platform' if ident=='openarm' else 'code'])
+        if item.get('related'):
+            related=next(p for p in data['projects'] if p['id']==item['related'])
+            link=f'<a href="#/work/{related["id"]}">{u["videoLink"]} · {title(related)}{arrow}</a>'
+        figures=''
+        if item.get('moreVideos'):
+            figures+=f'<h2>{h(u["moreVideos"])}</h2><div class="clips">'+''.join(media(v) for v in item['moreVideos'])+'</div>'
+        return f"""<main id="/{kind}/{ident}" class="detail wrap" tabindex="-1">
+          <a class="back" href="#entry-{ident}">← {head}</a>
+          <article>
+            <div class="byline"><span class="date">{h(item['year'])}</span>{h(item['role'])}</div>
+            <h1>{title(item)}</h1>
+            <div class="copy">{body}</div>
+            {figures}
+            {f'<div class="references">{annotations}{link}</div>' if annotations or link else ''}
+          </article>
+          <nav class="turn">
+            <a href="#/{kind}/{prev['id']}"><span>← {h(u['prev'])}</span>{title(prev)}</a>
+            <a href="#/{kind}/{nxt['id']}"><span>{h(u['next'])} →</span>{title(nxt)}</a>
+          </nav>
+        </main>"""
+
+    endLinks=external('https://github.com/thematteroftime','GitHub',github)+external(u['resumePath']+'?v='+fingerprint(u['resumePath']),u['cv'],paper)
+    fields={k:h(v) for k,v in u.items()}
+    fields.update(version=version,orbit=orbit,arrow=arrow,endLinks=endLinks,
+        preload='<link rel="preload" href="assets/fonts/serif-sc.woff2" as="font" crossorigin>' if cn else '',
+        links=f'<a href="mailto:2107991398@qq.com">{mail}{h(u["email"])}{arrow}</a>'+endLinks,
+        researchHeading=heading(1,'researchDirections'),workHeading=heading(2,'selectedWork'),
+        pathHeading=heading(3,'experience'),honorsHeading=heading(4,'honors'),
+        galleryHeading=heading(5,'fieldnotes'),contactHeading=heading(6,'getInTouch'),
+        subjects=''.join(map(research,data['research'])),
+        projects=''.join(map(entry,data['projects'])),
+        experience=''.join(map(experience,data['experience'])),
+        schools=''.join(map(school,data['education'])),
+        distinctions=''.join(f'<li><span class="date">{h(d["date"])}</span>{h(d["text"])}</li>' for d in data['honors']),
+        photos=''.join(f'<figure><a href="{h(p["image"])}" target="_blank" rel="noopener">{img(p["image"],p["alt"])}</a><figcaption>{h(p["caption"])}</figcaption></figure>' for p in data['gallery']),
+        details=''.join(detail(group,kind,i) for group,kind in [('projects','work'),('experience','exp')] for i in range(len(data[group]))))
+    page = re.sub(r'@@(\w+)@@',lambda m:fields[m[1]],template)
+    (ROOT/dest).write_text(re.sub(r' +$', '', page, flags=re.M))
+    print(f'Built {dest}: {len(page.encode()):,} bytes')
+
+for language,filename in [('en','index.html'),('zh','zh.html')]:
+    build(language,filename)
