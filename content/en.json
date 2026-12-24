@@ -2,7 +2,7 @@
   "ui": {
     "lang": "en",
     "title": "Jiedong Zhang · Robotics & Embodied AI",
-    "description": "Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and smart glasses.",
+    "description": "Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and multi-camera filming.",
     "otherPage": "zh.html",
     "languageLabel": "中文",
     "languageAria": "Switch to Chinese",
@@ -58,7 +58,7 @@
   "research": [
     "tactile",
     "svsdf",
-    "rokid-review"
+    "rokid-director"
   ],
   "projects": [
     {
@@ -182,6 +182,31 @@
           "figure": {
             "video": "assets/video/swept-turn.mp4",
             "caption": "Two slow-motion excerpts from an earlier GO2 simulation. Blue shows the space swept by the body, especially on the outside of the turn."
+          }
+        }
+      ]
+    },
+    {
+      "id": "rokid-director",
+      "role": "AI director · Simulation",
+      "year": "Dec 2026 – present",
+      "name": "Rokid · Shot Relay",
+      "summary": "How can a runner filming alone capture both the finish and friends cheering from the sidelines? I’m exploring how an AI director can coordinate smart glasses, a camera robot and a drone.",
+      "tags": [
+        "Smart glasses",
+        "Multi-camera filming",
+        "Simulation"
+      ],
+      "related": [
+        "rokid-review"
+      ],
+      "sections": [
+        {
+          "text": "The runner’s glasses face forward. Before turning the camera robot, Beni, toward the crowd, the director checks that another camera can keep the runner fully in frame. We simulated the same run twice, adding a drone on the second run.",
+          "figure": {
+            "video": "assets/video/shot-relay.mp4",
+            "brief": "Left, Beni follows the runner. Right, a drone takes over so Beni can turn to the crowd.",
+            "caption": "At 12 seconds, both main views are from Beni. The insets show the glasses on the left and the drone tracking the runner on the right."
           }
         }
       ]
@@ -771,6 +796,7 @@
         }
       ],
       "related": [
+        "rokid-director",
         "agentcraft",
         "rokid-review"
       ],

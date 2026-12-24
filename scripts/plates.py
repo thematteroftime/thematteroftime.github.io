@@ -86,8 +86,17 @@ def glasses():
       <circle cx="161" cy="62" r="2.5" class="point"/>
     </g>"""
 
+def director():
+    return """<g class="ink" stroke-linejoin="round">
+    <rect x="13" y="71" width="56" height="34" rx="6"/>
+    <path d="M69 82l22-11v34L69 94Z M41 105v9m-19 7h38"/>
+    <path d="M179 29h84m-74 0V18m64 11V18M170 18h38m26 0h38M204 29l7 13h20l7-13"/>
+    <path d="M98 83L139 61M98 94l43 22m71-70-41 17m51-15-55 67" stroke-dasharray="6 5"/>
+    </g><g class="rust"><circle cx="160" cy="62" r="7"/>
+    <path d="M127 88l17-14 13 2 11 13 15-6m-26-7-13 23-21 12h-14m35-12 20 5 9 20"/></g>"""
+
 def plate(name):
-    art={'tactile':contact,'rokid-review':glasses,'piano':piano,'svsdf':planning,'active-vision':vision,'agentic-md':field}[name]()
+    art={'tactile':contact,'rokid-review':glasses,'rokid-director':director,'piano':piano,'svsdf':planning,'active-vision':vision,'agentic-md':field}[name]()
     return f'<svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">{art}</svg>'
 
 def margin():

@@ -342,7 +342,7 @@ def build(code, dest):
         if cn and ' · ' in headline:
             label, topic = headline.split(' · ',1)
             headline=f'{label}<span class="divider"> · </span><span class="topic">{topic}</span>'
-        illustration=plate(ident) if ident in ('svsdf','active-vision','agentic-md','tactile','rokid-review','piano') else ''
+        illustration=plate(ident) if ident in ('svsdf','active-vision','agentic-md','tactile','rokid-review','rokid-director','piano') else ''
         return f"""<main id="/{kind}/{ident}" class="detail wrap" tabindex="-1">
           <div class="folio-head"><a class="back" href="#entry-{ident}">← {head}</a>{illustration}</div>
           <article>

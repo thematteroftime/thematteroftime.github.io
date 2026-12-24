@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiedong Zhang · Robotics &amp; Embodied AI</title>
-  <meta name="description" content="Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and smart glasses.">
-  <link rel="icon" href="assets/icon-jd.svg?v=8b0c3fb00c" type="image/svg+xml">
+  <meta name="description" content="Jiedong Zhang’s work on simulated piano playing, tactile feedback, reinforcement learning, motion planning, active vision and multi-camera filming.">
+  <link rel="icon" href="assets/icon-jd.svg?v=4d4806651a" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="https://thematteroftime.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://thematteroftime.github.io/zh.html">
   <link rel="preload" href="assets/fonts/garamond.woff2?v=aea50442fea2" as="font" crossorigin>
@@ -13,7 +13,7 @@
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('jz-theme') || 'light' } catch {}</script>
   <style>@font-face{font-family:Garamond;src:url(assets/fonts/garamond.woff2?v=aea50442fea2) format('woff2');font-weight:400 800;font-display:swap}
 @font-face{font-family:Garamond;src:url(assets/fonts/garamond-Italic.woff2?v=72571c459ddf) format('woff2');font-weight:400 800;font-style:italic;font-display:swap}
-@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=99215d666679) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
+@font-face{font-family:BookSC;src:url(assets/fonts/serif-sc.woff2?v=bd7c16abef1a) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+2E80-9FFF,U+FF00-FFEF}
 :root{
   --paper:#f8f5ed;--ink:#202e2c;--type:#374641;--muted:#606862;--accent:#9c412b;
   --engraving:#365b59;--line:#c5c5b6;--light:#deddd0;--glass:rgba(248,245,237,.96);
@@ -530,7 +530,7 @@ body:has(.detail:target) #home{display:none}
   <header class="masthead">
     <div class="wrap bar">
       <a class="signature" href="#top" aria-label="Home">
-        <img src="assets/icon-jd.svg?v=8b0c3fb00c" width="38" height="38" alt="JD">
+        <img src="assets/icon-jd.svg?v=4d4806651a" width="38" height="38" alt="JD">
         <span>张杰栋</span>
       </a>
       <nav id="contents" aria-label="Menu">
@@ -538,7 +538,7 @@ body:has(.detail:target) #home{display:none}
         <a href="#path">Experience</a><a href="#fieldnotes">Outside the lab</a><a href="#contact">Contact</a>
       </nav>
       <div class="tools">
-        <a class="language" href="zh.html?v=8b0c3fb00c" aria-label="Switch to Chinese">中文</a>
+        <a class="language" href="zh.html?v=4d4806651a" aria-label="Switch to Chinese">中文</a>
         <button class="motion" type="button" data-pause="Pause background motion" data-resume="Play background motion" aria-label="Pause background motion" title="Pause background motion">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path class="stop" d="M10 9v6m4-6v6"/><path class="start" d="m10 8 6 4-6 4z"/></svg>
         </button>
@@ -653,22 +653,19 @@ body:has(.detail:target) #home{display:none}
           <p>The openings along the spiral section of the Neon course gradually rotate. I plan the body’s roll together with its forward motion so the side panels can follow the changing orientation of the openings.</p>
           <figure><div class="comparison"><a href="assets/svsdf-neon-100.webp" target="_blank" rel="noopener"><img src="assets/preview/svsdf-neon-100.webp" alt="A rigid body in the Neon passage. The green arrow points up. The blue and orange arrows point forward and to the right." loading="lazy" width="560" height="538" decoding="async"><span>164.7 s · Upright</span></a><a href="assets/svsdf-neon-145.webp" target="_blank" rel="noopener"><img src="assets/preview/svsdf-neon-145.webp" alt="Farther along the same passage the body still travels to the right, but the green arrow now points down." loading="lazy" width="560" height="538" decoding="async"><span>225.5 s · Inverted</span></a></div><figcaption>The green arrow points from the top of the body and turns with it. Blue shows the direction of travel and orange marks the nose. </figcaption></figure>
           <a class="read" href="#/work/svsdf">Read the notes<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
-        </article><article class="feature" id="entry-rokid-review">
-          <div class="folio-head"><span>Sample checks and receiving · Prototype</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
-    <g class="ink">
-      <path d="M13 54Q14 47 28 47H68Q76 47 74 58L69 77Q66 83 57 83H34Q20 83 18 74Z M84 58Q82 47 90 47H130Q144 47 145 54L140 74Q138 83 124 83H101Q92 83 89 77Z M73 57Q79 53 85 57"/>
-      <path d="M14 55L30 30 55 33M144 55L128 30 103 33M177 32h85v57h-85zM220 89v11m-24 0h48"/>
-      <path class="fine" d="M29 68l14-14m-10 18 14-14m58 10 14-14m-10 18 14-14M21 95H266" stroke-dasharray="3 3"/>
-      <ellipse cx="92" cy="111" rx="16" ry="8"/><ellipse cx="92" cy="111" rx="11" ry="5"/>
-      <path class="rust" d="M95 107L119 91M146 62H177" stroke-dasharray="3 3"/>
-      <path class="rust" d="M197 50l11-7q10 11 21 0l12 7-5 9-6-3v22h-22V56l-6 3Z"/>
-      <circle cx="161" cy="62" r="2.5" class="point"/>
-    </g></svg></div>
-          <h3><a href="#/work/rokid-review">Rokid · A shared inspection station<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
-          <p>How do you check a previous reading with both hands on a tape measure? I built a prototype that lets inspectors switch records with a ring, see prompts in their glasses and compare photos and measurements on a monitor. It now supports delivery checks too.</p>
-          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-inspection.webp" width="1920" height="1080" aria-label="The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check."><source media="(max-width: 900px)" src="assets/video/compact/rokid-inspection.mp4?v=b7143ef75cb7" type="video/mp4"><source src="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" type="video/mp4"></video>
-            <button type="button" class="play" aria-label="Play The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><div class="stops jumps" role="group" aria-label="Jump to a scene"><button type="button" data-time="0" data-result="Limit 125 mm" aria-pressed="true"><i>0:00</i> Sample</button><button type="button" data-time="26" data-result="128 mm · 3 mm over" aria-pressed="false"><i>0:26</i> Recheck</button><button type="button" data-time="41" data-result="24 units ordered" aria-pressed="false"><i>0:41</i> Order</button><button type="button" data-time="65" data-result="22 received · 2 short" aria-pressed="false"><i>1:05</i> Count</button></div><div class="sample travel"><span>Record</span><output>Limit 125 mm</output></div><figcaption>The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check. <a href="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
-          <a class="read" href="#/work/rokid-review">Read the notes<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+        </article><article class="feature" id="entry-rokid-director">
+          <div class="folio-head"><span>AI director · Simulation</span><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><g class="ink" stroke-linejoin="round">
+    <rect x="13" y="71" width="56" height="34" rx="6"/>
+    <path d="M69 82l22-11v34L69 94Z M41 105v9m-19 7h38"/>
+    <path d="M179 29h84m-74 0V18m64 11V18M170 18h38m26 0h38M204 29l7 13h20l7-13"/>
+    <path d="M98 83L139 61M98 94l43 22m71-70-41 17m51-15-55 67" stroke-dasharray="6 5"/>
+    </g><g class="rust"><circle cx="160" cy="62" r="7"/>
+    <path d="M127 88l17-14 13 2 11 13 15-6m-26-7-13 23-21 12h-14m35-12 20 5 9 20"/></g></svg></div>
+          <h3><a href="#/work/rokid-director">Rokid · Shot Relay<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <p>How can a runner filming alone capture both the finish and friends cheering from the sidelines? I’m exploring how an AI director can coordinate smart glasses, a camera robot and a drone.</p>
+          <figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/shot-relay.webp" width="1440" height="810" aria-label="Left, Beni follows the runner. Right, a drone takes over so Beni can turn to the crowd." src="assets/video/shot-relay.mp4?v=b639f50b80e8"></video>
+            <button type="button" class="play" aria-label="Play Left, Beni follows the runner. Right, a drone takes over so Beni can turn to the crowd."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>Left, Beni follows the runner. Right, a drone takes over so Beni can turn to the crowd. <a href="assets/video/shot-relay.mp4?v=b639f50b80e8" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure>
+          <a class="read" href="#/work/rokid-director">Read the notes<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
         </article></div>
         <aside class="notebook-todo" id="/work/code-agent">
           <span>On the list</span><strong lang="en">Code Agent</strong>
@@ -676,7 +673,13 @@ body:has(.detail:target) #home{display:none}
       </section>
       <section id="work" class="chapter">
         <div class="section-title"><span class="num">02</span><h2>More projects</h2></div>
-        <div class="catalog"><article class="project active-vision" id="entry-active-vision">
+        <div class="catalog"><article class="project rokid-review" id="entry-rokid-review">
+          <div class="project-meta"><span class="date">Dec 2026 – present</span><span>Sample checks and receiving · Prototype</span></div>
+          <div class="project-text"><h3><a href="#/work/rokid-review">Rokid · A shared inspection station<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
+          <p>How do you check a previous reading with both hands on a tape measure? I built a prototype that lets inspectors switch records with a ring, see prompts in their glasses and compare photos and measurements on a monitor. It now supports delivery checks too.</p></div>
+          <div class="preview"><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/preview/rokid-inspection.webp" width="1920" height="1080" aria-label="The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check." src="assets/video/compact/rokid-inspection.mp4?v=b7143ef75cb7"></video>
+            <button type="button" class="play" aria-label="Play The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>The monitor is on the left. The glasses preview and simulated ring controls are on the right. Jump to Order for the delivery check. <a href="assets/video/rokid-inspection.mp4?v=0b9068f87cb7" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div>
+        </article><article class="project active-vision" id="entry-active-vision">
           <div class="project-meta"><span class="date">2026</span><span>PAIRS · Phase complete</span></div>
           <div class="project-text"><h3><a href="#/work/active-vision">Active vision · Visual compression for robots<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></h3>
           <p>A robot needs a clear view of the coin’s edge to pick it up, then a close look at the gap between the coin and the slot. We switch cameras and adjust the crop so the details that matter at each stage occupy more pixels.</p></div>
@@ -793,10 +796,29 @@ body:has(.detail:target) #home{display:none}
           </article>
           <nav class="turn">
             <a href="#/work/tactile"><span>← Previous</span>How can fingers use touch to adjust force?</a>
+            <a href="#/work/rokid-director"><span>Next →</span>Rokid · Shot Relay</a>
+          </nav>
+        </main><main id="/work/rokid-director" class="detail wrap" tabindex="-1">
+          <div class="folio-head"><a class="back" href="#entry-rokid-director">← Current work</a><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate"><g class="ink" stroke-linejoin="round">
+    <rect x="13" y="71" width="56" height="34" rx="6"/>
+    <path d="M69 82l22-11v34L69 94Z M41 105v9m-19 7h38"/>
+    <path d="M179 29h84m-74 0V18m64 11V18M170 18h38m26 0h38M204 29l7 13h20l7-13"/>
+    <path d="M98 83L139 61M98 94l43 22m71-70-41 17m51-15-55 67" stroke-dasharray="6 5"/>
+    </g><g class="rust"><circle cx="160" cy="62" r="7"/>
+    <path d="M127 88l17-14 13 2 11 13 15-6m-26-7-13 23-21 12h-14m35-12 20 5 9 20"/></g></svg></div>
+          <article>
+            <div class="byline"><span class="date">Dec 2026 – present</span>AI director · Simulation</div>
+            <h1>Rokid · Shot Relay</h1>
+            <div class="copy"><div class="passage" id="note-rokid-director-0"><p>The runner’s glasses face forward. Before turning the camera robot, Beni, toward the crowd, the director checks that another camera can keep the runner fully in frame. We simulated the same run twice, adding a drone on the second run.</p><figure><div class="player"><video controls playsinline preload="none" data-poster="assets/shot-relay.webp" width="1440" height="810" aria-label="At 12 seconds, both main views are from Beni. The insets show the glasses on the left and the drone tracking the runner on the right." src="assets/video/shot-relay.mp4?v=b639f50b80e8"></video>
+            <button type="button" class="play" aria-label="Play At 12 seconds, both main views are from Beni. The insets show the glasses on the left and the drone tracking the runner on the right."><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M5 2L18 10 5 18Z"/></svg></button></div><figcaption>At 12 seconds, both main views are from Beni. The insets show the glasses on the left and the drone tracking the runner on the right. <a href="assets/video/shot-relay.mp4?v=b639f50b80e8" target="_blank" rel="noopener">Open video<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></figcaption></figure></div></div>
+            <div class="references">Smart glasses · Multi-camera filming · Simulation<a href="#/work/rokid-review">Related project · Rokid · A shared inspection station<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+          </article>
+          <nav class="turn">
+            <a href="#/work/svsdf"><span>← Previous</span>Planning body roll through a twisting passage</a>
             <a href="#/work/rokid-review"><span>Next →</span>Rokid · A shared inspection station</a>
           </nav>
         </main><main id="/work/rokid-review" class="detail wrap" tabindex="-1">
-          <div class="folio-head"><a class="back" href="#entry-rokid-review">← Current work</a><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
+          <div class="folio-head"><a class="back" href="#entry-rokid-review">← More projects</a><svg viewBox="0 0 280 136" fill="none" stroke="currentColor" aria-hidden="true" class="plate">
     <g class="ink">
       <path d="M13 54Q14 47 28 47H68Q76 47 74 58L69 77Q66 83 57 83H34Q20 83 18 74Z M84 58Q82 47 90 47H130Q144 47 145 54L140 74Q138 83 124 83H101Q92 83 89 77Z M73 57Q79 53 85 57"/>
       <path d="M14 55L30 30 55 33M144 55L128 30 103 33M177 32h85v57h-85zM220 89v11m-24 0h48"/>
@@ -814,7 +836,7 @@ body:has(.detail:target) #home{display:none}
             <div class="references">Smart glasses · Garment inspection · Receiving<a href="#/work/agentcraft">Related project · AgentCraft · From real objects to a virtual scene<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
-            <a href="#/work/svsdf"><span>← Previous</span>Planning body roll through a twisting passage</a>
+            <a href="#/work/rokid-director"><span>← Previous</span>Rokid · Shot Relay</a>
             <a href="#/work/active-vision"><span>Next →</span>Active vision · Visual compression for robots</a>
           </nav>
         </main><main id="/work/active-vision" class="detail wrap" tabindex="-1">
@@ -972,7 +994,7 @@ body:has(.detail:target) #home{display:none}
             <div class="byline"><span class="date">2025.09 – Present</span>Campus Ambassador</div>
             <h1>Rokid</h1>
             <div class="copy"><div class="passage" id="note-rokid-0"><p>As a Rokid campus ambassador, I work with student groups to organize AR sessions and coordinate XR projects. At S-Startup, Google DevFest and AdventureX, I asked developers and users when they wore smart glasses and what they found awkward about using them.</p><figure><a href="assets/rokid-ambassador.webp" target="_blank" rel="noopener"><img src="assets/rokid-ambassador.webp" alt="Rokid campus ambassador appointment for the term starting in September 2025." loading="lazy" width="1000" height="1334" decoding="async"></a><figcaption>Rokid campus ambassador appointment for the term starting in September 2025. </figcaption></figure></div></div>
-            <div class="references">AR · XR · Community<a href="#/work/agentcraft">Related project · AgentCraft · From real objects to a virtual scene<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/rokid-review">Related project · Rokid · A shared inspection station<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
+            <div class="references">AR · XR · Community<a href="#/work/rokid-director">Related project · Rokid · Shot Relay<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/agentcraft">Related project · AgentCraft · From real objects to a virtual scene<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a><a href="#/work/rokid-review">Related project · Rokid · A shared inspection station<svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a></div>
           </article>
           <nav class="turn">
             <a href="#/exp/fluxverse"><span>← Previous</span>Fluxverse · Nanjing Hackathon S2</a>

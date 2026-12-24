@@ -2,7 +2,7 @@
   "ui": {
     "lang": "zh-CN",
     "title": "张杰栋 · 机器人与具身智能",
-    "description": "张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 三端协同质检台。",
+    "description": "张杰栋的研究与实践。灵巧手触键仿真、触觉与强化学习、SVSDF 运动规划、主动视觉和 Rokid 多机位导演台。",
     "otherPage": "index.html",
     "languageLabel": "EN",
     "languageAria": "Switch to English",
@@ -58,7 +58,7 @@
   "research": [
     "tactile",
     "svsdf",
-    "rokid-review"
+    "rokid-director"
   ],
   "projects": [
     {
@@ -182,6 +182,31 @@
           "figure": {
             "video": "assets/video/swept-turn.mp4",
             "caption": "早期 GO2 转弯仿真，两段慢放。蓝色区域是机身沿途扫过的空间，弯道外侧尤其明显。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rokid-director",
+      "role": "AI 导演 · 仿真原型",
+      "year": "2026.12 — 至今",
+      "name": "Rokid · Shot Relay 多机位导演台",
+      "summary": "一个人拍跑步视频，怎么既拍全自己冲线，又拍到朋友在场边举牌？我在尝试让 AI 导演协调眼镜、跟拍机器人和无人机的镜头。",
+      "tags": [
+        "智能眼镜",
+        "多机位拍摄",
+        "仿真"
+      ],
+      "related": [
+        "rokid-review"
+      ],
+      "sections": [
+        {
+          "text": "跑者戴着眼镜，只能拍到前方。要让跟拍机器人 Beni 转向场边，导演得先确认另一台相机能持续拍全跑者。我们在同一条跑道上模拟了两次，第二次多了一架无人机。",
+          "figure": {
+            "video": "assets/video/shot-relay.mp4",
+            "brief": "左边，Beni 继续跟拍跑者。右边，无人机接手，Beni 转向朋友。",
+            "caption": "第 12 秒，左右两边都是 Beni 的视角。左下角是眼镜画面，右下角是无人机接手后的画面。"
           }
         }
       ]
@@ -771,6 +796,7 @@
         }
       ],
       "related": [
+        "rokid-director",
         "agentcraft",
         "rokid-review"
       ],
